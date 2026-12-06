@@ -275,12 +275,7 @@
 
 /* Headings + nav speak the Pokédex font; body copy stays Geist for
  * readability. Pixel glyphs run wide, so sizes are set per-component. */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+.theme-pixel :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-pixel), var(--font-mono), ui-monospace, monospace;
   line-height: 1.7;
   letter-spacing: 0;
@@ -436,6 +431,10 @@ h6 {
   border: 3px solid var(--pixel-brown);
   box-shadow: 5px 5px 0 0 color-mix(in oklch, var(--dex-red-deep) 80%, black);
 
+}
+
+.pixel-panel,
+.dex-legacy {
   --card: var(--pixel-cream-alt);
   --card-foreground: var(--pixel-ink);
   --popover: var(--pixel-cream-alt);
@@ -514,30 +513,32 @@ a.pixel-module:hover {
   color: var(--dex-yellow);
 }
 
-body.theme-pixel #pixel-clock {
+.theme-pixel #pixel-clock {
   color: var(--dex-yellow);
   font-variant-numeric: tabular-nums;
 }
 
-body.theme-pixel a {
+.theme-pixel a {
   color: var(--dex-red);
   text-underline-offset: 3px;
 }
-body.theme-pixel a:hover {
+.theme-pixel a:hover {
   color: var(--dex-yellow);
 }
-body.theme-pixel .pixel-panel a,
-body.theme-pixel .pixel-panel.pixel-corners a {
+.theme-pixel .pixel-panel a,
+.theme-pixel .pixel-panel.pixel-corners a,
+.dex-legacy.theme-pixel a {
   color: var(--dex-red-deep);
   font-weight: 600;
 }
-body.theme-pixel .pixel-panel a:hover,
-body.theme-pixel .pixel-panel.pixel-corners a:hover {
+.theme-pixel .pixel-panel a:hover,
+.theme-pixel .pixel-panel.pixel-corners a:hover,
+.dex-legacy.theme-pixel a:hover {
   color: var(--dex-red);
 }
 
-body.theme-pixel code,
-body.theme-pixel .pixel-tag {
+.theme-pixel code,
+.theme-pixel .pixel-tag {
   font-family: var(--font-pixel), var(--font-mono), ui-monospace, monospace;
   font-size: 9px;
   font-weight: 700;
@@ -548,7 +549,7 @@ body.theme-pixel .pixel-tag {
   padding: 4px 8px;
   transition: all 0.15s ease-in-out;
 }
-body.theme-pixel .pixel-tag:hover {
+.theme-pixel .pixel-tag:hover {
   border-color: var(--amber);
   color: var(--amber);
 }
@@ -575,7 +576,7 @@ body.theme-pixel .pixel-tag:hover {
   color: var(--amber);
 }
 
-body.theme-pixel {
+.theme-pixel {
   background: var(--background);
   color: var(--foreground);
   cursor:
@@ -587,7 +588,7 @@ body.theme-pixel {
    `cursor: pointer` for semantics/accessibility, which otherwise swaps
    back to the native pointer on hover and hides the custom cursor. Force
    it back everywhere inside the themed app. */
-body.theme-pixel * {
+.theme-pixel * {
   cursor:
     url("/cursor-dex.svg") 3 2,
     auto !important;
@@ -1683,3 +1684,12 @@ body.theme-shiny .bag-device {
     opacity: 0;
   }
 }
+
+.dex-intro-encounter { min-block-size: 100dvh; }
+html[data-dex-legacy-entry] .dex-intro-encounter { visibility: hidden; }
+.dex-legacy.theme-pixel {
+  background: transparent;
+  color: var(--foreground);
+  cursor: auto;
+}
+.dex-legacy.theme-pixel * { cursor: revert !important; }

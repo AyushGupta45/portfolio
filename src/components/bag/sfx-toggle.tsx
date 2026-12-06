@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
-import { initSfxPreference, isSfxMuted, setSfxMuted, sfx } from "@/lib/sfx";
+import { isSfxMuted, setSfxMuted, sfx } from "@/lib/sfx";
+import { IconButton } from "@/components/dex2/primitives";
 
 export function SfxToggle() {
   const [muted, setMuted] = useState(true);
 
   useEffect(() => {
-    initSfxPreference();
     setMuted(isSfxMuted());
   }, []);
 
@@ -20,15 +20,15 @@ export function SfxToggle() {
   };
 
   return (
-    <button
-      type="button"
+    <IconButton
       onClick={toggle}
-      aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
+      aria-label="Sound effects"
+      aria-description={muted ? "Activate to unmute." : "Activate to mute."}
+      title={muted ? "Unmute sound effects" : "Mute sound effects"}
       aria-pressed={!muted}
-      className="pixel-module font-pixel text-[9px]"
+      className="dex-sound"
     >
-      {muted ? <VolumeX size={12} /> : <Volume2 size={12} />}
-      <span className="hidden sm:inline">{muted ? "sfx off" : "sfx on"}</span>
-    </button>
+      {muted ? <VolumeX /> : <Volume2 />}
+    </IconButton>
   );
 }

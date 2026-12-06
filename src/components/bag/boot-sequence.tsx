@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { sfx } from "@/lib/sfx";
 import { projects } from "@/data/projects";
 
 const STEPS = 12;
@@ -29,23 +28,21 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
   }, [onDone]);
 
   useEffect(() => {
-    sfx.boot();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       finish();
       return;
     }
 
+    let progress = 0;
+    let ready: number | undefined;
     const interval = window.setInterval(() => {
-      setFilled((f) => {
-        if (f >= STEPS) {
-          window.clearInterval(interval);
-          // brief hold on "READY", then the flash-to-white handover
-          window.setTimeout(() => setFlashing(true), 220);
-          return f;
-        }
-        return f + 1;
-      });
+      if (progress === STEPS) {
+        window.clearInterval(interval);
+        ready = window.setTimeout(() => setFlashing(true), 220);
+        return;
+      }
+      setFilled(++progress);
     }, STEP_MS);
 
     const skip = () => finish();
@@ -53,6 +50,7 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
     window.addEventListener("pointerdown", skip);
     return () => {
       window.clearInterval(interval);
+      window.clearTimeout(ready);
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
     };

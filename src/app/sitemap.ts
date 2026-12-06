@@ -1,18 +1,14 @@
 import type { MetadataRoute } from "next";
+import { BAG_ITEMS } from "@/lib/bag-items";
+import { canIndexProject, projectEntries, projectPath, sectionPath } from "@/lib/dex-navigation";
+import { SITE_URL } from "@/lib/portfolio-metadata";
 
-// No request-specific data here, so this can always prerender once at build
-// time — required for static export, and a free win on Vercel too.
 export const dynamic = "force-static";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yourusername.github.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+    "/",
+    ...BAG_ITEMS.map(({ id }) => sectionPath(id)),
+    ...projectEntries.filter(({ slug }) => canIndexProject(slug)).map(({ slug }) => projectPath(slug)),
+  ].map((path) => ({ url: new URL(path, SITE_URL).href }));
 }

@@ -14,12 +14,12 @@ const DIALOGUE = [...profile.dialogue];
 /** Reveals `text` a character at a time, Game Boy text-box style, with a
  * quiet blip every other visible character. Full text instantly under
  * prefers-reduced-motion. */
-function useTypewriterLine(text: string, speed = 30): string {
+function useTypewriterLine(text: string, enabled: boolean, speed = 30): string {
   const [output, setOutput] = useState(text);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
+    if (!enabled || reduceMotion) {
       setOutput(text);
       return;
     }
@@ -35,7 +35,7 @@ function useTypewriterLine(text: string, speed = 30): string {
     }, speed);
 
     return () => window.clearInterval(interval);
-  }, [text, speed]);
+  }, [text, enabled, speed]);
 
   return output;
 }
@@ -73,7 +73,7 @@ export function PixelAvatar({
   onClick?: () => void;
 }) {
   const { line, cycle } = useTrainerDialogue();
-  const typedLine = useTypewriterLine(line);
+  const typedLine = useTypewriterLine(line, showDialogue);
   const size = cellSize * SIZE_UNIT;
 
   const frame = (

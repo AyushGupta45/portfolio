@@ -1,4 +1,5 @@
 import { AlertTriangle, Check, ChevronRight, CircleAlert, Volume2, VolumeX } from "lucide-react";
+import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 type Icons = { leadingIcon?: ReactNode; trailingIcon?: ReactNode };
@@ -58,9 +59,12 @@ type NavItemProps = {
   icon?: ReactNode;
   active?: boolean;
   showActiveIndicator?: boolean;
-} & ({ href: string; onClick?: never } | { href?: never; onClick: () => void });
+} & (
+  { href: string; onClick?: never; scroll?: boolean; onNavigate?: () => void } |
+  { href?: never; onClick: () => void; scroll?: never; onNavigate?: never }
+);
 
-export function NavItem({ number, label, icon, active, showActiveIndicator = true, href, onClick }: NavItemProps) {
+export function NavItem({ number, label, icon, active, showActiveIndicator = true, href, onClick, scroll, onNavigate }: NavItemProps) {
   const className = "dex2-nav-item dex2-navigation";
   const content = (
     <>
@@ -72,7 +76,7 @@ export function NavItem({ number, label, icon, active, showActiveIndicator = tru
   );
 
   if (href !== undefined) {
-    return <a href={href} className={className} aria-current={active ? "page" : undefined}>{content}</a>;
+    return <Link href={href} scroll={scroll} onNavigate={onNavigate} className={className} aria-current={active ? "page" : undefined}>{content}</Link>;
   }
 
   return <button type="button" onClick={onClick} className={className} aria-current={active || undefined}>{content}</button>;

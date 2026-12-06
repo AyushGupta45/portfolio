@@ -4,7 +4,7 @@
 
 Build a contemporary electronic Pokédex with enough character to read as a Pokémon-inspired device. The balance is approximately 80% modern and 20% retro. Matte red hardware, warm ivory displays, a blue lens, two small LEDs and sparse physical details establish the identity. Let the portfolio content carry the screen. Use clear alignment, rectangular controls, readable content, quiet separators and enough space between distinct groups.
 
-The [foundation tokens](phase-01/01-DESIGN-TOKENS.md) are the implementation source for exact values. The current portfolio uses its incumbent design until each migration phase is approved.
+The [foundation tokens](phase-01/01-DESIGN-TOKENS.md) are the implementation source for exact values. The Phase 02 shell uses this foundation. Its encounter and content compositions still use their incumbent designs until the relevant migration phases are approved.
 
 ## Palette and hierarchy
 
@@ -53,7 +53,7 @@ Use the 4, 8, 12, 16, 24, 32, 40, 48 and 64px spacing scale. Apply 8px for icon 
 
 ## Layout, icons and artwork
 
-Use a 1440px maximum enclosure reference. Start with a 210px spacious sidebar and a 190px compact sidebar. Header 60px, footer 30px and navigation row 44px are starting points. Use 14–16px desktop shell thickness, 12px at tablet width and 8px handheld. Start mobile display padding at 16px. Use 1440px and up for spacious, 1024–1439px for compact, 768–1023px for tablet and below 768px for handheld. Final shell geometry will be measured during Phase 02. Let available content width drive catalogue columns. Plan for native mobile document scroll, bottom navigation and safe area insets.
+The shell caps at 1440px and uses a 210px spacious or 190px compact sidebar. Header, footer and navigation rows start at 60px, 30px and 44px. Shell thickness is 14–16px desktop, 12px tablet and 8px handheld. Display padding starts at 16px on handheld. Desktop sidebar and internal display scroll activate from 1024px width and 560px height. Below either threshold, the Profile / Work / Menu dock accompanies native document scrolling with safe-area padding. Available display width drives catalogue columns. [Measured layout](phase-02/01-SHELL-AND-LAYOUT.md)
 
 Use Lucide functional icons at 16–20px and roughly 1.65px stroke. Name icon-only actions. The custom Poké Ball emblem has a matte red upper hemisphere, warm ivory lower hemisphere, dark divider and central button. Use it in Trainer File. The personal portrait appears in Intro and About only. Preserve existing pixel sprites where they carry character. Use nearest-neighbor scaling when appropriate for pixel sprites. Display photographic and project assets naturally, with actual screenshots and useful alternative text.
 
@@ -69,7 +69,7 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 |---|---|
 | Intro | Premium startup encounter with existing portrait, Pokémon companions, prominent identity and Enter Pokédex action. |
 | Hardware shell | Slim matte red enclosure, blue lens, small LEDs, branding, sound control, ivory display and compact footer. |
-| Sidebar | Poké Ball emblem, Trainer File identity and six numbered destinations with clear active and focused states. Use the emblem as the only portrait-sized mark. |
+| Sidebar | Poké Ball emblem, Trainer File, ID / 001 and six numbered destinations with clear active and focused states. Use the emblem as the only portrait-sized mark. |
 | About | One personal portrait with name, professional identity, concise biography, résumé and contact actions, factual summary and companions. |
 | Experience | Chronological journey emphasizing company, role, dates, responsibilities and verified achievements. |
 | Education | Gym badge-inspired milestones with degree and diploma first. Preserve dates, institutions and results. |
@@ -81,9 +81,13 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 
 Avoid excessive glass, neon, large gradients, generic dashboard scaffolding, pill-shaped controls, repeated oversized shadows, thick nested borders, misleading statistics, slow motion and pixel body text. Use typography, material and spacing to give each component its purpose.
 
+## Finalized navigation and footer
+
+The canonical origin is https://ayush-pokedex.vercel.app. The root renders the encounter; six primary sections and the eleven existing project slugs have native routes. Exact recognized root fragments migrate by client replacement. The desktop footer shows System ready, sidebar arrow and Enter hints, and Escape on details. Tablet and handheld show System ready and the current section. The two employer-associated entries retain their existing material and opt out of indexing and sitemap inclusion pending clearance. [URL and keyboard contract](phase-02/02-NAVIGATION-CONTRACT.md)
+
 ## Decisions that remain open
 
-- Canonical domain, URL model, legacy fragments, indexing scope and static-export hosting support.
-- Contextual project navigation, catalogue return and project sibling navigation behavior.
-- Final Trainer File identifier, current résumé and summary facts.
+- Static export and arbitrary subpath hosting are optional and outside Phase 02 verification.
+- Contextual project navigation and project sibling navigation behavior.
+- Current résumé and summary facts.
 - Employer-related publication clearance, attribution and approved project assets.

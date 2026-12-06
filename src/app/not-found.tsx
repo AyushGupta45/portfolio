@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-5 py-24 text-center sm:px-8">
+    <main className="theme-pixel mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-5 py-24 text-center sm:px-8">
       <span className="mb-4 font-pixel text-[10px] uppercase tracking-[0.18em] text-amber">
         [ route not found ]
       </span>
@@ -21,6 +21,6 @@ export default function NotFound() {
           back to the world map
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

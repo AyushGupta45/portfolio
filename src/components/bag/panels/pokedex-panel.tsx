@@ -2,8 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, Play, Search } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
+import type { Project } from "@/data/projects";
+import { projectEntries as dexProjects, projectPath } from "@/lib/dex-navigation";
+import { useCatalogueSearch } from "../display-navigation";
 import { TypeBadge } from "@/components/pixel/type-badge";
 import { ProjectThumbnail } from "@/components/pixel/project-thumbnail";
 import { HexagonStats } from "@/components/shared/hexagon-stats";
@@ -14,8 +17,6 @@ const STATUS_STYLE: Record<Project["status"], string> = {
   Shipped: "text-[var(--pixel-ink)] border-[var(--pixel-ink)] bg-[var(--pixel-cream-alt)]",
   Published: "border-[var(--pixel-ink)] bg-[var(--pixel-yellow)] text-[var(--pixel-ink)]",
 };
-
-const dexProjects = projects.filter((p) => p.showInDex !== false);
 
 function useOdometer(value: number, duration = 420): number {
   const [display, setDisplay] = useState(value);
@@ -48,24 +49,8 @@ function OdometerNumber({ value }: { value: number }) {
   return <>{String(display).padStart(3, "0")}</>;
 }
 
-export function PokedexPanel() {
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-
-  useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      const parts = hash.split("/");
-      if (parts[0] === "projects" && parts[1]) {
-        setSelectedSlug(parts[1]);
-      } else {
-        setSelectedSlug(null);
-      }
-    };
-    handleHash();
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
-  const [query, setQuery] = useState("");
+export function PokedexPanel({ selected }: { selected?: Project }) {
+  const { query, setQuery } = useCatalogueSearch();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -78,10 +63,6 @@ export function PokedexPanel() {
         p.categories.some((c) => c.toLowerCase().includes(q))
     );
   }, [query]);
-
-  const selected = selectedSlug
-    ? dexProjects.find((p) => p.slug === selectedSlug) ?? null
-    : null;
 
   const selectedIndex = selected ? dexProjects.findIndex((p) => p.slug === selected.slug) : 0;
 
@@ -110,7 +91,7 @@ export function PokedexPanel() {
         </div>
 
         {/* Search Bar */}
-        <label className="relative block shrink-0 sm:w-56">
+        <label className="relative block w-full sm:w-56 sm:shrink-0">
           <span className="sr-only">Search entries</span>
           <Search
             size={12}
@@ -132,14 +113,12 @@ export function PokedexPanel() {
         /* DETAIL VIEW */
         <div key={selected.slug} className="animate-fade-up border-2 border-border bg-card p-5 space-y-5">
           {/* Back Button */}
-          <button
-            type="button"
-            onClick={() => { window.location.hash = "projects"; }}
-            className="pixel-btn flex items-center gap-2 bg-muted px-4 py-2 font-pixel text-[8px] uppercase text-foreground hover:bg-accent"
+          <Link href="/projects" scroll={false} data-project-return
+            className="dex-project-return pixel-btn flex items-center gap-2 bg-muted px-4 py-2 font-pixel text-[8px] uppercase text-foreground hover:bg-accent"
           >
             <ArrowLeft size={13} />
             BACK TO PROJECTS
-          </button>
+          </Link>
 
           {/* Banner Screenshot Preview */}
           <div className="relative group overflow-hidden cursor-default">
@@ -166,7 +145,7 @@ export function PokedexPanel() {
             </div>
             
             {/* Hover Link Overlay (Hidden on Mobile) */}
-            <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:flex items-center justify-center gap-4 z-20">
+            <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity hidden sm:flex items-center justify-center gap-4 z-20">
               {selected.demo && (
                 <a
                   href={selected.demo}
@@ -195,7 +174,7 @@ export function PokedexPanel() {
           {/* Meta Header */}
           <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
             <div>
-              <h3 className="text-xl font-bold text-foreground">{selected.name}</h3>
+              <h1 className="text-xl font-bold text-foreground">{selected.name}</h1>
               <p className="mt-0.5 font-pixel text-[8px] text-muted-foreground">
                 NO. <OdometerNumber value={selectedIndex + 1} /> · {selected.period}
               </p>
@@ -286,14 +265,17 @@ export function PokedexPanel() {
         /* GRID VIEW (6 Cards) */
         <div>
           {filtered.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="dex-project-grid gap-4">
               {filtered.map((project) => {
                 const idx = dexProjects.indexOf(project);
                 return (
-                  <div
+                  <Link
                     key={project.slug}
-                    onClick={() => { window.location.hash = `projects/${project.slug}`; }}
-                    className="hover-lift group cursor-pointer border-2 border-border bg-card p-3 flex flex-col justify-between min-w-0 transition-transform duration-300 hover:scale-[1.03] hover:border-amber"
+                    href={projectPath(project.slug)}
+                    scroll={false}
+                    data-project-card={projectPath(project.slug)}
+                    aria-label={project.name}
+                    className="dex-project-card hover-lift group cursor-pointer border-2 border-border bg-card p-3 flex flex-col justify-between min-w-0 transition-transform duration-300 hover:scale-[1.03] hover:border-amber"
                   >
                     <div>
                       {/* Project Screenshot / Dynamic Mockup */}
@@ -332,7 +314,7 @@ export function PokedexPanel() {
                         <ArrowRight size={10} />
                       </span>
                     </div>
-                  </div>
+                  </Link>
                 );
               })}
             </div>

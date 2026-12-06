@@ -15,6 +15,7 @@ type SfxName = "nav" | "select" | "back" | "boot" | "blip" | "fanfare";
 
 let ctx: AudioContext | null = null;
 let muted = false;
+let initialized = false;
 
 function readStoredMute(): boolean {
   try {
@@ -26,14 +27,18 @@ function readStoredMute(): boolean {
 
 export function isSfxMuted(): boolean {
   if (typeof window === "undefined") return true;
+  initSfxPreference();
   return muted;
 }
 
 export function initSfxPreference(): void {
+  if (initialized || typeof window === "undefined") return;
   muted = readStoredMute();
+  initialized = true;
 }
 
 export function setSfxMuted(next: boolean): void {
+  initialized = true;
   muted = next;
   try {
     window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
@@ -52,7 +57,9 @@ function getCtx(): AudioContext | null {
     if (!AC) return null;
     ctx = new AC();
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  if (ctx.state === "suspended" && navigator.userActivation?.isActive) {
+    void ctx.resume().catch(() => { /* The browser can still decline audio. */ });
+  }
   return ctx;
 }
 
@@ -86,7 +93,8 @@ function beep(
 }
 
 function play(name: SfxName, fn: () => void): void {
-  if (muted) return;
+  if (isSfxMuted()) return;
+  if ((!ctx || ctx.state !== "running") && navigator.userActivation && !navigator.userActivation.isActive) return;
   try {
     fn();
     if (typeof window !== "undefined") {

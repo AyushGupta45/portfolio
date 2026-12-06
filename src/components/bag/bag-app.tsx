@@ -1,50 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft } from "lucide-react";
-import { BagProvider, useBag } from "./bag-provider";
-import { IntroScreen } from "./intro-screen";
-import { PlayerCard } from "./player-card";
-import { BagNav } from "./bag-nav";
-import { ContentPanel } from "./content-panel";
-import { BootSequence } from "./boot-sequence";
-import { SfxToggle } from "./sfx-toggle";
-import { PixelClock } from "@/components/pixel/pixel-clock";
-import { DexCritter } from "@/components/pixel/dex-critter";
-import { PartyBar } from "./party-bar";
-import { profile } from "@/data/profile";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { legacyDestinations } from "@/lib/dex-navigation";
 import { sfx } from "@/lib/sfx";
-
-function DeviceChrome() {
-  return (
-    <>
-      <span className="bag-device-screw bag-device-screw-tl" aria-hidden="true" />
-      <span className="bag-device-screw bag-device-screw-tr" aria-hidden="true" />
-      <span className="bag-device-screw bag-device-screw-bl" aria-hidden="true" />
-      <span className="bag-device-screw bag-device-screw-br" aria-hidden="true" />
-    </>
-  );
-}
-
-/** True for ~`ms` after any dex-sfx event — drives the LED blip so the
- * hardware visibly reacts to sound. */
-function useSfxPulse(ms = 170): boolean {
-  const [pulse, setPulse] = useState(false);
-  useEffect(() => {
-    let t: number | undefined;
-    const onSfx = () => {
-      window.clearTimeout(t);
-      setPulse(true);
-      t = window.setTimeout(() => setPulse(false), ms);
-    };
-    window.addEventListener("dex-sfx", onSfx);
-    return () => {
-      window.removeEventListener("dex-sfx", onSfx);
-      window.clearTimeout(t);
-    };
-  }, [ms]);
-  return pulse;
-}
+import { IntroScreen } from "./intro-screen";
+import { BootSequence } from "./boot-sequence";
 
 /** Soft specular sheen that trails the pointer across the whole screen.
  * Desktop fine-pointer devices only; off under reduced motion. */
@@ -101,126 +62,50 @@ function CursorTrail() {
   return null;
 }
 
-const KONAMI = [
-  "arrowup",
-  "arrowup",
-  "arrowdown",
-  "arrowdown",
-  "arrowleft",
-  "arrowright",
-  "arrowleft",
-  "arrowright",
-  "b",
-  "a",
-];
-const SHINY_KEY = "dex-shiny";
-
-/** ↑↑↓↓←→←→BA toggles a gold "shiny" shell palette for this visit. */
-function useShinyMode() {
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SHINY_KEY) === "1") {
-        document.body.classList.add("theme-shiny");
-      }
-    } catch {
-      // no session storage — shiny just won't persist
-    }
-    let progress = 0;
-    const onKey = (e: KeyboardEvent) => {
-      const key = e.key.toLowerCase();
-      progress = key === KONAMI[progress] ? progress + 1 : key === KONAMI[0] ? 1 : 0;
-      if (progress === KONAMI.length) {
-        progress = 0;
-        const on = document.body.classList.toggle("theme-shiny");
-        sfx.fanfare();
-        try {
-          sessionStorage.setItem(SHINY_KEY, on ? "1" : "0");
-        } catch {
-          // ignore
-        }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-}
-
-/** Visible B-button: backs out of content on mobile, closes the dex to
- * the intro screen otherwise. Same codepath as the Escape key. */
-function BackButton() {
-  const { backOut } = useBag();
-  return (
-    <button
-      type="button"
-      onClick={backOut}
-      aria-label="Back to title screen"
-      className="pixel-module font-pixel text-[9px]"
-    >
-      <ChevronLeft size={12} />
-      <span className="hidden sm:inline">back</span>
-    </button>
-  );
-}
-
-function BagShell() {
-  const { bagOpen, booting, finishBoot } = useBag();
-
-  if (!bagOpen) return <IntroScreen />;
-
-  return <DeviceShell booting={booting} finishBoot={finishBoot} />;
-}
-
-/** The open Pokédex hardware. Split from BagShell so the sfx-pulse
- * subscription only runs while the device is actually on screen. */
-function DeviceShell({ booting, finishBoot }: { booting: boolean; finishBoot: () => void }) {
-  const { mobileView } = useBag();
-  const sfxPulse = useSfxPulse();
-
-  return (
-    <div className="bag-shell">
-      {booting && <BootSequence onDone={finishBoot} />}
-
-      <div className="bag-device">
-        <DeviceChrome />
-        <header className="bag-shell-header font-pixel relative z-100!">
-          <span className="dex-lens" aria-hidden="true">
-            <DexCritter className="lens-critter" />
-            <i className="lens-glare" />
-          </span>
-          <span className="dex-leds" data-pulse={sfxPulse} data-booting={booting} aria-hidden="true">
-            <i className="dex-led dex-led-red" />
-            <i className="dex-led dex-led-yellow" />
-            <i className="dex-led dex-led-green" />
-          </span>
-          <span className="min-w-0 flex-1 truncate">{profile.bagTitle}</span>
-          <PartyBar className="shrink-0 hidden lg:flex" />
-          <PixelClock />
-          <SfxToggle />
-          <BackButton />
-        </header>
-
-        <div className="bag-shell-body" data-mobile-view={mobileView}>
-          <div className="bag-shell-left">
-            <div className="bag-shell-player">
-              <PlayerCard />
-            </div>
-            <BagNav className="bag-shell-nav" />
-          </div>
-          <ContentPanel className="bag-shell-content" />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function BagApp() {
-  useShinyMode();
+  const router = useRouter();
+  const [booting, setBooting] = useState(false);
+  const started = useRef(false);
+
+  useLayoutEffect(() => {
+    function migrateHash() {
+      const legacy = legacyDestinations.get(window.location.hash.slice(1));
+      const prepaint = document.querySelector<HTMLStyleElement>("#dex-legacy-prepaint")?.sheet;
+      if (prepaint) prepaint.disabled = true;
+      if (!legacy) {
+        delete document.documentElement.dataset.dexLegacyEntry;
+        return;
+      }
+      document.documentElement.dataset.dexLegacyEntry = "true";
+      router.replace(legacy + window.location.search, { scroll: false });
+    }
+    migrateHash();
+    window.addEventListener("hashchange", migrateHash);
+    return () => {
+      window.removeEventListener("hashchange", migrateHash);
+      delete document.documentElement.dataset.dexLegacyEntry;
+    };
+  }, [router]);
+
+  const openBag = useCallback((keyboard = false) => {
+    if (started.current || legacyDestinations.has(window.location.hash.slice(1))) return;
+    started.current = true;
+    if (keyboard) document.documentElement.dataset.dexEntryFocus = "true";
+    sfx.boot();
+    setBooting(true);
+  }, []);
+
+  const finishBoot = useCallback(() => {
+    router.push("/about", { scroll: false });
+  }, [router]);
+
   return (
-    <BagProvider>
+    <main className="theme-pixel dex-intro-encounter" id="main-content">
       <div className="app-scanlines" aria-hidden="true" />
       <ScreenGlare />
       <CursorTrail />
-      <BagShell />
-    </BagProvider>
+      {booting ? <BootSequence onDone={finishBoot} /> : <IntroScreen openBag={openBag} />}
+    </main>
   );
 }

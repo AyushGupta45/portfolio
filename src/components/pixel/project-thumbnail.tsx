@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { withBasePath } from "@/lib/base-path";
 
 interface ProjectThumbnailProps {
   project: Project;
@@ -36,8 +37,8 @@ export function ProjectThumbnail({
       <div className={`relative ${aspectClass} ${className}`} style={{ padding: 3, background: "var(--dex-blue-dark)" }}>
         <div className="pixel-corners pixel-corners-sm relative overflow-hidden bg-black/40 w-full h-full">
           <Image
-            src={project.image}
-            alt={`${project.name} screenshot mockup`}
+            src={withBasePath("/" + project.image.replace(/^\//, ""))}
+            alt={`${project.name} screenshot`}
             fill
             unoptimized
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

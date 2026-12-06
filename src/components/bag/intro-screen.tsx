@@ -6,10 +6,9 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { profile } from "@/data/profile";
 import { projects, type ProjectCategory } from "@/data/projects";
-import { BookOpen, ChevronDown, Swords, Zap } from "lucide-react";
+import { BookOpen, ChevronDown } from "lucide-react";
 import { PixelAvatar } from "@/components/pixel/pixel-avatar";
 import { TypeBadge } from "@/components/pixel/type-badge";
-import { useBag } from "./bag-provider";
 
 const ENCOUNTER_LINE = "a wild full-stack systems engineer appeared!";
 
@@ -50,8 +49,7 @@ const FOCUS_CORNERS = [
   { pos: "br", dx: 14, dy: 14 },
 ] as const;
 
-export function IntroScreen() {
-  const { openBag, setActiveId } = useBag();
+export function IntroScreen({ openBag }: { openBag: (keyboard: boolean) => void }) {
   const scope = useRef<HTMLDivElement>(null);
   const typedEncounterLine = useTypewriter(ENCOUNTER_LINE);
   const [phase, setPhase] = useState<string>("");
@@ -78,9 +76,10 @@ export function IntroScreen() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter") {
+      if (e.key === "Enter" && !e.defaultPrevented && !e.isComposing && !e.repeat &&
+          !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target === document.body) {
         e.preventDefault();
-        openBag();
+        openBag(true);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -105,16 +104,6 @@ export function IntroScreen() {
     },
     { scope }
   );
-
-  // const openSkills = () => {
-  //   openBag();
-  //   setActiveId("skills");
-  // };
-
-  // const openProjects = () => {
-  //   openBag();
-  //   setActiveId("projects");
-  // };
 
   return (
     <div
@@ -220,28 +209,12 @@ export function IntroScreen() {
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 font-pixel text-[10px] w-full">
             <button
               type="button"
-              onClick={openBag}
+              onClick={(event) => openBag(event.detail === 0)}
               className="group pixel-btn flex w-36 sm:w-48 items-center justify-center gap-2 bg-(--dex-red) border-2 border-red-700 px-3 sm:px-4 py-2.5 sm:py-3 text-white font-bold hover:bg-red-600 hover:scale-105 transition-all shadow-md"
             >
               <BookOpen size={14} className="shrink-0 text-white" />
               <span className="text-[9px] sm:text-[10px]">OPEN POKÉDEX</span>
             </button>
-            {/* <button
-              type="button"
-              onClick={openProjects}
-              className="group pixel-btn flex w-36 sm:w-48 items-center justify-center gap-2 border-2 border-amber-500 bg-amber-500/20 px-3 sm:px-4 py-2.5 sm:py-3 text-amber-300 font-bold hover:bg-amber-500 hover:text-black hover:scale-105 transition-all shadow-md"
-            >
-              <Swords size={14} className="shrink-0 text-amber-400 group-hover:text-black transition-colors" />
-              <span className="text-[9px] sm:text-[10px]">PROJECTDEX</span>
-            </button>
-            <button
-              type="button"
-              onClick={openSkills}
-              className="group pixel-btn flex w-36 sm:w-48 items-center justify-center gap-2 border-2 border-emerald-500 bg-emerald-500/20 px-3 sm:px-4 py-2.5 sm:py-3 text-emerald-300 font-bold hover:bg-emerald-500 hover:text-black hover:scale-105 transition-all shadow-md"
-            >
-              <Zap size={14} className="shrink-0 text-emerald-400 group-hover:text-black transition-colors" />
-              <span className="text-[9px] sm:text-[10px]">MOVESET</span>
-            </button> */}
           </div>
 
           <p className="flex items-center mt-2 sm:mt-4 gap-1.5 font-pixel text-[9px] uppercase tracking-wide text-muted-foreground">
