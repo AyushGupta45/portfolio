@@ -1,11 +1,9 @@
 import type { SimpleIcon } from "simple-icons";
 
-/** Renders an official brand mark from simple-icons in its own brand color
- * (hand-rolled monochrome icons don't fit here — these need to be
- * recognizable as the actual logo, not a restyled glyph). */
+/** Decorative Simple Icons mark paired with a visible technology label. */
 export function TechIcon({
   icon,
-  size = 16,
+  size = 14,
   className,
 }: {
   icon: SimpleIcon;
@@ -18,18 +16,9 @@ export function TechIcon({
       height={size}
       viewBox="0 0 24 24"
       className={className}
-      role="img"
-      aria-label={icon.title}
-      style={{ filter: "drop-shadow(0 0 0.5px rgba(15, 23, 42, 0.8))" }}
+      aria-hidden="true"
     >
-      <title>{icon.title}</title>
-      <path
-        fill={`#${icon.hex}`}
-        stroke="rgba(15, 23, 42, 0.75)"
-        strokeWidth={0.7}
-        paintOrder="stroke fill"
-        d={icon.path}
-      />
+      <path fill="currentColor" d={icon.path} />
     </svg>
   );
 }

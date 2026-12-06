@@ -1,0 +1,142 @@
+.skills-panel, .contact-panel {
+  display: grid;
+  gap: var(--dex2-space-24);
+  min-inline-size: 0;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--dex2-space-16);
+}
+
+.dex2 :is(.skill-group, .contact-email) {
+  padding: var(--dex2-space-16);
+  border: var(--dex2-border-width) solid var(--dex2-border);
+}
+
+.skill-group {
+  display: grid;
+  gap: var(--dex2-space-12);
+}
+
+.skill-group-heading, .contact-address {
+  display: flex;
+  align-items: center;
+  gap: var(--dex2-space-12);
+  min-inline-size: 0;
+}
+
+.panel-emblem {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--dex2-radius-card);
+  background: var(--dex2-display);
+  color: var(--dex2-focus);
+}
+
+.skill-group h2, .contact-address p, .contact-email-address { margin: 0; }
+.skill-group h2 { overflow-wrap: anywhere; }
+
+.skill-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--dex2-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-technologies li {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  gap: var(--dex2-space-4);
+  padding: var(--dex2-space-4) var(--dex2-space-8);
+  border-radius: var(--dex2-radius-label);
+  background: var(--dex2-display);
+  font-size: var(--dex2-type-navigation-size);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.skill-technologies svg { flex: none; color: var(--dex2-text-secondary); }
+
+.skill-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--dex2-space-4);
+  border-block-start: var(--dex2-border-width) solid var(--dex2-border);
+}
+
+.skill-evidence .dex2-control { padding-inline: var(--dex2-space-8); }
+
+.contact-panel { max-inline-size: 62rem; }
+.contact-email { display: grid; gap: var(--dex2-space-16); }
+.contact-address { align-self: start; }
+.contact-address > div { min-inline-size: 0; }
+.contact-email-address {
+  margin-block-start: var(--dex2-space-4);
+  font-size: clamp(1rem, 4.7cqi, 1.625rem);
+  line-height: 1.28;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.contact-email-buttons, .contact-destination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dex2-space-8);
+}
+
+.contact-copy-feedback { margin-block-start: var(--dex2-space-8); }
+.contact-copy-feedback:empty { margin-block-start: 0; }
+
+.contact-online { display: grid; gap: var(--dex2-space-12); }
+.dex2 .contact-online-surface { padding: 0; }
+.contact-destinations { margin: 0; padding: 0; }
+.contact-destination + .contact-destination {
+  border-block-start: var(--dex2-border-width) solid var(--dex2-border);
+}
+
+.contact-destination { gap: 0 var(--dex2-space-8); }
+.contact-link {
+  display: flex;
+  flex: 1 1 13rem;
+  align-items: center;
+  min-block-size: var(--dex2-target-min);
+  min-inline-size: 0;
+  gap: var(--dex2-space-12);
+  padding: var(--dex2-space-12) var(--dex2-space-16);
+  border-radius: var(--dex2-radius-button);
+  color: var(--dex2-text);
+  text-decoration: none;
+}
+
+.contact-link:hover { background: var(--dex2-hover); }
+.dex2 .contact-link:focus-visible { outline-offset: calc(-1 * var(--dex2-focus-offset)); }
+.contact-link .panel-emblem { background: var(--dex2-surface-secondary); }
+.contact-link-label { display: grid; min-inline-size: 0; flex: 1; }
+.contact-link-label strong { font-size: var(--dex2-type-navigation-size); font-weight: 600; }
+.contact-link > .dex2-icon { color: var(--dex2-focus); flex: none; }
+.contact-download { margin: 0 var(--dex2-space-8) var(--dex2-space-8); }
+
+@container dex-display (min-width: 34rem) {
+  .skills-panel, .contact-panel { gap: var(--dex2-space-32); }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dex2 :is(.skill-group, .contact-email) { padding: var(--dex2-space-24); }
+  .contact-download { margin-block: 0; }
+}
+
+@container dex-display (min-width: 55rem) {
+  .contact-email { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .contact-copy-feedback { max-inline-size: 18rem; }
+}

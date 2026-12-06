@@ -99,14 +99,14 @@ export function SectionHeader({
   title: string;
   description?: string;
   action?: ReactNode;
-  as?: "h2" | "h3";
+  as?: "h1" | "h2" | "h3";
   id?: string;
 }) {
   return (
     <header className="dex2-section-header">
       <div>
         {eyebrow && <p className="dex2-metadata" data-uppercase>{eyebrow}</p>}
-        <Heading id={id} className="dex2-section-heading">{title}</Heading>
+        <Heading id={id} className={Heading === "h1" ? "dex2-page-heading" : "dex2-section-heading"}>{title}</Heading>
         {description && <p className="dex2-body">{description}</p>}
       </div>
       {action}

@@ -363,8 +363,7 @@
 
 }
 
-.pixel-panel,
-.dex-legacy {
+.pixel-panel {
   --card: var(--pixel-cream-alt);
   --card-foreground: var(--pixel-ink);
   --popover: var(--pixel-cream-alt);
@@ -456,14 +455,12 @@ a.pixel-module:hover {
   color: var(--dex-yellow);
 }
 .theme-pixel .pixel-panel a,
-.theme-pixel .pixel-panel.pixel-corners a,
-.dex-legacy.theme-pixel a {
+.theme-pixel .pixel-panel.pixel-corners a {
   color: var(--dex-red-deep);
   font-weight: 600;
 }
 .theme-pixel .pixel-panel a:hover,
-.theme-pixel .pixel-panel.pixel-corners a:hover,
-.dex-legacy.theme-pixel a:hover {
+.theme-pixel .pixel-panel.pixel-corners a:hover {
   color: var(--dex-red);
 }
 
@@ -925,100 +922,6 @@ a.pixel-module:hover {
 }
 
 /* ===================================================================
-   LEGACY DISPLAY EXTRAS — segmented stat bars, PP counters and signal bars.
-   =================================================================== */
-.dex-stat-row {
-  display: grid;
-  grid-template-columns: 64px 1fr 28px;
-  align-items: center;
-  gap: 8px;
-}
-.dex-stat-label {
-  font-family: var(--font-pixel), var(--font-mono), monospace;
-  font-size: 7px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--pixel-ink-dim);
-}
-.dex-stat-value {
-  font-family: var(--font-pixel), var(--font-mono), monospace;
-  font-size: 8px;
-  text-align: right;
-  color: var(--pixel-ink);
-}
-/* numeric readout tinted to match the bar's band */
-.dex-stat-value[data-level="high"] {
-  color: var(--pixel-forest);
-}
-.dex-stat-value[data-level="mid"] {
-  color: color-mix(in oklch, var(--dex-yellow) 55%, var(--pixel-ink));
-}
-.dex-stat-value[data-level="low"] {
-  color: var(--pixel-red);
-}
-.dex-stat-bar {
-  display: flex;
-  gap: 2px;
-}
-.dex-stat-seg {
-  height: 8px;
-  flex: 1;
-  background: var(--pixel-cream-alt);
-  border: 1px solid
-    color-mix(in oklch, var(--pixel-brown) 45%, var(--pixel-cream));
-}
-.dex-stat-seg[data-filled="true"][data-level="low"] {
-  background: var(--pixel-red);
-}
-.dex-stat-seg[data-filled="true"][data-level="mid"] {
-  background: var(--dex-yellow);
-}
-.dex-stat-seg[data-filled="true"][data-level="high"] {
-  background: var(--pixel-grass);
-}
-
-.pp-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
-  padding: 2px 6px;
-  border: 2px solid var(--pixel-brown);
-  background: var(--pixel-cream-alt);
-  font-family: var(--font-pixel), var(--font-mono), monospace;
-  font-size: 7px;
-  letter-spacing: 0.05em;
-  color: var(--pixel-ink-dim);
-}
-
-.signal-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
-.signal-bars span {
-  width: 4px;
-  background: currentColor;
-  opacity: 0.35;
-}
-.signal-bars span:nth-child(1) {
-  height: 4px;
-  opacity: 1;
-}
-.signal-bars span:nth-child(2) {
-  height: 7px;
-  opacity: 1;
-}
-.signal-bars span:nth-child(3) {
-  height: 9px;
-  opacity: 1;
-}
-.signal-bars span:nth-child(4) {
-  height: 12px;
-}
-
-/* ===================================================================
    BOOT SEQUENCE — classic Pokédex power-on overlay.
    =================================================================== */
 .boot-overlay {
@@ -1283,192 +1186,6 @@ body.theme-shiny .bag-device {
 }
 
 /* ===================================================================
-   LIVING PROJECTDEX � staggered stat-bar fill + blinking critter.
-   =================================================================== */
-.dex-stat-seg[data-filled="true"] {
-  animation: seg-fill 0.3s steps(2) backwards;
-  animation-delay: calc(var(--seg-i, 0) * 42ms);
-}
-@keyframes seg-fill {
-  from {
-    background: var(--pixel-cream-alt);
-  }
-}
-.critter-blink {
-  animation: critter-blink-kf 4.4s step-end infinite;
-}
-@keyframes critter-blink-kf {
-  0%,
-  90%,
-  100% {
-    opacity: 0;
-  }
-  91%,
-  95% {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .critter-blink {
-    display: none;
-  }
-}
-
-/* ===================================================================
-   POK�GEAR CALL MODAL � dialing screen when you "call" the email.
-   =================================================================== */
-.call-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 220;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: color-mix(in oklch, var(--background) 72%, black);
-}
-.call-dialog {
-  width: min(330px, 92vw);
-  background: var(--pixel-cream);
-  border: 3px solid var(--pixel-brown);
-  box-shadow: 6px 6px 0 0 color-mix(in oklch, var(--dex-red-deep) 80%, black);
-  padding: 14px;
-  animation: pixel-panel-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.call-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 108px;
-  padding: 18px 10px;
-  background: var(--dex-blue-dark);
-  border: 2px solid var(--pixel-brown);
-  color: var(--pixel-cream);
-  font-family: var(--font-pixel), var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-}
-.call-screen .call-email {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  text-transform: none;
-  letter-spacing: 0;
-  word-break: break-all;
-  color: var(--dex-yellow);
-}
-.call-wave {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 16px;
-}
-.call-wave i {
-  width: 4px;
-  height: 5px;
-  background: var(--dex-yellow);
-  animation: call-wave-kf 0.55s ease-in-out infinite;
-}
-.call-wave i:nth-child(2) {
-  animation-delay: 0.09s;
-}
-.call-wave i:nth-child(3) {
-  animation-delay: 0.18s;
-}
-.call-wave i:nth-child(4) {
-  animation-delay: 0.27s;
-}
-.call-wave i:nth-child(5) {
-  animation-delay: 0.36s;
-}
-@keyframes call-wave-kf {
-  0%,
-  100% {
-    height: 5px;
-  }
-  50% {
-    height: 16px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .call-wave i {
-    animation: none;
-    height: 12px;
-  }
-}
-.call-hangup {
-  margin-top: 12px;
-  width: 100%;
-  padding: 9px 12px;
-  font-family: var(--font-pixel), var(--font-mono), monospace;
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pixel-cream);
-  background: var(--dex-red);
-  border: 2px solid var(--dex-red-deep);
-  cursor: pointer;
-}
-.call-hangup:hover {
-  filter: brightness(1.12);
-}
-.call-hangup:active {
-  transform: translateY(1px);
-}
-
-/* ===================================================================
-   MOVESET � type-tinted cards with a hover lift.
-   =================================================================== */
-.move-card {
-  border-left: 6px solid var(--move-accent, var(--amber));
-  transition:
-    transform 0.12s steps(3),
-    box-shadow 0.12s steps(3),
-    border-color 0.12s ease;
-}
-.move-card:hover {
-  transform: translate(-2px, -2px);
-  border-color: color-mix(in oklch, var(--move-accent) 65%, var(--border));
-  box-shadow: 4px 4px 0 0
-    color-mix(in oklch, var(--move-accent) 40%, transparent);
-}
-.moves-head {
-  color: var(--move-accent, var(--amber));
-}
-.moves-head h3 {
-  color: var(--foreground);
-}
-.move-card .pp-chip {
-  border-color: color-mix(in oklch, var(--move-accent) 55%, var(--pixel-brown));
-}
-.move-card .pixel-tag:hover {
-  border-color: var(--move-accent);
-  color: color-mix(in oklch, var(--move-accent) 70%, var(--pixel-ink));
-}
-
-/* Shared hover-lift — the moveset card's hover, generalized. Tint via
- * --lift-accent (defaults to amber). */
-.hover-lift {
-  transition:
-    transform 0.12s steps(3),
-    box-shadow 0.12s steps(3),
-    border-color 0.12s ease;
-}
-.hover-lift:hover {
-  transform: translate(-2px, -2px);
-  border-color: color-mix(in oklch, var(--lift-accent, var(--amber)) 65%, var(--border));
-  box-shadow: 4px 4px 0 0 color-mix(in oklch, var(--lift-accent, var(--amber)) 40%, transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hover-lift:hover {
-    transform: none;
-  }
-}
-
-/* ===================================================================
    POKÉDEX BOOT SCREEN — autofocus reticle locked onto the trainer
    sprite.
    =================================================================== */
@@ -1571,9 +1288,3 @@ body.theme-shiny .bag-device {
 
 .dex-intro-encounter { min-block-size: 100dvh; }
 html[data-dex-legacy-entry] .dex-intro-encounter { visibility: hidden; }
-.dex-legacy.theme-pixel {
-  background: transparent;
-  color: var(--foreground);
-  cursor: auto;
-}
-.dex-legacy.theme-pixel * { cursor: revert !important; }

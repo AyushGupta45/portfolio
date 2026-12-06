@@ -239,8 +239,7 @@ html:has(.dex-stage) {
 .dex-menu-content { padding: var(--dex2-space-16); }
 .dex-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--dex2-space-12); margin-block-end: var(--dex2-space-8); }
 
-.dex-legacy { min-inline-size: 0; }
-.dex-stage :is(.dex-display, .dex-sidebar, .dex-legacy *) {
+.dex-stage :is(.dex-display, .dex-sidebar) {
   scrollbar-width: thin;
   scrollbar-color: var(--dex2-border-strong) var(--dex2-display);
 }

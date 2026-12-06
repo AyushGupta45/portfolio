@@ -298,17 +298,15 @@
   gap: var(--dex2-space-16);
 }
 
-.dex2 .dex2-section-header h2,
-.dex2 .dex2-section-header h3,
-.dex2 .dex2-section-header p {
+.dex2 .dex2-section-header :is(h1, h2, h3, p) {
   margin: 0;
 }
 
-.dex2 .dex2-section-header p + :is(h2, h3) {
+.dex2 .dex2-section-header p + :is(h1, h2, h3) {
   margin-block-start: var(--dex2-space-8);
 }
 
-.dex2 .dex2-section-header :is(h2, h3) + p {
+.dex2 .dex2-section-header :is(h1, h2, h3) + p {
   margin-block-start: var(--dex2-space-12);
   max-inline-size: 68ch;
 }

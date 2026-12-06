@@ -75,8 +75,8 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 | Education | Primary degree and diploma milestones with original geometric category emblems, dates, schools, existing notes and distinct score types. A compact history groups HSC and SSC below. |
 | Projects | Searchable Projectdex grouped as Featured, Additional and Earlier. Stable entry numbers, proportionally contained screenshots and neutral technical labels. A shared card component also supplies About's compact variant. |
 | Project details | Context-aware return, title and summary precede real screenshot evidence. Available actions, overview, features, technical implementation and grouped stack follow the existing registry. Restricted entries remain text-led with their existing permissions boundary. |
-| Skills | Group factual abilities, muted labels and technology icons, with project associations where supported. |
-| Contact | Lead with email and give GitHub, LinkedIn and résumé clearly named actions. |
+| Skills | A one- or two-column display grid groups the 41 existing technology labels into Frontend, Backend & APIs, AI & Automation, Data & Storage, Languages and Developer Tools. Muted icon-and-label chips wrap naturally. Three public project examples use exact technology matches. |
+| Contact | Lead with a selectable email address and native Send and Copy actions in one secondary surface. Announce clipboard success or manual fallback inline. The online rows preserve GitHub, LinkedIn and separate résumé open and download actions. |
 | Mobile | Recognizable handheld device, compact hardware, native document scrolling and accessible bottom navigation. |
 
 Avoid excessive glass, neon, large gradients, generic dashboard scaffolding, pill-shaped controls, repeated oversized shadows, thick nested borders, misleading statistics, slow motion and pixel body text. Use typography, material and spacing to give each component its purpose.
@@ -84,6 +84,8 @@ Avoid excessive glass, neon, large gradients, generic dashboard scaffolding, pil
 ## Finalized navigation and footer
 
 The canonical origin is https://ayush-pokedex.vercel.app. The root renders the encounter; six primary sections and the eleven existing project slugs have native routes. Exact recognized root fragments migrate by client replacement. The desktop footer shows System ready, sidebar arrow and Enter hints, and Escape on details. Tablet and handheld show System ready and the current section. Detail routes use a desktop project navigator in stable registry order. In-app detail return restores the catalogue or About origin, including its scroll and card focus. Modified or direct entries use Projectdex as the fallback. The two employer-associated entries retain their existing material and opt out of indexing and sitemap inclusion pending clearance. [URL and keyboard contract](phase-02/02-NAVIGATION-CONTRACT.md) · [Project navigation](phase-05/03-PROJECT-NAVIGATION-CONTRACT.md)
+
+All six production panels now render within the shared display without the temporary legacy panel wrapper. Not Found and the Konami toast still use retained pixel styling. Exact legacy fragment entry retains the root prepaint safeguard. [Cleanup and consumers](phase-06/03-LEGACY-CLEANUP-AND-CONSUMERS.md)
 
 ## Decisions that remain open
 
