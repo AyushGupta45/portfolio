@@ -4,7 +4,7 @@
 
 Build a contemporary electronic Pokédex with enough character to read as a Pokémon-inspired device. The balance is approximately 80% modern and 20% retro. Matte red hardware, warm ivory displays, a blue lens, two small LEDs and sparse physical details establish the identity. Let the portfolio content carry the screen. Use clear alignment, rectangular controls, readable content, quiet separators and enough space between distinct groups.
 
-The [foundation tokens](phase-01/01-DESIGN-TOKENS.md) are the implementation source for exact values. The Phase 02 shell uses this foundation. Its encounter and content compositions still use their incumbent designs until the relevant migration phases are approved.
+The [foundation tokens](phase-01/01-DESIGN-TOKENS.md) are the implementation source for exact values. The Phase 02 shell and Phase 03 encounter, boot and Trainer Profile use this foundation. Other compositions keep their incumbent designs until their migration phases are approved.
 
 ## Palette and hierarchy
 
@@ -67,10 +67,10 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 
 | Screen | Approved direction |
 |---|---|
-| Intro | Premium startup encounter with existing portrait, Pokémon companions, prominent identity and Enter Pokédex action. |
+| Intro | Centered compact red device with the existing portrait, supporting Pikachu and Lucario, Geist identity and Open Pokédex. The 800ms Trainer File transition preserves skip and reduced-motion entry. |
 | Hardware shell | Slim matte red enclosure, blue lens, small LEDs, branding, sound control, ivory display and compact footer. |
 | Sidebar | Poké Ball emblem, Trainer File, ID / 001 and six numbered destinations with clear active and focused states. Use the emblem as the only portrait-sized mark. |
-| About | One personal portrait with name, professional identity, concise biography, résumé and contact actions, factual summary and companions. |
+| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. A three-item factual summary leads to six muted companion tiles and a secondary dialogue control. |
 | Experience | Chronological journey emphasizing company, role, dates, responsibilities and verified achievements. |
 | Education | Gym badge-inspired milestones with degree and diploma first. Preserve dates, institutions and results. |
 | Projects | Numbered Projectdex, real project imagery, readable titles, concise descriptions, labels and search. |
@@ -89,5 +89,5 @@ The canonical origin is https://ayush-pokedex.vercel.app. The root renders the e
 
 - Static export and arbitrary subpath hosting are optional and outside Phase 02 verification.
 - Contextual project navigation and project sibling navigation behavior.
-- Current résumé and summary facts.
+- Confirm résumé currency before making any claim about its date or coverage.
 - Employer-related publication clearance, attribution and approved project assets.

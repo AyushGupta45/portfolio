@@ -1,91 +1,51 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { projects } from "@/data/projects";
+import { useEffect, useRef } from "react";
+import { Button, PokeBallEmblem } from "@/components/dex2/primitives";
 
-const STEPS = 12;
-const STEP_MS = 110;
-const ENTRY_COUNT = projects.filter((p) => p.showInDex !== false).length;
-const LINES = [
-  "dex os v2.6",
-  "memory check ok",
-  `scanning entries... ${String(ENTRY_COUNT).padStart(3, "0")} found`,
-  "battery ok",
-  "ready",
-];
-
-/** Classic Pokédex power-on: lens glow, LED sweep, segmented loading bar
- * with memory-check readout, then a one-frame CRT flash before handover.
- * Skippable with any click/key; instant under prefers-reduced-motion. */
 export function BootSequence({ onDone }: { onDone: () => void }) {
-  const [filled, setFilled] = useState(0);
-  const [flashing, setFlashing] = useState(false);
-  const doneRef = useRef(false);
-  const finish = useCallback(() => {
-    if (doneRef.current) return;
-    doneRef.current = true;
-    onDone();
-  }, [onDone]);
+  const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      finish();
+    if (!frame.current) return;
+    const duration = Number.parseFloat(getComputedStyle(frame.current).getPropertyValue("--dex2-motion-boot"));
+    if (!duration) {
+      onDone();
       return;
     }
 
-    let progress = 0;
-    let ready: number | undefined;
-    const interval = window.setInterval(() => {
-      if (progress === STEPS) {
-        window.clearInterval(interval);
-        ready = window.setTimeout(() => setFlashing(true), 220);
-        return;
-      }
-      setFilled(++progress);
-    }, STEP_MS);
+    const skip = frame.current.querySelector("button");
+    if (document.documentElement.dataset.dexEntryFocus === "true") skip?.focus({ preventScroll: true });
 
-    const skip = () => finish();
-    window.addEventListener("keydown", skip);
-    window.addEventListener("pointerdown", skip);
-    return () => {
-      window.clearInterval(interval);
-      window.clearTimeout(ready);
-      window.removeEventListener("keydown", skip);
-      window.removeEventListener("pointerdown", skip);
+    const timer = window.setTimeout(onDone, duration);
+    const onKey = (event: KeyboardEvent) => {
+      const nativeSkip = event.target === skip && (event.key === "Enter" || event.key === " ");
+      if (nativeSkip || event.key === "Tab" || event.repeat || event.isComposing ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+      event.preventDefault();
+      onDone();
     };
-  }, [finish]);
-
-  // Flash fires after the bar fills; hand over mid-flash.
-  useEffect(() => {
-    if (!flashing) return;
-    const t = window.setTimeout(finish, 130);
-    return () => window.clearTimeout(t);
-  }, [flashing, finish]);
-
-  const lineIndex = Math.min(
-    Math.floor((filled / STEPS) * LINES.length),
-    LINES.length - 1
-  );
+    const onPointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && skip?.contains(event.target)) return;
+      onDone();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [onDone]);
 
   return (
-    <div className="boot-overlay" role="status" aria-label="Booting">
-      {flashing && <div className="boot-flash" aria-hidden="true" />}
-      <span className="boot-lens" aria-hidden="true" />
-      <span className="boot-leds" aria-hidden="true">
-        <i className="dex-led dex-led-red" />
-        <i className="dex-led dex-led-yellow" />
-        <i className="dex-led dex-led-green" />
-      </span>
-      <div className="boot-progress" aria-hidden="true">
-        {Array.from({ length: STEPS }, (_, i) => (
-          <span key={i} data-on={i < filled ? "true" : "false"} />
-        ))}
+    <div className="encounter-boot" ref={frame}>
+      <div className="encounter-boot-content">
+        <PokeBallEmblem />
+        <p className="dex2-section-heading" role="status">Opening Trainer File</p>
+        <span className="encounter-boot-track" aria-hidden="true"><span /></span>
+        <Button variant="quiet" onClick={onDone}>Skip startup</Button>
       </div>
-      <p className="boot-text" aria-live="polite">
-        {LINES[lineIndex]}
-      </p>
-      <p className="boot-hint">press any key to skip</p>
     </div>
   );
 }

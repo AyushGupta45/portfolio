@@ -1,76 +1,88 @@
-"use client";
-
-import Image from "next/image";
+import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
+import { ActionLink, Icon, Surface } from "@/components/dex2/primitives";
+import { PixelAvatar } from "@/components/pixel/pixel-avatar";
+import { PokemonStill } from "@/components/pixel/pokemon-still";
 import { profile } from "@/data/profile";
 import { DREAM_TEAM } from "@/data/dream-team";
-import { TrainerProfile } from "@/components/pixel/trainer-profile";
-import { TypeBadge } from "@/components/pixel/type-badge";
+import { education } from "@/data/education";
+import { experience } from "@/data/experience";
+import { withBasePath } from "@/lib/base-path";
+import { projectEntries } from "@/lib/dex-navigation";
+import { TrainerDialogue } from "./trainer-dialogue";
+import "./trainer-profile.css";
+
+const currentJob = experience.find(({ current }) => current);
+const discipline = education[0]?.degree.split(" in ").at(-1);
+const academicField = discipline === "AI & Data Science" ? "Artificial Intelligence and Data Science" : discipline;
+const background = currentJob
+  ? `Currently a ${currentJob.role} at ${currentJob.company}${academicField ? `, with an academic background in ${academicField}` : ""}.`
+  : academicField && `My academic background is in ${academicField}.`;
+const tones: Record<string, string> = { Electric: "electric", Fire: "fire", Water: "water", Ghost: "psychic", Fighting: "ground" };
+
+const highlights = [
+  { label: "Registered projects", value: projectEntries.length },
+  { label: "Current employer", value: currentJob?.company === "Tata Consultancy Services" ? "TCS" : currentJob?.company },
+  { label: "Academic field", value: discipline === "AI & Data Science" ? "AI & DS" : discipline },
+];
 
 export function TrainerProfilePanel() {
   return (
-    <div className="space-y-6">
-      {/* 1. Full-Width Landscape Trainer Card */}
-      <TrainerProfile />
-
-      {/* 2. Trainer Lore & Background Section */}
-      <div className="border-2 border-border bg-card p-5 space-y-4 shadow-sm">
-        <h3 className="font-pixel text-[9px] uppercase tracking-[0.14em] text-[var(--pixel-red)] font-bold">
-          Trainer Lore & Background
-        </h3>
-        {profile.about.map((paragraph, i) => (
-          <p key={i} className="text-sm leading-relaxed text-foreground font-medium text-readable">
-            {paragraph}
+    <article className="trainer-profile-content" aria-labelledby="trainer-name">
+      <section className="trainer-hero" aria-labelledby="trainer-name">
+        <p className="dex2-metadata trainer-eyebrow" data-uppercase>Trainer Profile</p>
+        <figure className="trainer-portrait">
+          <PixelAvatar priority />
+          <figcaption className="dex2-metadata" data-compact>ID / 001</figcaption>
+        </figure>
+        <div className="trainer-identity">
+          <h1 id="trainer-name" className="dex2-about-name">{profile.name}</h1>
+          <p className="trainer-role">{profile.role}</p>
+          <p className="trainer-location dex2-secondary">
+            <Icon><MapPin /></Icon>
+            {profile.location.split(",")[0]}
           </p>
-        ))}
-      </div>
-
-      {/* 3. Dream Team Party Showcase Card */}
-      <div className="border-2 border-border bg-card p-4 sm:p-5 shadow-sm">
-        <div className="flex items-center justify-between border-b border-border pb-3 mb-4 gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber animate-pulse shrink-0" />
-            <h3 className="font-pixel text-[8px] sm:text-[9px] uppercase tracking-[0.12em] text-foreground font-bold truncate">
-              Trainer Dream Team Party (6/6)
-            </h3>
+          <p className="trainer-summary dex2-body">
+            I build applications at the intersection of full-stack development, AI and automation. {background}
+          </p>
+          <div className="trainer-actions">
+            <ActionLink href={withBasePath(profile.links.resume)} variant="primary" target="_blank" rel="noopener"
+              aria-label="View résumé (opens in a new tab)" trailingIcon={<ExternalLink />}>
+              View résumé
+            </ActionLink>
+            <ActionLink href="/contact" clientNavigation scroll={false} trailingIcon={<ArrowRight />}>
+              Contact
+            </ActionLink>
           </div>
-          <span className="font-pixel text-[7px] sm:text-[8px] text-(--pixel-forest) font-bold tracking-[0.12em] text-right">
-            STATUS: ALL HEALED & READY
-          </span>
         </div>
+      </section>
 
-        <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-          {DREAM_TEAM.map((pokemon) => (
-            <div
-              key={pokemon.id}
-              className="hover-lift flex flex-col items-center border-2 border-border bg-black/10 p-3 text-center group"
-            >
-              <div className="relative h-16 w-16 sm:h-24 sm:w-24 mb-2">
-                <Image
-                  src={pokemon.image}
-                  alt={pokemon.name}
-                  fill
-                  unoptimized
-                  className="object-contain transition-transform group-hover:scale-110"
-                />
-              </div>
-              <span className="text-xs sm:text-sm font-bold text-foreground truncate w-full">
-                {pokemon.name}
-              </span>
-              <span className="font-pixel text-[8px] font-bold text-[var(--pixel-red)]">
-                Lv. {pokemon.level}
-              </span>
-              <div className="mt-1 flex flex-wrap gap-1 justify-center">
-                {pokemon.type.map((t) => (
-                  <TypeBadge key={t} type={t} className="text-[7px] !px-1.5 !py-0.5 !border !border-[var(--pixel-ink)] !shadow-none" />
-                ))}
-              </div>
-              <p className="mt-2 font-pixel text-[7px] text-muted-foreground leading-tight w-full line-clamp-2">
-                {pokemon.role}
-              </p>
+      <Surface tone="secondary" className="trainer-highlights">
+        <dl aria-label="Profile highlights">
+          {highlights.filter(({ value }) => value !== undefined).map(({ label, value }) => (
+            <div key={label}>
+              <dt className="dex2-metadata" data-uppercase>{label}</dt>
+              <dd className="dex2-section-heading">{value}</dd>
             </div>
           ))}
+        </dl>
+      </Surface>
+
+      <section className="trainer-team" aria-labelledby="dream-team-title">
+        <div className="trainer-team-heading">
+          <h2 id="dream-team-title" className="dex2-section-heading">Dream team</h2>
+          <span className="dex2-metadata">PARTY / {String(DREAM_TEAM.length).padStart(2, "0")}</span>
         </div>
-      </div>
-    </div>
+        <ul className="trainer-roster">
+          {DREAM_TEAM.map((pokemon) => (
+            <li key={pokemon.id} data-tone={tones[pokemon.type[0]] ?? "normal"}>
+              <PokemonStill pokemon={pokemon} decorative className="trainer-team-sprite" />
+              <p className="trainer-companion-name">{pokemon.name}</p>
+              <p className="trainer-companion-types dex2-secondary">{pokemon.type.join(" · ")}</p>
+            </li>
+          ))}
+        </ul>
+        <TrainerDialogue />
+      </section>
+    </article>
   );
 }

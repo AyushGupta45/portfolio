@@ -41,15 +41,25 @@ export function IconButton({ type = "button", className, children, ...props }: I
   );
 }
 
-type ActionLinkProps = ComponentPropsWithoutRef<"a"> & Icons & { href: string; variant?: ButtonVariant };
+type ActionLinkProps = ComponentPropsWithoutRef<"a"> & Icons & {
+  href: string;
+  variant?: ButtonVariant;
+  clientNavigation?: boolean;
+  scroll?: boolean;
+};
 
 export function ActionLink({
-  variant = "secondary", leadingIcon, trailingIcon, className, children, ...props
+  variant = "secondary", leadingIcon, trailingIcon, className, children, clientNavigation, scroll, ...props
 }: ActionLinkProps) {
+  const controlClass = `dex2-control dex2-button ${className ?? ""}`;
+  const content = <ControlContent leadingIcon={leadingIcon} trailingIcon={trailingIcon}>{children}</ControlContent>;
+
+  if (clientNavigation) {
+    return <Link {...props} scroll={scroll} className={controlClass} data-variant={variant}>{content}</Link>;
+  }
+
   return (
-    <a {...props} className={`dex2-control dex2-button ${className ?? ""}`} data-variant={variant}>
-      <ControlContent leadingIcon={leadingIcon} trailingIcon={trailingIcon}>{children}</ControlContent>
-    </a>
+    <a {...props} className={controlClass} data-variant={variant}>{content}</a>
   );
 }
 

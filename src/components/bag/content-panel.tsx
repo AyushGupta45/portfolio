@@ -8,7 +8,6 @@ import { MovesetPanel } from "./panels/moveset-panel";
 import { PokegearPanel } from "./panels/pokegear-panel";
 
 const PANELS = {
-  about: TrainerProfilePanel,
   experience: JourneyPanel,
   education: EducationPanel,
   skills: MovesetPanel,
@@ -16,6 +15,8 @@ const PANELS = {
 };
 
 export function ContentPanel({ section, project }: { section: BagItemId; project?: Project }) {
+  if (section === "about") return <TrainerProfilePanel />;
+
   const item = BAG_ITEMS.find(({ id }) => id === section);
   const Panel = section === "projects" ? undefined : PANELS[section];
 
