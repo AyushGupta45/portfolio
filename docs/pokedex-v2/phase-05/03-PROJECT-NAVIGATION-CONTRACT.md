@@ -1,0 +1,16 @@
+# Project navigation contract
+
+Catalogue and About cards are native links to canonical detail routes. An ordinary in-app card activation records the source route and card on the new detail history entry. Modified clicks, middle-click and copied URLs preserve native behaviors and enter as direct links in the destination tab. Search stays in the mounted shell.
+
+| Entry | Explicit return, including Escape | Restoration |
+|---|---|---|
+| Catalogue card | Back to Projectdex traverses to the source entry. | Restore the saved catalogue display or document position, search query and originating card focus. |
+| About card | Back to About traverses to the source entry. | Restore the saved About position and original Selected projects card focus. |
+| Direct detail, reload or legacy link | Back to Projectdex opens the catalogue. | Start at the top of the catalogue. |
+| Sibling project | Retain the detail history slot and original entry context. | Replace the current detail slot, preserving the ability to return to its source. Browser Forward reopens the most recently viewed sibling in that slot. |
+
+Native Back and Forward remain browser actions. The history marker is scoped to the current shell lifetime. The shell stores the latest scroll position per destination, and uses a prevent-scroll focus transfer so focus restoration does not change that position. A missing origin card falls back to the main landmark. Sibling navigation uses stable registry ordering, independent of group placement and search.
+
+The desktop contextual navigator occupies the existing sidebar and keeps Trainer File. Its return link precedes all eleven entries in registry order. The current project is marked with the existing selected style and aria-current. Ordinary arrow navigation uses the shared sidebar behavior. A header return link is available in the detail on every viewport, and Previous and Next project links appear below the detail. Mobile retains Profile, Work and Menu. An open native dialog or editable field takes priority over Escape. The catalogue keeps the original six-section desktop sidebar.
+
+The contextual system makes no canonical route, query string or sitemap changes. Phase 04 held context for catalogue cards only. This contract expands that behavior to both origin routes and sibling navigation.

@@ -70,11 +70,11 @@ type NavItemProps = {
   active?: boolean;
   showActiveIndicator?: boolean;
 } & (
-  { href: string; onClick?: never; scroll?: boolean; onNavigate?: () => void } |
-  { href?: never; onClick: () => void; scroll?: never; onNavigate?: never }
+  { href: string; onClick?: never; scroll?: boolean; replace?: boolean; onNavigate?: () => void } |
+  { href?: never; onClick: () => void; scroll?: never; replace?: never; onNavigate?: never }
 );
 
-export function NavItem({ number, label, icon, active, showActiveIndicator = true, href, onClick, scroll, onNavigate }: NavItemProps) {
+export function NavItem({ number, label, icon, active, showActiveIndicator = true, href, onClick, scroll, replace, onNavigate }: NavItemProps) {
   const className = "dex2-nav-item dex2-navigation";
   const content = (
     <>
@@ -86,7 +86,7 @@ export function NavItem({ number, label, icon, active, showActiveIndicator = tru
   );
 
   if (href !== undefined) {
-    return <Link href={href} scroll={scroll} onNavigate={onNavigate} className={className} aria-current={active ? "page" : undefined}>{content}</Link>;
+    return <Link href={href} scroll={scroll} replace={replace} onNavigate={onNavigate} className={className} aria-current={active ? "page" : undefined}>{content}</Link>;
   }
 
   return <button type="button" onClick={onClick} className={className} aria-current={active || undefined}>{content}</button>;

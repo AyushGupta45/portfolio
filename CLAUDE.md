@@ -71,9 +71,8 @@ chrome), `DexCritter` (the original critter silhouette used by Projectdex entrie
 re-scopes the shared semantic CSS tokens (`--card`, `--foreground`, `--border`, …) to a light cream
 palette inside itself — existing component classNames (`bg-card`, `text-foreground`,
 `text-muted-foreground`) read correctly against either the dark overworld or a light panel
-automatically, with no per-component color-class forking. `src/lib/pixel-types.ts` maps
-`ProjectCategory` to a restrained Pokémon-style "type" badge language (design vocabulary only, not a
-literal claim about a project).
+automatically, with no per-component color-class forking. Projectdex uses the shared display tokens
+and the categories in `src/data/projects.ts`. Its detail stack groups are in `src/lib/project-technology.ts`.
 
 **Styling has no `tailwind.config.js`.** Tailwind v4 is configured CSS-first via `@theme` in
 `globals.css` (see `components.json`'s `"tailwind": { "config": "" }`). shadcn/ui is set up with

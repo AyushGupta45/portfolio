@@ -1,3 +1,4 @@
+import { Code2 } from "lucide-react";
 import { Surface } from "@/components/dex2/primitives";
 import { experience } from "@/data/experience";
 import "./professional-records.css";
@@ -20,7 +21,8 @@ export function JourneyPanel() {
             <Surface tone="secondary" className="journey-record">
               <div className="journey-identity">
                 <span className="journey-monogram" aria-hidden="true">
-                  {job.company.split(" ").map((word) => word[0]).slice(0, 3).join("")}
+                  {job.company === "Self-employed" ? <Code2 size={19} /> :
+                    job.company.split(" ").map((word) => word[0]).slice(0, 3).join("")}
                 </span>
                 <div>
                   <h2 className="dex2-section-heading">{job.role}</h2>

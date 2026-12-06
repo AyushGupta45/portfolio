@@ -4,6 +4,8 @@ export type ProjectCategory =
   | "Embedded Systems"
   | "AI / ML"
   | "Automation"
+  | "Android"
+  | "Machine learning"
   | "Infrastructure"
   | "Web Development";
 
@@ -11,16 +13,14 @@ export interface Project {
   slug: string;
   name: string;
   tagline: string;
-  /** Short bold lead line shown above `description` in the Projectdex
-   * detail panel. Optional — when absent the description renders alone. */
+  /** Concise summary displayed before the detailed overview. */
   lead?: string;
   description: string;
   categories: ProjectCategory[];
   tech: string[];
   achievements: string[];
-  /** Screenshot image URI (e.g., /projects/scrapeflow.png). Optional — if omitted,
-   * the UI automatically generates a sleek, retro code canvas thumbnail mockup! */
-  image?: string;
+  implementation?: string;
+  image?: { src: string; width: number; height: number; alt: string };
   /** Live demo URL (e.g., https://meetai-steel.vercel.app). Optional — if omitted,
    * only the GitHub repo button will be rendered. */
   demo?: string;
@@ -44,7 +44,9 @@ export const projects: Project[] = [
       "build web-scraping pipelines on a node canvas — with AI that understands HTML",
     lead: "A visual workflow platform for web scraping and data processing.",
     description:
-      "Drag and drop nodes like 'Launch Browser', 'Extract Data with AI', 'Filter Array', and 'Export CSV', then connect them into a pipeline that runs on demand or on a schedule. AI is embedded directly in the pipeline — extract structured data from any page with natural-language prompts, then summarize, analyze sentiment, generate charts, and produce full analytical reports inside the same workflow.",
+      "Drag and drop nodes like 'Launch Browser', 'Extract Data with AI', 'Filter Array', and 'Export CSV', then connect them into a pipeline for collecting and processing web data.",
+    implementation:
+      "Workflows can run on demand or on a schedule. An AI node accepts natural-language prompts for structured extraction, and a workflow can summarize results, analyze sentiment, produce charts and generate reports.",
     categories: ["Web Development", "AI / ML", "Automation"],
     tech: [
       "TypeScript",
@@ -65,7 +67,7 @@ export const projects: Project[] = [
       "natural-language data extraction embedded as a pipeline node",
       "runs on demand or scheduled; exports straight to CSV",
     ],
-    image: "/projects/scrapeflow.png",
+    image: { src: "/projects/scrapeflow.png", width: 1917, height: 907, alt: "ScrapeFlow workflow editor with connected scraping and data-processing nodes" },
     demo: "https://scrape-flow-steel.vercel.app",
     github: "https://github.com/AyushGupta45/ScrapeFlow",
     period: "Aug 2025 — Apr 2026",
@@ -78,7 +80,9 @@ export const projects: Project[] = [
       "mock one-on-ones with AI agents — transcripts, summaries & contextual chat",
     lead: "A full-stack mock-call meeting platform.",
     description:
-      "Create AI agents, hold one-on-one meetings with them, and get detailed summaries, transcripts, and contextual chats afterwards. Built end-to-end with Next.js SSR, a tRPC API layer over Drizzle ORM + Neon PostgreSQL, Better Auth, Polar subscriptions (monthly/yearly, sandbox-ready), and Groq language models powering agent responses.",
+      "Create AI agents, hold one-on-one meetings with them, and get detailed summaries, transcripts, and contextual chats afterwards.",
+    implementation:
+      "Next.js handles server-side rendering, with a tRPC API over Drizzle ORM and Neon PostgreSQL. Better Auth handles authentication, Polar handles monthly and yearly subscriptions, and Groq language models power agent responses.",
     categories: ["Web Development", "AI / ML"],
     tech: [
       "Next.js",
@@ -100,7 +104,7 @@ export const projects: Project[] = [
       "subscription billing wired through Polar",
       "live at meetai-steel.vercel.app",
     ],
-    image: "/projects/meetai.png",
+    image: { src: "/projects/meetai.png", width: 1458, height: 836, alt: "MeetAI landing page for meetings with configurable AI agents" },
     demo: "https://meetai-steel.vercel.app",
     github: "https://github.com/AyushGupta45/Meetai",
     period: "Jun 2025 — Jun 2026",
@@ -111,9 +115,11 @@ export const projects: Project[] = [
     name: "TradeSafe",
     tagline:
       "crypto arbitrage scanner that makes LLM agents debate the trade first",
-    lead: "An AI-powered cryptocurrency arbitrage platform.",
+    lead: "An AI-assisted cryptocurrency arbitrage simulator.",
     description:
-      "It detects price spreads across five exchanges (Binance, Kraken, KuCoin, Bybit, Gate.io), then runs a Bull / Bear / Mediator multi-agent debate through an LLM cascade (Groq → OpenRouter → NVIDIA, Llama 3 70B) before simulating execution and logging it to the portfolio. Next.js 14 App Router over Drizzle ORM + Neon PostgreSQL, BetterAuth (email/password + Google OAuth), Recharts dashboards.",
+      "It detects price spreads across five exchanges (Binance, Kraken, KuCoin, Bybit, Gate.io), then runs a Bull / Bear / Mediator debate before simulating execution and logging the result in the portfolio.",
+    implementation:
+      "The debate uses Llama 3 70B with a Groq → OpenRouter → NVIDIA fallback. The app uses the Next.js 14 App Router, Drizzle ORM with Neon PostgreSQL, BetterAuth and Recharts dashboards.",
     categories: ["Web Development", "AI / ML", "Infrastructure"],
     tech: [
       "Next.js",
@@ -135,7 +141,7 @@ export const projects: Project[] = [
       "cascading LLM fallback: Groq → OpenRouter → NVIDIA",
       "portfolio analytics: win rate, drawdown, profit factor",
     ],
-    image: "/projects/tradesafe.png",
+    image: { src: "/projects/tradesafe.png", width: 1917, height: 906, alt: "TradeSafe dashboard with simulated portfolio data and a trade history" },
     demo: "https://tradesafe-beta.vercel.app",
     github: "https://github.com/AyushGupta45/tradesafe",
     period: "Nov 2025 — Mar 2026",
@@ -169,7 +175,7 @@ export const projects: Project[] = [
       "dashboards and notifications for both sides of the workflow",
     ],
     github: "https://github.com/AyushGupta45/AssignmentHub",
-    image: "projects/assignment-hub.png",
+    image: { src: "/projects/assignment-hub.png", width: 1896, height: 902, alt: "AssignmentHub homepage introducing student submissions and assignment management" },
     period: "Feb 2024 — Mar 2026",
     status: "Active",
   },
@@ -181,7 +187,7 @@ export const projects: Project[] = [
     lead: "Bring custom DNS (and ad-blocking) to Android TV.",
     description:
       "Android lets you change your DNS in Settings, but Android TV hides that panel — so this Android Studio app restores the ability. After a one-time ADB setup from a PC/laptop to grant write-settings permission, you can point the TV at any custom DNS — e.g. AdGuard — to block ads inside streaming apps.",
-    categories: ["Automation"],
+    categories: ["Android", "Automation"],
     tech: ["Kotlin", "Android", "Android TV", "ADB", "DNS", "Android Studio"],
     achievements: [
       "restores DNS control that Android TV's Settings UI hides",
@@ -189,7 +195,7 @@ export const projects: Project[] = [
       "custom DNS (e.g. AdGuard) blocks ads in streaming apps",
     ],
     github: "https://github.com/AyushGupta45/DNS_toggler",
-    image: "projects/dns-toggler.png",
+    image: { src: "/projects/dns-toggler.png", width: 1920, height: 1080, alt: "DNS Toggler screen listing custom DNS providers and protection status" },
     period: "2024",
     status: "Shipped",
   },
@@ -198,10 +204,10 @@ export const projects: Project[] = [
     name: "Cricklytics",
     tagline:
       "an IPL second-innings win predictor — Random Forest on current match state",
-    lead: "A Streamlit app that predicts live win probability from the state of play.",
+    lead: "A Streamlit app that estimates win probability from the state of play.",
     description:
-      "For second-innings teams: pick the batting team, bowling team, city, target, current score, overs and wickets, and Cricklytics returns each side's win/loss percentage on a graph. The model is a Random Forest trained on clean, current data — prepared from Cricsheet instead of stale public sets — so predictions reflect up-to-date match trends, then served through a Streamlit app.",
-    categories: ["AI / ML"],
+      "For second-innings teams: pick the batting team, bowling team, city, target, current score, overs and wickets, and Cricklytics returns each side's win/loss percentage on a graph. A Random Forest model trained on Cricsheet data estimates the probabilities, and Streamlit displays the results.",
+    categories: ["AI / ML", "Machine learning"],
     tech: [
       "Python",
       "Pandas",
@@ -212,12 +218,12 @@ export const projects: Project[] = [
       "Matplotlib",
     ],
     achievements: [
-      "trains on current Cricsheet data instead of outdated sets",
+      "Random Forest trained on Cricsheet match data",
       "live win/loss percentages from the current match state",
       "interactive Streamlit predictor with graph output",
     ],
     github: "https://github.com/AyushGupta45/Cricklytics",
-    image: "projects/cricklytics.png",
+    image: { src: "/projects/cricklytics.png", width: 1153, height: 696, alt: "Cricklytics match predictor with match inputs and example win probabilities" },
     period: "2024",
     status: "Published",
   },
@@ -245,7 +251,7 @@ export const projects: Project[] = [
       "working search across user-added songs",
     ],
     demo: "https://spotify-clone-ten-blue-11.vercel.app",
-    image: "projects/spotify-clone.png",
+    image: { src: "/projects/spotify-clone.png", width: 1917, height: 906, alt: "Spotify-inspired player with albums, playlists and a song library" },
     period: "2024",
     status: "Published",
   },
@@ -253,8 +259,8 @@ export const projects: Project[] = [
     slug: "wanderlust",
     name: "Wanderlust",
     tagline:
-      "a classic MERN travel-listings site — add, review, edit & delete listings",
-    lead: "The project where the MERN fundamentals got reps.",
+      "a classic travel-listings site — add, review, edit & delete listings",
+    lead: "A travel listings application with reviews and image uploads.",
     description:
       "A classic full-stack travel listings app following the MVC pattern. Users log in, add listings, browse a listings index, open individual listing pages, and leave, view, edit, and delete reviews. Basic builds with Cloudinary + Multer handling image uploads and EJS server-rendered views carrying the UI.",
     categories: ["Web Development"],
@@ -273,7 +279,7 @@ export const projects: Project[] = [
       "strict MVC separation — controllers, models, routes, middleware",
     ],
     github: "https://github.com/AyushGupta45/wanderlust",
-    image: "projects/wanderlust.png",
+    image: { src: "/projects/wanderlust.png", width: 1892, height: 902, alt: "Wanderlust home page showing destinations and travel listing cards" },
     period: "Jan 2024",
     status: "Shipped",
   },
@@ -294,7 +300,7 @@ export const projects: Project[] = [
     ],
     demo: "https://simon-says-theta-smoky.vercel.app/",
     github: "https://github.com/AyushGupta45/Simon-says",
-    image: "projects/simon-says.png",
+    image: { src: "/projects/simon-says.png", width: 1917, height: 908, alt: "Simon Says game screen with a three-by-three grid of colored tiles" },
     period: "2023",
     status: "Published",
   },

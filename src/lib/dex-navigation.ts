@@ -2,7 +2,19 @@ import { BAG_ITEMS, type BagItemId } from "@/lib/bag-items";
 import { projects } from "@/data/projects";
 
 export const projectEntries = projects.filter((project) => project.showInDex !== false);
+const featured = new Set(["scrapeflow", "meetai", "tradesafe"]);
+const earlier = new Set(["spotify-clone", "wanderlust", "simonsays"]);
+export const featuredProjects = projectEntries.filter(({ slug }) => featured.has(slug));
+export const projectGroups = [
+  { id: "featured", title: "Featured projects", entries: featuredProjects },
+  { id: "additional", title: "Additional projects", entries: projectEntries.filter(({ slug }) => !featured.has(slug) && !earlier.has(slug)) },
+  { id: "earlier", title: "Earlier projects", entries: projectEntries.filter(({ slug }) => earlier.has(slug)) },
+] as const;
 const projectsAwaitingClearance = new Set(["edutract", "bank-fraud-chatbot"]);
+
+export function projectNumber(slug: string) {
+  return String(projects.findIndex((project) => project.slug === slug) + 1).padStart(3, "0");
+}
 
 export function canIndexProject(slug: string) {
   return !projectsAwaitingClearance.has(slug);

@@ -1,13 +1,13 @@
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
-import Link from "next/link";
 import { ActionLink, Icon, SectionHeader, Surface } from "@/components/dex2/primitives";
 import { PixelAvatar } from "@/components/pixel/pixel-avatar";
 import { profile } from "@/data/profile";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { withBasePath } from "@/lib/base-path";
-import { projectEntries, projectPath } from "@/lib/dex-navigation";
+import { featuredProjects, projectEntries } from "@/lib/dex-navigation";
 import { TrainerDialogue } from "./trainer-dialogue";
+import { ProjectCard } from "./project-card";
 import "./trainer-profile.css";
 
 const currentJob = experience.find(({ current }) => current);
@@ -16,11 +16,6 @@ const academicField = discipline === "AI & Data Science" ? "Artificial Intellige
 const background = currentJob
   ? `Currently a ${currentJob.role} at ${currentJob.company}${academicField ? `, with an academic background in ${academicField}` : ""}.`
   : academicField && `My academic background is in ${academicField}.`;
-const featuredSlugs = ["scrapeflow", "meetai", "tradesafe"];
-const selectedProjects = featuredSlugs.flatMap((slug) => {
-  const project = projectEntries.find((entry) => entry.slug === slug);
-  return project ? [project] : [];
-});
 
 const highlights = [
   { label: "Registered projects", value: projectEntries.length },
@@ -73,14 +68,10 @@ export function TrainerProfilePanel() {
       <section className="trainer-projects" aria-labelledby="selected-projects-title">
         <SectionHeader title="Selected projects" id="selected-projects-title"
           action={<ActionLink href="/projects" clientNavigation scroll={false} variant="quiet" trailingIcon={<ArrowRight />}>View all projects</ActionLink>} />
-        <ul role="list">
-          {selectedProjects.map((project) => (
+        <ul className="project-card-grid" role="list">
+          {featuredProjects.map((project) => (
             <li key={project.slug}>
-              <Link href={projectPath(project.slug)} scroll={false} className="trainer-project-link">
-                <span>{project.name}</span>
-                <span className="dex2-secondary">{project.lead ?? project.tagline}</span>
-                <Icon><ArrowRight /></Icon>
-              </Link>
+              <ProjectCard project={project} variant="compact" />
             </li>
           ))}
         </ul>

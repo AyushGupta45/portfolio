@@ -6,13 +6,13 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import { Folder, Menu, User, X } from "lucide-react";
 import { Icon, IconButton, KeyHint, Led, Lens, NavItem, PokeBallEmblem, Status, Surface } from "@/components/dex2/primitives";
 import { BAG_ITEMS, type BagItemId } from "@/lib/bag-items";
-import { getDestination, isEditable, sectionPath } from "@/lib/dex-navigation";
+import { getDestination, isEditable, projectEntries, projectNumber, projectPath, sectionPath } from "@/lib/dex-navigation";
 import { sfx } from "@/lib/sfx";
-import { CatalogueContext } from "./display-navigation";
+import { DisplayNavigationContext } from "./display-navigation";
+import { ProjectReturnLink } from "./project-navigation";
 import { SfxToggle } from "./sfx-toggle";
 
-function PrimaryNav({ current, onNavigate }: { current: BagItemId; onNavigate?: (id: BagItemId) => void }) {
-  function moveFocus(event: KeyboardEvent<HTMLElement>) {
+function moveSidebarFocus(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     const links = Array.from(event.currentTarget.querySelectorAll("a"));
@@ -22,13 +22,26 @@ function PrimaryNav({ current, onNavigate }: { current: BagItemId; onNavigate?: 
     const step = event.key === "ArrowUp" ? -1 : 1;
     links[(index + step + links.length) % links.length]?.focus();
     sfx.nav();
-  }
+}
 
+function PrimaryNav({ current, onNavigate }: { current: BagItemId; onNavigate?: (id: BagItemId) => void }) {
   return (
-    <nav className="dex-primary-nav" aria-label="Primary sections" onKeyDown={moveFocus}>
+    <nav className="dex-primary-nav" aria-label="Primary sections" onKeyDown={moveSidebarFocus}>
       {BAG_ITEMS.map(({ id, label }, index) => (
         <NavItem key={id} number={String(index + 1).padStart(2, "0")} label={label}
           href={sectionPath(id)} active={current === id} scroll={false} onNavigate={() => onNavigate?.(id)} />
+      ))}
+    </nav>
+  );
+}
+
+function ProjectNavigator({ activeSlug }: { activeSlug: string }) {
+  return (
+    <nav className="dex-project-nav" aria-label="Project navigation" onKeyDown={moveSidebarFocus}>
+      <ProjectReturnLink />
+      {projectEntries.map(({ slug, name }) => (
+        <NavItem key={slug} number={projectNumber(slug)} label={name}
+          href={projectPath(slug)} active={activeSlug === slug} scroll={false} replace />
       ))}
     </nav>
   );
@@ -91,7 +104,9 @@ function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; la
 }
 
 type Position = { display: number; document: number };
-const CATALOGUE = "/projects";
+const CATALOGUE = "/projects" as const;
+type ProjectOrigin = { route: "/about" | typeof CATALOGUE; card: string };
+type HistoryOrigin = { shell: string; detail: string; origin: ProjectOrigin | null };
 
 export function DeviceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -105,8 +120,11 @@ export function DeviceShell({ children }: { children: ReactNode }) {
   const browserPath = useRef("");
   const traversal = useRef(false);
   const focusDisplay = useRef(false);
-  const originCard = useRef<string | null>(null);
+  const shell = useRef("");
+  const activeOrigin = useRef<ProjectOrigin | null>(null);
+  const pendingOrigin = useRef<{ detail: string; origin: ProjectOrigin | null } | null>(null);
   const [query, setQuery] = useState("");
+  const [projectReturnPath, setProjectReturnPath] = useState<ProjectOrigin["route"]>(CATALOGUE);
 
   useEffect(() => {
     const original = history.scrollRestoration;
@@ -128,15 +146,31 @@ export function DeviceShell({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const main = display.current;
     if (!main) return;
+    if (!shell.current) shell.current = Math.random().toString(36).slice(2);
     const previous = previousRoute.current;
-    const catalogReturn = route === CATALOGUE && !!previous?.startsWith("/projects/");
+    const leavingProject = !!previous?.startsWith("/projects/") && !project;
+    const returningOrigin = leavingProject && traversal.current && activeOrigin.current?.route === route
+      ? activeOrigin.current : null;
+    const catalogueFallback = leavingProject && !traversal.current && route === CATALOGUE;
     const readPosition = () => ({ display: main.scrollTop, document: window.scrollY });
     const savePosition = () => positions.current.set(route, readPosition());
-    const origin = catalogReturn && originCard.current === previous ? originCard.current : null;
-    const restore = traversal.current || !!origin;
-    const saved = restore ? positions.current.get(route) : undefined;
+    const saved = traversal.current ? positions.current.get(route) : undefined;
     const entryFocus = document.documentElement.dataset.dexEntryFocus === "true";
-    const moveFocus = focusDisplay.current || catalogReturn || entryFocus;
+    const moveFocus = focusDisplay.current || returningOrigin || catalogueFallback || entryFocus;
+
+    if (project && previous !== route) {
+      const pending = pendingOrigin.current;
+      if (!traversal.current && pending?.detail === route) {
+        const marker: HistoryOrigin = { shell: shell.current, detail: route, origin: pending.origin };
+        history.replaceState({ ...history.state, dexProjectOrigin: marker }, "");
+      }
+      const marker = history.state?.dexProjectOrigin as HistoryOrigin | undefined;
+      activeOrigin.current = marker?.shell === shell.current && marker.detail === route ? marker.origin : null;
+    } else if (!project) {
+      activeOrigin.current = null;
+    }
+    setProjectReturnPath(activeOrigin.current?.route ?? CATALOGUE);
+    pendingOrigin.current = null;
 
     delete document.documentElement.dataset.dexEntryFocus;
     traversal.current = false;
@@ -149,8 +183,8 @@ export function DeviceShell({ children }: { children: ReactNode }) {
       window.scrollTo({ top: saved?.document ?? 0, behavior: "instant" });
     }
     if (moveFocus) {
-      const card = origin && Array.from(main.querySelectorAll<HTMLAnchorElement>("[data-project-card]"))
-        .find((link) => link.dataset.projectCard === origin);
+      const card = returningOrigin && Array.from(main.querySelectorAll<HTMLAnchorElement>("[data-project-card]"))
+        .find((link) => link.dataset.projectCard === returningOrigin.card);
       (card || main).focus({ preventScroll: true });
     }
 
@@ -161,17 +195,18 @@ export function DeviceShell({ children }: { children: ReactNode }) {
       main.removeEventListener("scroll", savePosition);
       window.removeEventListener("scroll", savePosition);
     };
-  }, [route]);
+  }, [route, project]);
 
   useEffect(() => {
     if (!project) return;
     const escape = (event: globalThis.KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented || event.isComposing ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-          isEditable(event.target) || document.querySelector(".dex-menu[open]")) return;
+          isEditable(event.target) || document.querySelector("dialog[open]")) return;
       event.preventDefault();
       sfx.back();
-      router.push(CATALOGUE, { scroll: false });
+      if (activeOrigin.current) history.back();
+      else router.push(CATALOGUE, { scroll: false });
     };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
@@ -180,14 +215,25 @@ export function DeviceShell({ children }: { children: ReactNode }) {
   function onNavigationClick(event: MouseEvent) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
-    if (!link) return;
-    if (link.dataset.projectCard && route === CATALOGUE) {
+    if (!link || link.target || link.origin !== window.location.origin) return;
+    pendingOrigin.current = null;
+    if (link.dataset.projectCard && (route === CATALOGUE || route === "/about")) {
       positions.current.set(route, { display: display.current?.scrollTop ?? 0, document: window.scrollY });
-      originCard.current = link.dataset.projectCard;
+      pendingOrigin.current = { detail: link.dataset.projectCard, origin: { route, card: link.dataset.projectCard } };
       focusDisplay.current = event.detail === 0;
       sfx.select();
     } else if (link.hasAttribute("data-project-return")) {
       sfx.back();
+      if (activeOrigin.current) {
+        event.preventDefault();
+        history.back();
+      }
+    } else if (project && (link.hasAttribute("data-project-sibling") || link.closest(".dex-project-nav"))) {
+      const sibling = link.pathname.replace(/\/$/, "").split("/").at(-1);
+      if (!sibling || sibling === project.slug) return;
+      pendingOrigin.current = { detail: projectPath(sibling), origin: activeOrigin.current };
+      focusDisplay.current = !link.closest(".dex-project-nav");
+      sfx.select();
     } else if (link.closest(".dex-primary-nav, .dex-dock") && link.pathname !== window.location.pathname) {
       sfx.select();
     }
@@ -210,17 +256,17 @@ export function DeviceShell({ children }: { children: ReactNode }) {
         </header>
 
         <Surface className="dex-screen">
-          <aside className="dex-sidebar">
-            <div className="dex2-identity dex-trainer-file">
-              <PokeBallEmblem />
-              <div><p className="dex2-card-heading">Trainer File</p><p className="dex2-metadata">ID / 001</p></div>
-            </div>
-            <PrimaryNav current={current} />
-            <small className="dex2-metadata dex-personal-edition" data-compact>PERSONAL EDITION</small>
-          </aside>
-          <main id="main-content" ref={display} tabIndex={-1} className="dex-display">
-            <CatalogueContext.Provider value={{ query, setQuery }}>{children}</CatalogueContext.Provider>
-          </main>
+          <DisplayNavigationContext.Provider value={{ query, setQuery, projectReturnPath }}>
+            <aside className="dex-sidebar">
+              <div className="dex2-identity dex-trainer-file">
+                <PokeBallEmblem />
+                <div><p className="dex2-card-heading">Trainer File</p><p className="dex2-metadata">ID / 001</p></div>
+              </div>
+              {project ? <ProjectNavigator activeSlug={project.slug} /> : <PrimaryNav current={current} />}
+              <small className="dex2-metadata dex-personal-edition" data-compact>PERSONAL EDITION</small>
+            </aside>
+            <main id="main-content" ref={display} tabIndex={-1} className="dex-display">{children}</main>
+          </DisplayNavigationContext.Provider>
         </Surface>
 
         <footer className="dex-hardware-footer">
@@ -228,7 +274,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
           <div className="dex-footer-hints">
             <KeyHint keys="↑ ↓">Sidebar</KeyHint>
             <KeyHint keys="Enter">Select</KeyHint>
-            {project && <KeyHint keys="Esc">Projects</KeyHint>}
+            {project && <KeyHint keys="Esc">Return</KeyHint>}
           </div>
           <span className="dex2-metadata" data-compact>{item?.label ?? "Pokédex"}</span>
         </footer>

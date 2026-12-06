@@ -22,11 +22,12 @@ to find every placeholder.
 | --- | --- |
 | [`src/data/profile.ts`](src/data/profile.ts) | Name, role, tagline, location, status, email, links, about paragraphs, education, stats, avatar dialogue lines, chrome labels (`bagTitle`, handles, `pcName`, console tag) |
 | [`src/data/experience.ts`](src/data/experience.ts) | Your jobs, newest first; the entry with `current: true` feeds the intro screen and trainer card |
-| [`src/data/projects.ts`](src/data/projects.ts) | Your projects. `featured` ones lead the Projectdex; `showInDex: false` keeps one out of the curated list but visible in the GitHub panel |
+| [`src/data/projects.ts`](src/data/projects.ts) | Project records, categories, screenshots and optional public links. `showInDex: false` excludes an entry from the curated catalogue. |
 | [`src/data/skills.ts`](src/data/skills.ts) | Skill groups for the Moveset panel + spoken languages |
 
-Project categories map to Pokémon-style type badges in [`src/lib/pixel-types.ts`](src/lib/pixel-types.ts)
-(add a mapping there if you invent a new category).
+Project categories appear as technical labels. [`src/lib/dex-navigation.ts`](src/lib/dex-navigation.ts)
+controls catalogue curation, and [`src/lib/project-technology.ts`](src/lib/project-technology.ts)
+groups technologies on detail pages.
 
 ### 2. Assets
 

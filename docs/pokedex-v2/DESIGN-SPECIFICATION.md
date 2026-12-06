@@ -70,11 +70,11 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 | Intro | Centered compact red device with the existing portrait, Geist identity and Open Pokédex. The 800ms Trainer File transition preserves skip and reduced-motion entry. |
 | Hardware shell | Slim matte red enclosure, blue lens, small LEDs, branding, sound control, ivory display and compact footer. |
 | Sidebar | Poké Ball emblem, Trainer File, ID / 001 and six numbered destinations with clear active and focused states. Use the emblem as the only portrait-sized mark. |
-| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. A three-item factual summary leads to a compact registry-backed Selected projects list and a secondary dialogue control. Dialogue cycles five lines with a character reveal and synthesized ticks, full text immediately under reduced motion, and a polite completion announcement. |
-| Experience | Chronological Professional Journey with a quiet date rail and one secondary surface per employment record. Company, role, dates and existing descriptions come from the typed record. |
+| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. A three-item factual summary leads to three compact image-led ProjectCards from the featured registry and a secondary dialogue control. Dialogue cycles five lines with a character reveal and synthesized ticks, full text immediately under reduced motion, and a polite completion announcement. |
+| Experience | Chronological Professional Journey with a quiet date rail and one secondary surface per employment record. The current TCS role precedes Freelance Developer, Self-employed, 2023–2025. Freelance copy describes disciplines without project counts. |
 | Education | Primary degree and diploma milestones with original geometric category emblems, dates, schools, existing notes and distinct score types. A compact history groups HSC and SSC below. |
-| Projects | Numbered Projectdex, real project imagery, readable titles, concise descriptions, labels and search. |
-| Project details | Lead with title and identifier, then real imagery and available overview, features, architecture and technologies. Keep source/demo actions conditional on known destinations. |
+| Projects | Searchable Projectdex grouped as Featured, Additional and Earlier. Stable entry numbers, proportionally contained screenshots and neutral technical labels. A shared card component also supplies About's compact variant. |
+| Project details | Context-aware return, title and summary precede real screenshot evidence. Available actions, overview, features, technical implementation and grouped stack follow the existing registry. Restricted entries remain text-led with their existing permissions boundary. |
 | Skills | Group factual abilities, muted labels and technology icons, with project associations where supported. |
 | Contact | Lead with email and give GitHub, LinkedIn and résumé clearly named actions. |
 | Mobile | Recognizable handheld device, compact hardware, native document scrolling and accessible bottom navigation. |
@@ -83,12 +83,11 @@ Avoid excessive glass, neon, large gradients, generic dashboard scaffolding, pil
 
 ## Finalized navigation and footer
 
-The canonical origin is https://ayush-pokedex.vercel.app. The root renders the encounter; six primary sections and the eleven existing project slugs have native routes. Exact recognized root fragments migrate by client replacement. The desktop footer shows System ready, sidebar arrow and Enter hints, and Escape on details. Tablet and handheld show System ready and the current section. The two employer-associated entries retain their existing material and opt out of indexing and sitemap inclusion pending clearance. [URL and keyboard contract](phase-02/02-NAVIGATION-CONTRACT.md)
+The canonical origin is https://ayush-pokedex.vercel.app. The root renders the encounter; six primary sections and the eleven existing project slugs have native routes. Exact recognized root fragments migrate by client replacement. The desktop footer shows System ready, sidebar arrow and Enter hints, and Escape on details. Tablet and handheld show System ready and the current section. Detail routes use a desktop project navigator in stable registry order. In-app detail return restores the catalogue or About origin, including its scroll and card focus. Modified or direct entries use Projectdex as the fallback. The two employer-associated entries retain their existing material and opt out of indexing and sitemap inclusion pending clearance. [URL and keyboard contract](phase-02/02-NAVIGATION-CONTRACT.md) · [Project navigation](phase-05/03-PROJECT-NAVIGATION-CONTRACT.md)
 
 ## Decisions that remain open
 
 - Static export and arbitrary subpath hosting are optional and outside Phase 02 verification.
-- Contextual project navigation and project sibling navigation behavior.
 - Confirm résumé currency before making any claim about its date or coverage.
 - Employer-related publication clearance, attribution and approved project assets.
 - Owner confirmation of the personal portrait and project-capture permissions, and the future treatment of the Pokédex name, Poké Ball emblem and device resemblance. [Phase 04 asset provenance](phase-04/03-ASSET-REMOVAL-AND-PROVENANCE.md)

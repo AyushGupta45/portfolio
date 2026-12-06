@@ -2,10 +2,14 @@
 
 import { createContext, useContext, type Dispatch, type SetStateAction } from "react";
 
-export const CatalogueContext = createContext<{ query: string; setQuery: Dispatch<SetStateAction<string>> } | null>(null);
+export const DisplayNavigationContext = createContext<{
+  query: string;
+  setQuery: Dispatch<SetStateAction<string>>;
+  projectReturnPath: "/about" | "/projects";
+} | null>(null);
 
-export function useCatalogueSearch() {
-  const value = useContext(CatalogueContext);
-  if (!value) throw new Error("Projectdex must be rendered inside the device display.");
+export function useDisplayNavigation() {
+  const value = useContext(DisplayNavigationContext);
+  if (!value) throw new Error("Project navigation requires the device display.");
   return value;
 }

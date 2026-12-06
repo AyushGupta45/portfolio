@@ -102,9 +102,14 @@ html:has(.dex-stage) {
   display: none;
 }
 
-.dex-primary-nav {
+.dex-primary-nav, .dex-project-nav {
   display: grid;
   gap: var(--dex2-space-4);
+}
+
+.dex2 .dex-project-nav > [data-project-return] {
+  justify-content: start;
+  padding-inline: var(--dex2-space-8);
 }
 
 .dex-trainer-file {
@@ -239,20 +244,6 @@ html:has(.dex-stage) {
   scrollbar-width: thin;
   scrollbar-color: var(--dex2-border-strong) var(--dex2-display);
 }
-.dex-legacy :where(.dex-search) { padding-inline-start: var(--dex2-space-32); }
-.dex-legacy .dex-project-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
-.dex-legacy.theme-pixel .dex-project-card { color: var(--foreground); font-weight: inherit; text-decoration: none; }
-.dex-legacy.theme-pixel .dex-project-card:hover { color: var(--foreground); }
-.dex-legacy .dex-project-return { inline-size: fit-content; color: var(--foreground); text-decoration: none; }
-
-@container dex-display (min-width: 30rem) {
-  .dex-legacy .dex-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@container dex-display (min-width: 46rem) {
-  .dex-legacy .dex-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (min-width: 768px) and (max-width: 1023px) {
   .dex-stage { padding-inline: var(--dex2-layout-outer-margin); }
 }

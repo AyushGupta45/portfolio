@@ -348,76 +348,6 @@
 }
 
 /* ===================================================================
-   TYPE BADGES — Pokémon-style domain tags. Design language, not a
-   literal claim about the project.
-   =================================================================== */
-.type-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.35em;
-  padding: 5px 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 2px solid var(--pixel-ink);
-  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.4);
-}
-.type-fire {
-  background: var(--pixel-red);
-  color: oklch(96% 0.01 90);
-}
-.type-electric {
-  background: var(--pixel-yellow);
-  color: var(--pixel-ink);
-}
-.type-steel {
-  background: oklch(68% 0.02 250);
-  color: var(--pixel-ink);
-}
-.type-psychic {
-  background: oklch(58% 0.08 320);
-  color: oklch(96% 0.01 90);
-}
-.type-bug {
-  background: oklch(55% 0.09 130);
-  color: oklch(96% 0.01 90);
-}
-.type-ground {
-  background: var(--pixel-brown);
-  color: oklch(96% 0.01 90);
-}
-.type-water {
-  background: var(--dex-blue);
-  color: oklch(96% 0.01 90);
-}
-.type-normal {
-  background: oklch(72% 0.015 85);
-  color: var(--pixel-ink);
-}
-.type-flying {
-  background: oklch(60% 0.10 280);
-  color: oklch(96% 0.01 90);
-}
-.type-dark {
-  background: oklch(28% 0.04 260);
-  color: oklch(93% 0.01 90);
-}
-.type-ghost {
-  background: oklch(50% 0.10 300);
-  color: oklch(96% 0.01 90);
-}
-.type-poison {
-  background: oklch(52% 0.12 310);
-  color: oklch(96% 0.01 90);
-}
-.type-fighting {
-  background: oklch(55% 0.14 30);
-  color: oklch(96% 0.01 90);
-}
-
-/* ===================================================================
    PIXEL PANEL — the game-screen "window" every section's content sits
    in. Cream, hard-bordered, notched corners. Everything inside it
    re-scopes the shared semantic tokens (--card, --foreground, …) so
@@ -995,29 +925,8 @@ a.pixel-module:hover {
 }
 
 /* ===================================================================
-   DEX ENTRY EXTRAS — Projectdex search field, segmented stat bars,
-   sprite window, PP counters, signal bars.
+   LEGACY DISPLAY EXTRAS — segmented stat bars, PP counters and signal bars.
    =================================================================== */
-.dex-search {
-  width: 100%;
-  padding: 7px 10px;
-  font-family: var(--font-pixel), var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.05em;
-  text-transform: lowercase;
-  color: var(--pixel-ink);
-  background: var(--pixel-cream);
-  border: 2px solid var(--pixel-brown);
-  outline: none;
-}
-.dex-search::placeholder {
-  color: var(--pixel-ink-dim);
-}
-.dex-search:focus {
-  border-color: var(--dex-red);
-  box-shadow: inset 0 0 0 1px var(--dex-red);
-}
-
 .dex-stat-row {
   display: grid;
   grid-template-columns: 64px 1fr 28px;
@@ -1066,31 +975,6 @@ a.pixel-module:hover {
 }
 .dex-stat-seg[data-filled="true"][data-level="high"] {
   background: var(--pixel-grass);
-}
-
-.dex-sprite-window {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--dex-blue);
-  border: 3px solid var(--dex-blue-dark);
-  box-shadow: inset 0 0 0 3px color-mix(in oklch, var(--dex-blue) 70%, white);
-  overflow: hidden;
-}
-.dex-sprite-window::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    color-mix(in oklch, var(--dex-blue-light) 55%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 10px 10px;
-  opacity: 0.5;
-}
-.dex-sprite-window > * {
-  position: relative;
 }
 
 .pp-chip {
