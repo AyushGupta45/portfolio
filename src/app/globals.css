@@ -21,7 +21,6 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-pixel: var(--font-press-start);
-  --font-pixel-alt: var(--font-vt323);
   --font-heading: var(--font-pixel);
   --font-body: var(--font-sans);
 
@@ -260,10 +259,6 @@
   .font-pixel {
     letter-spacing: 0.02em;
   }
-  .font-pixel-alt {
-    font-family: var(--font-pixel-alt), var(--font-mono), ui-monospace, monospace;
-    letter-spacing: 0.01em;
-  }
   .text-readable {
     text-wrap: pretty;
     hyphens: none;
@@ -463,6 +458,9 @@ a.pixel-module:hover {
 .theme-pixel .pixel-panel.pixel-corners a:hover {
   color: var(--dex-red);
 }
+
+.theme-pixel .pixel-panel a.not-found-return,
+.theme-pixel .pixel-panel a.not-found-return:hover { color: var(--pixel-ink); }
 
 .theme-pixel code,
 .theme-pixel .pixel-tag {
@@ -1288,3 +1286,9 @@ body.theme-shiny .bag-device {
 
 .dex-intro-encounter { min-block-size: 100dvh; }
 html[data-dex-legacy-entry] .dex-intro-encounter { visibility: hidden; }
+.konami-toast {
+  position: fixed;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2rem);
+  pointer-events: none;
+}

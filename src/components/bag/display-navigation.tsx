@@ -5,7 +5,7 @@ import { createContext, useContext, type Dispatch, type SetStateAction } from "r
 export const DisplayNavigationContext = createContext<{
   query: string;
   setQuery: Dispatch<SetStateAction<string>>;
-  projectReturnPath: "/about" | "/projects";
+  projectReturnPath: "/about" | "/projects" | "/skills";
 } | null>(null);
 
 export function useDisplayNavigation() {

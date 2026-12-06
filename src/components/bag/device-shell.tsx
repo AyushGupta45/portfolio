@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { Folder, Menu, User, X } from "lucide-react";
 import { Icon, IconButton, KeyHint, Led, Lens, NavItem, PokeBallEmblem, Status, Surface } from "@/components/dex2/primitives";
 import { BAG_ITEMS, type BagItemId } from "@/lib/bag-items";
@@ -36,12 +36,14 @@ function PrimaryNav({ current, onNavigate }: { current: BagItemId; onNavigate?: 
 }
 
 function ProjectNavigator({ activeSlug }: { activeSlug: string }) {
+  const activeIndex = projectEntries.findIndex(({ slug }) => slug === activeSlug);
   return (
     <nav className="dex-project-nav" aria-label="Project navigation" onKeyDown={moveSidebarFocus}>
       <ProjectReturnLink />
-      {projectEntries.map(({ slug, name }) => (
+      {projectEntries.map(({ slug, name }, index) => (
         <NavItem key={slug} number={projectNumber(slug)} label={name}
-          href={projectPath(slug)} active={activeSlug === slug} scroll={false} replace />
+          href={projectPath(slug)} active={activeSlug === slug} scroll={false}
+          prefetch={Math.abs(index - activeIndex) === 1} replace />
       ))}
     </nav>
   );
@@ -51,13 +53,6 @@ function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; la
   const dialog = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px) and (min-height: 560px)");
-    const closeOnDesktop = () => { if (desktop.matches) dialog.current?.close(); };
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, []);
 
   function showMenu() {
     const element = dialog.current;
@@ -105,7 +100,9 @@ function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; la
 
 type Position = { display: number; document: number };
 const CATALOGUE = "/projects" as const;
-type ProjectOrigin = { route: "/about" | typeof CATALOGUE; card: string };
+const ENCLOSED_LAYOUT = "(min-width: 1024px) and (min-height: 560px)";
+const RESPONSIVE_NAVIGATION = ".dex-sidebar, .dex-mobile, .project-detail-top";
+type ProjectOrigin = { route: "/about" | typeof CATALOGUE | "/skills"; entry: string };
 type HistoryOrigin = { shell: string; detail: string; origin: ProjectOrigin | null };
 
 export function DeviceShell({ children }: { children: ReactNode }) {
@@ -123,8 +120,18 @@ export function DeviceShell({ children }: { children: ReactNode }) {
   const shell = useRef("");
   const activeOrigin = useRef<ProjectOrigin | null>(null);
   const pendingOrigin = useRef<{ detail: string; origin: ProjectOrigin | null } | null>(null);
+  const returnPending = useRef(false);
+  const lastResponsiveFocus = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
   const [projectReturnPath, setProjectReturnPath] = useState<ProjectOrigin["route"]>(CATALOGUE);
+
+  const returnFromProject = useCallback(() => {
+    if (returnPending.current) return;
+    returnPending.current = true;
+    sfx.back();
+    if (activeOrigin.current) history.back();
+    else router.push(CATALOGUE, { scroll: false });
+  }, [router]);
 
   useEffect(() => {
     const original = history.scrollRestoration;
@@ -153,7 +160,17 @@ export function DeviceShell({ children }: { children: ReactNode }) {
       ? activeOrigin.current : null;
     const catalogueFallback = leavingProject && !traversal.current && route === CATALOGUE;
     const readPosition = () => ({ display: main.scrollTop, document: window.scrollY });
-    const savePosition = () => positions.current.set(route, readPosition());
+    const desktop = window.matchMedia(ENCLOSED_LAYOUT);
+    let enclosed = desktop.matches;
+    let position = readPosition();
+    let documentInset = main.getBoundingClientRect().top + position.document;
+    const savePosition = () => {
+      // A scrollbar can reset as CSS swaps scroll owners before the media event.
+      if (desktop.matches !== enclosed) return;
+      position = readPosition();
+      if (!enclosed) documentInset = main.getBoundingClientRect().top + position.document;
+      positions.current.set(route, position);
+    };
     const saved = traversal.current ? positions.current.get(route) : undefined;
     const entryFocus = document.documentElement.dataset.dexEntryFocus === "true";
     const moveFocus = focusDisplay.current || returningOrigin || catalogueFallback || entryFocus;
@@ -171,6 +188,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
     }
     setProjectReturnPath(activeOrigin.current?.route ?? CATALOGUE);
     pendingOrigin.current = null;
+    returnPending.current = false;
 
     delete document.documentElement.dataset.dexEntryFocus;
     traversal.current = false;
@@ -183,51 +201,77 @@ export function DeviceShell({ children }: { children: ReactNode }) {
       window.scrollTo({ top: saved?.document ?? 0, behavior: "instant" });
     }
     if (moveFocus) {
-      const card = returningOrigin && Array.from(main.querySelectorAll<HTMLAnchorElement>("[data-project-card]"))
-        .find((link) => link.dataset.projectCard === returningOrigin.card);
-      (card || main).focus({ preventScroll: true });
+      const originLink = returningOrigin && Array.from(main.querySelectorAll<HTMLAnchorElement>("[data-project-card], [data-project-entry]"))
+        .find((link) => (link.dataset.projectCard ?? link.dataset.projectEntry) === returningOrigin.entry);
+      (originLink || main).focus({ preventScroll: true });
     }
 
+    function changeScrollOwner() {
+      const device = main?.closest(".dex-device");
+      if (!main || !device || desktop.matches === enclosed) return;
+      enclosed = desktop.matches;
+      const dialog = device.querySelector<HTMLDialogElement>(".dex-menu");
+      const closedMenu = enclosed && dialog?.open;
+      if (closedMenu) dialog.close();
+
+      if (enclosed) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        main.scrollTop = Math.max(0, position.document - documentInset);
+      } else {
+        const top = position.display > 0 ? window.scrollY + main.getBoundingClientRect().top + position.display : 0;
+        window.scrollTo({ top, behavior: "instant" });
+      }
+
+      const last = lastResponsiveFocus.current;
+      const lostFocus = last?.isConnected && !last.getClientRects().length &&
+        (document.activeElement === last || document.activeElement === document.body);
+      if (closedMenu || lostFocus) {
+        const nav = enclosed ? ".dex-sidebar" : ".dex-dock";
+        const returnLink = enclosed ? ".dex-sidebar [data-project-return]" : ".project-detail-top [data-project-return]";
+        const selector = last?.hasAttribute("data-project-return") ? returnLink :
+          `${nav} [aria-current="page"], ${nav} [data-current]`;
+        (device.querySelector<HTMLElement>(selector) ?? main).focus();
+      }
+      savePosition();
+    }
     main.addEventListener("scroll", savePosition, { passive: true });
     window.addEventListener("scroll", savePosition, { passive: true });
+    desktop.addEventListener("change", changeScrollOwner);
     savePosition();
     return () => {
       main.removeEventListener("scroll", savePosition);
       window.removeEventListener("scroll", savePosition);
+      desktop.removeEventListener("change", changeScrollOwner);
     };
   }, [route, project]);
 
   useEffect(() => {
     if (!project) return;
     const escape = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing ||
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || event.repeat ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
           isEditable(event.target) || document.querySelector("dialog[open]")) return;
       event.preventDefault();
-      sfx.back();
-      if (activeOrigin.current) history.back();
-      else router.push(CATALOGUE, { scroll: false });
+      returnFromProject();
     };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
-  }, [project, router]);
+  }, [project, returnFromProject]);
 
   function onNavigationClick(event: MouseEvent) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
     if (!link || link.target || link.origin !== window.location.origin) return;
     pendingOrigin.current = null;
-    if (link.dataset.projectCard && (route === CATALOGUE || route === "/about")) {
+    const entry = link.dataset.projectCard ?? link.dataset.projectEntry;
+    if (entry && (route === CATALOGUE || route === "/about" || route === "/skills")) {
       positions.current.set(route, { display: display.current?.scrollTop ?? 0, document: window.scrollY });
-      pendingOrigin.current = { detail: link.dataset.projectCard, origin: { route, card: link.dataset.projectCard } };
+      pendingOrigin.current = { detail: entry, origin: { route, entry } };
       focusDisplay.current = event.detail === 0;
       sfx.select();
     } else if (link.hasAttribute("data-project-return")) {
-      sfx.back();
-      if (activeOrigin.current) {
-        event.preventDefault();
-        history.back();
-      }
+      event.preventDefault();
+      returnFromProject();
     } else if (project && (link.hasAttribute("data-project-sibling") || link.closest(".dex-project-nav"))) {
       const sibling = link.pathname.replace(/\/$/, "").split("/").at(-1);
       if (!sibling || sibling === project.slug) return;
@@ -241,7 +285,13 @@ export function DeviceShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="dex2 dex-stage">
-      <div className="dex-device" onClickCapture={onNavigationClick}>
+      <div className="dex-device" onClickCapture={onNavigationClick}
+        onFocusCapture={({ target }) => {
+          lastResponsiveFocus.current = target instanceof HTMLElement && target.closest(RESPONSIVE_NAVIGATION) ? target : null;
+        }}
+        onPointerDownCapture={({ target }) => {
+          if (target instanceof Element && !target.closest(RESPONSIVE_NAVIGATION)) lastResponsiveFocus.current = null;
+        }}>
         <a className="dex-skip" href="#main-content">Skip to content</a>
         <header className="dex-hardware-header">
           <div className="dex-hardware-brand">

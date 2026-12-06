@@ -1,4 +1,4 @@
-import { ArrowUpRight, Code2, Database, Layout, Server, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, Code2, Database, Layout, Server, Sparkles, Wrench } from "lucide-react";
 import {
   siAngular, siCheerio, siDocker, siDrizzle, siExpress, siFigma, siFramer, siGit,
   siGsap, siJavascript, siJsonwebtokens, siLangchain, siMongodb, siMysql, siNeon,
@@ -79,7 +79,7 @@ function SkillGroup({ group }: { group: SkillCategory }) {
         <div className="skill-evidence">
           <span className="dex2-metadata" data-uppercase>Project example</span>
           <ActionLink href={projectPath(evidence.slug)} clientNavigation scroll={false}
-            variant="quiet" trailingIcon={<ArrowUpRight />}>{evidence.name}</ActionLink>
+            data-project-entry={projectPath(evidence.slug)} variant="quiet" trailingIcon={<ArrowRight />}>{evidence.name}</ActionLink>
         </div>
       )}
     </Surface>

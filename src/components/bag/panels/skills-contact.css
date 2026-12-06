@@ -126,7 +126,15 @@
 .contact-link .panel-emblem { background: var(--dex2-surface-secondary); }
 .contact-link-label { display: grid; min-inline-size: 0; flex: 1; }
 .contact-link-label strong { font-size: var(--dex2-type-navigation-size); font-weight: 600; }
-.contact-link > .dex2-icon { color: var(--dex2-focus); flex: none; }
+.contact-link-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--dex2-space-4);
+  color: var(--dex2-focus);
+  font-size: var(--dex2-type-button-size);
+  white-space: nowrap;
+}
 .contact-download { margin: 0 var(--dex2-space-8) var(--dex2-space-8); }
 
 @container dex-display (min-width: 34rem) {

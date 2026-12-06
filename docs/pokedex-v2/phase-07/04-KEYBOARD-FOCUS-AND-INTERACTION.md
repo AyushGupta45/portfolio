@@ -1,0 +1,7 @@
+# Keyboard, focus and interaction
+
+Return tracks exact entries from About, Projectdex and Skills. The direct project fallback remains Projectdex. Sibling links keep the original history slot and context. Labels identify the actual target. One shared return handler covers the visible native link and Escape. Repeated Escape events and overlapping accepted activations cannot queue another history traversal. Native modified clicks and Back/Forward remain available.
+
+The responsive listener keeps ordinary content focus and moves focus only when a navigation counterpart disappears or the now-hidden mobile dialog closes. A focused return moves to its equivalent in the other layout. The media listener and scroll listeners are scoped to the mounted display route. The unchanged focus indicator is blue on the standard display. With forced colors active, focus uses the system highlight and selected navigation has a system-color outline.
+
+Navigation arrows stay scoped to the navigation lists. Search and other editable controls keep native arrow behavior. Tab and Shift+Tab follow native order. Enter and Space use the native control behavior, and menu Escape takes priority over project return. Boot still transfers keyboard focus to the display on entry and preserves Skip. The 800ms configuration, five dialogue lines, reduced-motion reveal, and synthesized sound character remain in place. [Updated history contract](../phase-05/03-PROJECT-NAVIGATION-CONTRACT.md)

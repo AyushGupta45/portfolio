@@ -123,6 +123,7 @@ html:has(.dex-stage) {
 .dex-personal-edition { margin-block-start: auto; padding-block-start: var(--dex2-space-16); }
 
 .dex-display {
+  position: relative;
   container: dex-display / inline-size;
   min-inline-size: 0;
   min-block-size: 0;
@@ -278,7 +279,28 @@ html:has(.dex-stage) {
     border-radius: 0 var(--dex2-radius-display) var(--dex2-radius-display) 0;
   }
   .dex-footer-hints { display: flex; }
-  .dex-mobile, .dex-menu { display: none; }
+  .dex-mobile, .dex-menu, .project-detail-top { display: none; }
+}
+
+@media (forced-colors: active) {
+  .dex-stage :is(.dex-display, .dex-sidebar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .dex2.dex-stage :focus-visible { outline-color: Highlight; }
+  .dex-stage :is(.dex2-nav-item, .dex-dock a, .dex-dock button):is([aria-current], [data-current]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .dex2.dex-stage :is(.dex2-nav-item, .dex-dock a, .dex-dock button):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (width < 1024px), (height < 560px) {
+  html:has(.dex-stage) .konami-toast { inset-block-end: calc(4.5rem + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 399px) {

@@ -6,10 +6,11 @@ import { useDisplayNavigation } from "./display-navigation";
 
 export function ProjectReturnLink() {
   const { projectReturnPath } = useDisplayNavigation();
+  const label = { "/about": "About", "/projects": "Projectdex", "/skills": "Skills" }[projectReturnPath];
   return (
     <ActionLink href={projectReturnPath} clientNavigation scroll={false} data-project-return=""
       variant="quiet" leadingIcon={<ArrowLeft />}>
-      {projectReturnPath === "/about" ? "Back to About" : "Back to Projectdex"}
+      Back to {label}
     </ActionLink>
   );
 }

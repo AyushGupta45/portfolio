@@ -22,7 +22,10 @@ function ContactDestination({ href, name, description, icon, download }: {
           <strong>{name}</strong>
           <span className="dex2-secondary">{description}</span>
         </span>
-        <Icon><ExternalLink /></Icon>
+        <span className="contact-link-action">
+          {download && <span>View PDF</span>}
+          <Icon><ExternalLink /></Icon>
+        </span>
         <span className="sr-only">(opens in a new tab)</span>
       </a>
       {download && <ActionLink href={href} download variant="quiet" className="contact-download"
