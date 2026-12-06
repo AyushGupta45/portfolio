@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   Bot,
   Boxes,
@@ -54,14 +53,8 @@ export function MovesetPanel() {
       {/* Header Banner */}
       <div className="flex items-center justify-between border-2 border-border bg-card p-4">
         <div className="flex items-center gap-3">
-          <div className="relative h-12 w-12 shrink-0 animate-pixel-bob">
-            <Image
-              src="/pokemon/mewtwo.gif"
-              alt="Mewtwo Moveset Master"
-              fill
-              unoptimized
-              className="object-contain"
-            />
+          <div className="grid h-12 w-12 shrink-0 place-items-center border border-border bg-muted text-(--pixel-ink)" aria-hidden="true">
+            <Cpu size={22} />
           </div>
           <div>
             <h3 className="font-pixel text-[9px] uppercase tracking-[0.14em] text-foreground">

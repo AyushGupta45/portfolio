@@ -4,11 +4,7 @@ import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/dex2/primitives";
 import { PixelAvatar } from "@/components/pixel/pixel-avatar";
-import { PokemonStill } from "@/components/pixel/pokemon-still";
-import { DREAM_TEAM } from "@/data/dream-team";
 import { profile } from "@/data/profile";
-
-const encounterCompanions = DREAM_TEAM.filter(({ name }) => name === "Pikachu" || name === "Lucario");
 
 export function IntroScreen({ openBag, booting }: { openBag: (keyboard: boolean) => void; booting: boolean }) {
   useEffect(() => {
@@ -28,9 +24,6 @@ export function IntroScreen({ openBag, booting }: { openBag: (keyboard: boolean)
       <figure className="encounter-artwork">
         <figcaption className="dex2-metadata" data-uppercase>Trainer ID / 001</figcaption>
         <PixelAvatar className="encounter-portrait" priority />
-        {encounterCompanions.map((pokemon) => (
-          <PokemonStill key={pokemon.id} pokemon={pokemon} className={`encounter-companion encounter-${pokemon.name.toLowerCase()}`} />
-        ))}
       </figure>
       <div className="encounter-identity">
         <p className="dex2-metadata" data-uppercase>A new encounter</p>

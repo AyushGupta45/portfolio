@@ -102,17 +102,6 @@
   image-rendering: pixelated;
 }
 
-.encounter-companion {
-  position: absolute;
-  bottom: var(--dex2-space-12);
-  inline-size: clamp(2.25rem, 12%, 3.25rem);
-  block-size: clamp(2.25rem, 30%, 4rem);
-}
-
-.encounter-companion img { object-fit: contain; object-position: center bottom; image-rendering: pixelated; }
-.encounter-pikachu { inset-inline-start: var(--dex2-space-8); }
-.encounter-lucario { inset-inline-end: var(--dex2-space-8); }
-
 .encounter-identity {
   display: grid;
   justify-items: start;
@@ -186,8 +175,6 @@
     padding: var(--dex2-space-32);
   }
   .encounter-artwork { padding: var(--dex2-space-16); }
-  .encounter-pikachu { inset-inline-start: var(--dex2-space-16); }
-  .encounter-lucario { inset-inline-end: var(--dex2-space-16); }
   .encounter-lens { inline-size: 46px; }
   .encounter-lens .dex2-lens { inline-size: 40px; }
 }

@@ -1,141 +1,92 @@
-"use client";
-
-import Image from "next/image";
-import { BookOpen, GraduationCap, School, Zap } from "lucide-react";
+import { SectionHeader, Surface } from "@/components/dex2/primitives";
 import { education, type EducationEntry } from "@/data/education";
+import "./professional-records.css";
 
-const MARKERS = [GraduationCap, BookOpen, School];
-
-export function EducationPanel() {
+function AcademicEmblem({ kind }: { kind: "degree" | "diploma" }) {
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="flex items-center justify-between border-2 border-border bg-card p-4 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="relative h-12 w-12 shrink-0 animate-pixel-bob">
-            <Image
-              src="/pokemon/bulbasaur.gif"
-              alt="Bulbasaur Academy Mascot"
-              fill
-              unoptimized
-              className="object-contain"
-            />
-          </div>
-          <div>
-            <h3 className="font-pixel text-[9px] uppercase tracking-[0.14em] text-foreground font-bold">
-              Trainer School & Academic Foundation
-            </h3>
-            <p className="text-xs text-muted-foreground font-medium leading-relaxed">
-              Formal education, specializations, academic honors, & learned technical moves.
-            </p>
-          </div>
-        </div>
-        <span className="hidden sm:inline-block border-2 border-[var(--pixel-forest)] bg-[var(--pixel-grass)] text-[var(--pixel-ink)] px-3 py-1 font-pixel text-[8px] uppercase font-bold shadow-xs">
-          HONORS GRADUATE
-        </span>
-      </div>
-
-      <ol className="relative space-y-6 pl-8">
-        <div
-          className="absolute bottom-2 left-2.25 top-2 w-1 bg-[repeating-linear-gradient(to_bottom,var(--pixel-brown)_0,var(--pixel-brown)_6px,transparent_6px,transparent_12px)]"
-          aria-hidden="true"
-        />
-        {education.map((entry, i) => (
-          <EducationCard
-            key={`${entry.degree}-${i}`}
-            entry={entry}
-            Marker={MARKERS[i % MARKERS.length]}
-            latest={i === 0}
-          />
-        ))}
-      </ol>
-    </div>
+    <span className="academic-emblem" data-kind={kind} aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+        {kind === "degree" ? (
+          <path d="m3 12 13-6 13 6-13 6-13-6Zm6 3v7l7 4 7-4v-7m5-2v8m-2 2h4" />
+        ) : (
+          <path d="M9 9h14v14H9zM4 12h5m-5 8h5m14-8h5m-5 8h5M12 4v5m8-5v5m-8 14v5m8-5v5m-7-10 3-4 3 4" />
+        )}
+      </svg>
+    </span>
   );
 }
 
-function EducationCard({
-  entry,
-  Marker,
-  latest,
-}: {
-  entry: EducationEntry;
-  Marker: typeof GraduationCap;
-  latest: boolean;
-}) {
+function AcademicGrade({ grade }: { grade: string }) {
+  const [value, unit] = grade.split(" ");
   return (
-    <li className="relative">
-      {/* Badge marker */}
-      <span
-        className={`journey-badge absolute -left-8 top-1 flex items-center justify-center border-2 border-[var(--pixel-cream)] ${
-          latest ? "journey-badge is-current" : ""
-        }`}
-        style={{ background: latest ? "var(--pixel-yellow)" : "var(--pixel-grass)" }}
-        aria-hidden="true"
-      >
-        <Marker size={11} className="text-(--pixel-ink)" />
-      </span>
+    <p className="academic-grade">
+      <strong>{value}</strong>
+      <span className="dex2-metadata" data-uppercase>{unit ?? "Score"}</span>
+    </p>
+  );
+}
 
-      <div
-        className={`hover-lift border-2 bg-card p-4 sm:p-5 shadow-sm ${
-          latest ? "border-amber" : "border-border"
-        }`}
-        style={{ "--lift-accent": latest ? "var(--pixel-yellow)" : "var(--pixel-grass)" } as React.CSSProperties}
-      >
-        {/* Title + Period Row (matches experience layout) */}
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start sm:justify-between gap-2">
-          <div>
-            <h3 className="text-sm sm:text-base font-semibold text-foreground flex items-center gap-2 leading-tight">
-              {entry.degree}
-            </h3>
-            <p className="mt-0.5 text-sm font-medium text-[var(--pixel-red)]">{entry.school}</p>
-            {entry.grade && (() => {
-              const g = entry.grade.trim();
-              const isPercent = /%/.test(g);
-              const label = isPercent ? "PERCENTAGE" : "CGPA";
-              return (
-                <p className="mt-2 font-pixel text-xs uppercase tracking-[0.14em] text-foreground/90">
-                  {label}: <span className="font-bold text-[var(--pixel-forest)]">{g.replace(/\bCGPA\b/i, "").replace(/\bPercentage\b/i, "").trim()}</span>
-                </p>
-              );
-            })()}
-          </div>
-          <span className="border-2 border-border bg-muted px-2.5 py-0.5 font-pixel text-[8px] text-muted-foreground shrink-0">
-            {entry.period}
-          </span>
+function AcademicMilestone({ entry, kind }: { entry: EducationEntry; kind: "degree" | "diploma" }) {
+  return (
+    <li>
+      <Surface tone="secondary" className="academic-record">
+        <AcademicEmblem kind={kind} />
+        <div className="academic-identity">
+          <p className="dex2-metadata">{entry.period}</p>
+          <h2 className="dex2-section-heading">{entry.degree}</h2>
+          <p className="record-organization">{entry.school}</p>
         </div>
+        {entry.grade && <AcademicGrade grade={entry.grade} />}
+        <div className="academic-notes">
+          {entry.highlights?.length ? (
+            <ul className="record-notes">
+              {entry.highlights.map((note) => <li key={note} className="dex2-body">{note}</li>)}
+            </ul>
+          ) : null}
+          {entry.coursework?.length ? (
+            <p className="academic-coursework"><strong>Coursework</strong> {entry.coursework.join(" · ")}</p>
+          ) : null}
+        </div>
+      </Surface>
+    </li>
+  );
+}
 
-        {/* Highlights / Bullet Points Box */}
-        {entry.highlights && entry.highlights.length > 0 && (
-          <div className="mt-4 border-t border-dashed border-border pt-3">
-            <p className="font-pixel text-[8px] uppercase tracking-wider text-[var(--pixel-red)] font-bold mb-2">
-              ACADEMIC HIGHLIGHTS & ACHIEVEMENTS
-            </p>
-            <ul className="space-y-1.5">
-              {entry.highlights.map((h) => (
-                <li key={h} className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[var(--pixel-forest)]" aria-hidden="true" />
-                  {h}
+export function EducationPanel() {
+  const primaryRecords = education.slice(0, 2);
+  const earlierRecords = education.slice(2);
+
+  return (
+    <article className="professional-records" aria-labelledby="education-title">
+      <header className="record-heading">
+        <p className="dex2-metadata">03 / ACADEMIC RECORD</p>
+        <h1 id="education-title" className="dex2-page-heading">Education</h1>
+        <p className="dex2-body dex2-secondary">Education and academic milestones.</p>
+      </header>
+      <ol className="academic-records" role="list">
+        {primaryRecords.map((entry, index) => (
+          <AcademicMilestone key={entry.degree} entry={entry} kind={index === 0 ? "degree" : "diploma"} />
+        ))}
+      </ol>
+      {earlierRecords.length > 0 && (
+        <section className="academic-earlier" aria-labelledby="academic-earlier-title">
+          <SectionHeader title="Earlier education" id="academic-earlier-title" />
+          <Surface tone="bordered" className="academic-history">
+            <ol role="list">
+              {earlierRecords.map((entry) => (
+                <li key={entry.degree}>
+                  <div className="academic-identity">
+                    <p className="dex2-metadata">{entry.period}</p>
+                    <h3 className="dex2-card-heading">{entry.degree}</h3>
+                    <p className="record-organization">{entry.school}</p>
+                  </div>
+                  {entry.grade && <AcademicGrade grade={entry.grade} />}
                 </li>
               ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Learned Moves / Coursework Badges Box */}
-        {entry.coursework && entry.coursework.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-2">
-            <span className="font-pixel text-[7px] uppercase tracking-wider text-muted-foreground mr-1">
-              LEARNED MOVES:
-            </span>
-            {entry.coursework.map((course) => (
-              <span key={course} className="pixel-tag">
-                <Zap size={10} className="inline-block shrink-0 mr-1" />
-                {course}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </li>
+            </ol>
+          </Surface>
+        </section>
+      )}
+    </article>
   );
 }

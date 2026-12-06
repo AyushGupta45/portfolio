@@ -55,7 +55,7 @@ Use the 4, 8, 12, 16, 24, 32, 40, 48 and 64px spacing scale. Apply 8px for icon 
 
 The shell caps at 1440px and uses a 210px spacious or 190px compact sidebar. Header, footer and navigation rows start at 60px, 30px and 44px. Shell thickness is 14–16px desktop, 12px tablet and 8px handheld. Display padding starts at 16px on handheld. Desktop sidebar and internal display scroll activate from 1024px width and 560px height. Below either threshold, the Profile / Work / Menu dock accompanies native document scrolling with safe-area padding. Available display width drives catalogue columns. [Measured layout](phase-02/01-SHELL-AND-LAYOUT.md)
 
-Use Lucide functional icons at 16–20px and roughly 1.65px stroke. Name icon-only actions. The custom Poké Ball emblem has a matte red upper hemisphere, warm ivory lower hemisphere, dark divider and central button. Use it in Trainer File. The personal portrait appears in Intro and About only. Preserve existing pixel sprites where they carry character. Use nearest-neighbor scaling when appropriate for pixel sprites. Display photographic and project assets naturally, with actual screenshots and useful alternative text.
+Use Lucide functional icons at 16–20px and roughly 1.65px stroke. Name icon-only actions. The custom Poké Ball emblem has a matte red upper hemisphere, warm ivory lower hemisphere, dark divider and central button. Use it in Trainer File. The existing personal pixel portrait appears in Intro and About only and uses nearest-neighbor scaling. Phase 04 intentionally supersedes the earlier companion and Dream team requirements. Public screens omit Pokémon character imagery. Preserve the standalone dialogue as an accessible terminal-style interaction. Display project assets naturally, with actual screenshots and useful alternative text.
 
 ## Interaction and accessibility
 
@@ -67,12 +67,12 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 
 | Screen | Approved direction |
 |---|---|
-| Intro | Centered compact red device with the existing portrait, supporting Pikachu and Lucario, Geist identity and Open Pokédex. The 800ms Trainer File transition preserves skip and reduced-motion entry. |
+| Intro | Centered compact red device with the existing portrait, Geist identity and Open Pokédex. The 800ms Trainer File transition preserves skip and reduced-motion entry. |
 | Hardware shell | Slim matte red enclosure, blue lens, small LEDs, branding, sound control, ivory display and compact footer. |
 | Sidebar | Poké Ball emblem, Trainer File, ID / 001 and six numbered destinations with clear active and focused states. Use the emblem as the only portrait-sized mark. |
-| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. A three-item factual summary leads to six muted companion tiles and a secondary dialogue control. |
-| Experience | Chronological journey emphasizing company, role, dates, responsibilities and verified achievements. |
-| Education | Gym badge-inspired milestones with degree and diploma first. Preserve dates, institutions and results. |
+| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. A three-item factual summary leads to a compact registry-backed Selected projects list and a secondary dialogue control. Dialogue cycles five lines with a character reveal and synthesized ticks, full text immediately under reduced motion, and a polite completion announcement. |
+| Experience | Chronological Professional Journey with a quiet date rail and one secondary surface per employment record. Company, role, dates and existing descriptions come from the typed record. |
+| Education | Primary degree and diploma milestones with original geometric category emblems, dates, schools, existing notes and distinct score types. A compact history groups HSC and SSC below. |
 | Projects | Numbered Projectdex, real project imagery, readable titles, concise descriptions, labels and search. |
 | Project details | Lead with title and identifier, then real imagery and available overview, features, architecture and technologies. Keep source/demo actions conditional on known destinations. |
 | Skills | Group factual abilities, muted labels and technology icons, with project associations where supported. |
@@ -91,3 +91,4 @@ The canonical origin is https://ayush-pokedex.vercel.app. The root renders the e
 - Contextual project navigation and project sibling navigation behavior.
 - Confirm résumé currency before making any claim about its date or coverage.
 - Employer-related publication clearance, attribution and approved project assets.
+- Owner confirmation of the personal portrait and project-capture permissions, and the future treatment of the Pokédex name, Poké Ball emblem and device resemblance. [Phase 04 asset provenance](phase-04/03-ASSET-REMOVAL-AND-PROVENANCE.md)

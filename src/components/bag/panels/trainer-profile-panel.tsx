@@ -1,13 +1,12 @@
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
-import { ActionLink, Icon, Surface } from "@/components/dex2/primitives";
+import Link from "next/link";
+import { ActionLink, Icon, SectionHeader, Surface } from "@/components/dex2/primitives";
 import { PixelAvatar } from "@/components/pixel/pixel-avatar";
-import { PokemonStill } from "@/components/pixel/pokemon-still";
 import { profile } from "@/data/profile";
-import { DREAM_TEAM } from "@/data/dream-team";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { withBasePath } from "@/lib/base-path";
-import { projectEntries } from "@/lib/dex-navigation";
+import { projectEntries, projectPath } from "@/lib/dex-navigation";
 import { TrainerDialogue } from "./trainer-dialogue";
 import "./trainer-profile.css";
 
@@ -17,7 +16,11 @@ const academicField = discipline === "AI & Data Science" ? "Artificial Intellige
 const background = currentJob
   ? `Currently a ${currentJob.role} at ${currentJob.company}${academicField ? `, with an academic background in ${academicField}` : ""}.`
   : academicField && `My academic background is in ${academicField}.`;
-const tones: Record<string, string> = { Electric: "electric", Fire: "fire", Water: "water", Ghost: "psychic", Fighting: "ground" };
+const featuredSlugs = ["scrapeflow", "meetai", "tradesafe"];
+const selectedProjects = featuredSlugs.flatMap((slug) => {
+  const project = projectEntries.find((entry) => entry.slug === slug);
+  return project ? [project] : [];
+});
 
 const highlights = [
   { label: "Registered projects", value: projectEntries.length },
@@ -67,22 +70,22 @@ export function TrainerProfilePanel() {
         </dl>
       </Surface>
 
-      <section className="trainer-team" aria-labelledby="dream-team-title">
-        <div className="trainer-team-heading">
-          <h2 id="dream-team-title" className="dex2-section-heading">Dream team</h2>
-          <span className="dex2-metadata">PARTY / {String(DREAM_TEAM.length).padStart(2, "0")}</span>
-        </div>
-        <ul className="trainer-roster">
-          {DREAM_TEAM.map((pokemon) => (
-            <li key={pokemon.id} data-tone={tones[pokemon.type[0]] ?? "normal"}>
-              <PokemonStill pokemon={pokemon} decorative className="trainer-team-sprite" />
-              <p className="trainer-companion-name">{pokemon.name}</p>
-              <p className="trainer-companion-types dex2-secondary">{pokemon.type.join(" · ")}</p>
+      <section className="trainer-projects" aria-labelledby="selected-projects-title">
+        <SectionHeader title="Selected projects" id="selected-projects-title"
+          action={<ActionLink href="/projects" clientNavigation scroll={false} variant="quiet" trailingIcon={<ArrowRight />}>View all projects</ActionLink>} />
+        <ul role="list">
+          {selectedProjects.map((project) => (
+            <li key={project.slug}>
+              <Link href={projectPath(project.slug)} scroll={false} className="trainer-project-link">
+                <span>{project.name}</span>
+                <span className="dex2-secondary">{project.lead ?? project.tagline}</span>
+                <Icon><ArrowRight /></Icon>
+              </Link>
             </li>
           ))}
         </ul>
-        <TrainerDialogue />
       </section>
+      <TrainerDialogue />
     </article>
   );
 }

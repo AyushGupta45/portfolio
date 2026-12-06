@@ -47,9 +47,9 @@ export const profile = {
 
   dialogue: [
     "...! A wild visitor appeared!",
-    "Pika-pika! Oh wait, that's not me.",
+    "Beep-boop! Oh wait, that's the terminal.",
     "It's super effective! ...Whatever it was.",
-    "My Pokémon and I are on an adventure!",
+    "I'm off on another side quest!",
     "Thanks for stopping by, Trainer! See ya!",
   ],
 } as const;

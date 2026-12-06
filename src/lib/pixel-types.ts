@@ -20,23 +20,3 @@ export const CATEGORY_TYPE: Record<ProjectCategory, PixelType> = {
   Infrastructure: { name: "Ground", className: "type-ground" },
   "Web Development": { name: "Water", className: "type-water" },
 };
-
-/**
- * Direct Pokemon type → CSS class mapping, used for dream team badges,
- * header decorations, and anywhere a raw type name needs the badge style.
- */
-export const POKEMON_TYPE: Record<string, PixelType> = {
-  Fire: { name: "Fire", className: "type-fire" },
-  Electric: { name: "Electric", className: "type-electric" },
-  Water: { name: "Water", className: "type-water" },
-  Steel: { name: "Steel", className: "type-steel" },
-  Psychic: { name: "Psychic", className: "type-psychic" },
-  Bug: { name: "Bug", className: "type-bug" },
-  Ground: { name: "Ground", className: "type-ground" },
-  Normal: { name: "Normal", className: "type-normal" },
-  Flying: { name: "Flying", className: "type-flying" },
-  Dark: { name: "Dark", className: "type-dark" },
-  Ghost: { name: "Ghost", className: "type-ghost" },
-  Poison: { name: "Poison", className: "type-poison" },
-  Fighting: { name: "Fighting", className: "type-fighting" },
-};

@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink, Play, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, FolderCode, Play, Search } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { projectEntries as dexProjects, projectPath } from "@/lib/dex-navigation";
 import { useCatalogueSearch } from "../display-navigation";
@@ -71,14 +70,8 @@ export function PokedexPanel({ selected }: { selected?: Project }) {
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-2 border-border bg-card p-4 gap-3">
         <div className="flex items-center gap-3">
-          <div className="relative h-12 w-12 shrink-0 animate-pixel-bob">
-            <Image
-              src="/pokemon/greninja.gif"
-              alt="Greninja Projectdex Mascot"
-              fill
-              unoptimized
-              className="object-contain"
-            />
+          <div className="grid h-12 w-12 shrink-0 place-items-center border border-border bg-muted text-(--pixel-ink)" aria-hidden="true">
+            <FolderCode size={22} />
           </div>
           <div>
           <h3 className="font-pixel text-[9px] uppercase tracking-[0.14em] text-foreground">
