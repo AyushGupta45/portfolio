@@ -211,38 +211,10 @@
     color: var(--amber-foreground);
   }
 
-  /* Custom pixel scrollbar — chunky thumb, hard edges. */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: color-mix(in oklch, var(--background) 88%, var(--dex-red-deep));
-    border-left: 2px solid var(--background);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--dex-red-dark);
-    border: 2px solid var(--dex-red-deep);
-    border-radius: 0;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--dex-red);
-  }
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--dex-red-dark)
-      color-mix(in oklch, var(--background) 88%, var(--dex-red-deep));
-  }
-  .pixel-panel ::-webkit-scrollbar-thumb {
-    background: var(--pixel-brown);
-    border-color: var(--pixel-cream-alt);
-  }
-  .pixel-panel ::-webkit-scrollbar-track {
-    background: var(--pixel-cream-alt);
-    border-left: 2px solid var(--pixel-cream-alt);
-  }
-  .pixel-panel {
-    scrollbar-color: var(--pixel-brown) var(--pixel-cream-alt);
+  @media (forced-colors: none) {
+    .pixel-panel {
+      scrollbar-color: var(--pixel-brown) var(--pixel-cream-alt);
+    }
   }
 }
 

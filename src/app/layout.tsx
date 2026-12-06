@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
 import { KonamiEasterEgg } from "@/components/pixel/konami-easter-egg";
 import { ConsoleEasterEgg } from "@/components/pixel/console-easter-egg";
 import { profile } from "@/data/profile";
-import { SITE_URL, homeDescription, homeTitle, portfolioMetadata } from "@/lib/portfolio-metadata";
+import { SITE_URL } from "@/lib/portfolio-metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,7 +26,8 @@ const pressStart2P = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  ...portfolioMetadata(homeTitle, homeDescription, "/"),
+  title: `Page not found — ${profile.name}`,
+  description: "The requested portfolio page could not be found.",
   metadataBase: new URL(SITE_URL),
   keywords: [profile.name, profile.role, "Portfolio", "Pokédex"],
   authors: [{ name: profile.name, url: SITE_URL }],

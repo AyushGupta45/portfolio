@@ -50,7 +50,9 @@ export function TrainerDialogue() {
   return (
     <div className="trainer-dialogue">
       <p className="dex2-body trainer-dialogue-line">
-        <q className="trainer-dialogue-size" aria-hidden="true">{text}</q>
+        {lines.map((sample) => (
+          <q key={sample} className="trainer-dialogue-size" aria-hidden="true">{sample}</q>
+        ))}
         <q aria-hidden="true">{visibleCount === null ? text : text.slice(0, visibleCount)}</q>
         <span className="sr-only">{text}</span>
       </p>

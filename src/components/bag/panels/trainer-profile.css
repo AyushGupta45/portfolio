@@ -4,7 +4,7 @@
   min-inline-size: 0;
 }
 
-.trainer-profile-content :is(h1, h2, p, figure, dl, dd, ul) { margin: 0; }
+.trainer-profile-content :is(h1, h2, p, figure, ul) { margin: 0; }
 
 .trainer-hero {
   display: grid;
@@ -61,35 +61,21 @@
 }
 .trainer-actions .dex2-control { font-size: var(--dex2-type-navigation-size); }
 
-.dex2 .trainer-highlights {
-  padding: var(--dex2-space-8) var(--dex2-space-12);
-}
-
-.trainer-highlights dl {
+.trainer-projects {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--dex2-space-8);
+  min-inline-size: 0;
+  border-block-start: var(--dex2-border-width) solid var(--dex2-border);
+  padding-block-start: var(--dex2-space-8);
 }
-.trainer-highlights dl > div {
-  display: grid;
-  align-content: start;
-  gap: var(--dex2-space-4);
-  padding: var(--dex2-space-4);
-}
-.trainer-highlights dl > div + div {
-  border-inline-start: var(--dex2-border-width) solid var(--dex2-border);
-  padding-inline-start: var(--dex2-space-8);
-}
-.trainer-highlights dt { font-size: var(--dex2-font-size-metadata-compact); }
-.trainer-highlights dd { grid-row: 1; }
-
-.trainer-projects { display: grid; gap: var(--dex2-space-8); min-inline-size: 0; }
 .trainer-dialogue {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--dex2-space-4) var(--dex2-space-16);
+  border-block-start: var(--dex2-border-width) solid var(--dex2-border);
+  padding-block-start: var(--dex2-space-8);
 }
 .dex2 .trainer-dialogue-line {
   flex: 1 1 14rem;
@@ -102,7 +88,6 @@
 .trainer-dialogue-size { visibility: hidden; }
 
 @container dex-display (min-width: 34rem) {
-  .trainer-profile-content { gap: var(--dex2-space-32); }
   .trainer-hero {
     grid-template-columns: minmax(11.25rem, 14rem) minmax(0, 1fr);
     grid-template-rows: min-content 1fr;
@@ -111,17 +96,18 @@
     row-gap: var(--dex2-space-8);
     align-items: start;
   }
-  .trainer-portrait { inline-size: 100%; align-self: start; padding: var(--dex2-space-12); }
-  .dex2 .trainer-highlights { padding: var(--dex2-space-12) var(--dex2-space-16); }
-  .trainer-highlights dl > div { padding-inline: var(--dex2-space-12); }
+  .trainer-portrait {
+    inline-size: 100%;
+    align-self: stretch;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    padding: var(--dex2-space-12);
+  }
+  .trainer-portrait img { max-inline-size: 12.5rem; }
+  .trainer-identity { display: flex; flex-direction: column; align-self: stretch; }
+  .trainer-actions { margin-block-start: auto; padding-block-start: var(--dex2-space-8); }
 }
 
 @container dex-display (min-width: 48rem) {
   .trainer-hero { column-gap: var(--dex2-space-32); }
-}
-
-@container dex-display (max-width: 17rem) {
-  .trainer-highlights dl { grid-template-columns: 1fr; }
-  .trainer-highlights dl > div + div { border-inline-start: 0; border-block-start: var(--dex2-border-width) solid var(--dex2-border); }
-  .trainer-highlights dl > div { padding: var(--dex2-space-8); }
 }

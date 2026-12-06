@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Copy, Mail } from "lucide-react";
+import { Copy, Mail } from "lucide-react";
 import { ActionLink, Button, Icon, Status, Surface } from "@/components/dex2/primitives";
 
 export function ContactEmail({ email }: { email: string }) {
@@ -48,7 +48,7 @@ export function ContactEmail({ email }: { email: string }) {
       </div>
       <div className="contact-email-actions">
         <div className="contact-email-buttons">
-          <ActionLink href={`mailto:${email}`} variant="primary" trailingIcon={<ArrowUpRight />}>Send email</ActionLink>
+          <ActionLink href={`mailto:${email}`} variant="primary" leadingIcon={<Mail />}>Send email</ActionLink>
           <Button variant="secondary" leadingIcon={<Copy />} onClick={copyEmail}>Copy email</Button>
         </div>
         <div className="contact-copy-feedback" role="status" aria-atomic="true">

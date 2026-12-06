@@ -42,7 +42,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       {image && (
         <figure className="project-detail-media">
           <Image src={withBasePath(image.src)} alt={image.alt} width={image.width} height={image.height}
-            sizes="(max-width: 800px) 90vw, (max-width: 1200px) 70vw, 960px" />
+            sizes="(min-width: 1440px) and (min-height: 560px) min(calc(100vw - 414px), 1122px), (min-width: 1024px) and (min-height: 560px) calc(100vw - 342px), min(92vw, 1340px)" />
           {project.slug === "tradesafe" && <figcaption className="dex2-secondary">The dashboard shows simulated trading activity.</figcaption>}
         </figure>
       )}

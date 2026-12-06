@@ -59,7 +59,6 @@ export function BagApp() {
           <span className="encounter-lens"><Lens /></span>
           <span className="encounter-leds"><Led tone="amber" /><Led tone="green" /></span>
           <span className="dex2-brand">Pokédex</span>
-          <span className="dex2-metadata encounter-version">V.02</span>
         </header>
         <Surface className="encounter-display">
           <IntroScreen openBag={openBag} booting={booting} />

@@ -1,6 +1,7 @@
 /* Shared hardware and its single display scrollport. Legacy content is scoped below. */
 html:has(.dex-stage) {
   scroll-behavior: auto;
+  color-scheme: light;
 }
 
 .dex-stage {
@@ -77,15 +78,17 @@ html:has(.dex-stage) {
   border-color: var(--dex2-ivory-divider);
 }
 
-.dex-hardware-actions .dex-sound {
+.dex2 .dex-hardware-actions .dex-sound {
   border-color: var(--dex-hardware-ink);
   background: var(--dex2-hardware-recess);
   color: var(--dex2-ivory-display);
 }
 
-.dex-hardware-actions .dex-sound:hover { background: var(--dex2-ink); }
-.dex-hardware-actions .dex-sound[aria-pressed="true"] { background: var(--dex2-ivory-display); color: var(--dex2-ink); }
-.dex-hardware-actions .dex-sound[aria-pressed="true"]:hover { background: var(--dex2-ivory-sidebar); }
+.dex2 .dex-hardware-actions .dex-sound:hover:not(:active) { background: var(--dex2-ink); }
+.dex2 .dex-hardware-actions .dex-sound:active:not(:disabled) {
+  background: var(--dex2-ink);
+  border-color: var(--dex2-ivory-display);
+}
 .dex-hardware-actions .dex-sound:focus-visible { outline-color: var(--dex-hardware-ink); }
 
 .dex2 .dex-screen {
@@ -102,10 +105,24 @@ html:has(.dex-stage) {
   display: none;
 }
 
-.dex-primary-nav, .dex-project-nav {
+.dex-primary-nav, .dex-project-nav, .dex-project-links {
   display: grid;
   gap: var(--dex2-space-4);
 }
+
+.dex-project-nav { min-block-size: 0; grid-template-rows: auto minmax(0, 1fr); }
+.dex-project-links {
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  padding: calc(var(--dex2-focus-width) + var(--dex2-focus-offset));
+  margin-inline: calc(-1 * (var(--dex2-focus-width) + var(--dex2-focus-offset)));
+  scroll-padding-block: calc(var(--dex2-focus-width) + var(--dex2-focus-offset));
+}
+
+.dex-sidebar .dex2-nav-item .dex2-metadata { font-variant-numeric: tabular-nums; }
+.dex2 .dex-sidebar .dex2-nav-item:active:not(:disabled) { transform: none; }
 
 .dex2 .dex-project-nav > [data-project-return] {
   justify-content: start;
@@ -240,9 +257,32 @@ html:has(.dex-stage) {
 .dex-menu-content { padding: var(--dex2-space-16); }
 .dex-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--dex2-space-12); margin-block-end: var(--dex2-space-8); }
 
-.dex-stage :is(.dex-display, .dex-sidebar) {
-  scrollbar-width: thin;
-  scrollbar-color: var(--dex2-border-strong) var(--dex2-display);
+@media (forced-colors: none) {
+  .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
+    --dex-scroll-thumb: var(--dex2-red-shell);
+    --dex-scroll-track: var(--dex2-sidebar);
+    --dex-scroll-size: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dex-scroll-thumb) var(--dex-scroll-track);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar {
+      width: var(--dex-scroll-size);
+      height: var(--dex-scroll-size);
+    }
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-track { background: var(--dex-scroll-track); }
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-thumb {
+      background: var(--dex-scroll-thumb);
+      border-radius: calc(var(--dex-scroll-size) / 2);
+    }
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-thumb:hover { background: var(--dex2-red-recess); }
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-button { display: none; }
+  }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .dex-stage { padding-inline: var(--dex2-layout-outer-margin); }
@@ -282,8 +322,12 @@ html:has(.dex-stage) {
   .dex-mobile, .dex-menu, .project-detail-top { display: none; }
 }
 
+@media (any-pointer: coarse) and (not (any-pointer: fine)) {
+  .dex-footer-hints { display: none; }
+}
+
 @media (forced-colors: active) {
-  .dex-stage :is(.dex-display, .dex-sidebar) {
+  .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
     scrollbar-width: auto;
     scrollbar-color: auto;
   }

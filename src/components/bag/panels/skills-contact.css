@@ -77,7 +77,6 @@
 
 .skill-evidence .dex2-control { padding-inline: var(--dex2-space-8); }
 
-.contact-panel { max-inline-size: 62rem; }
 .contact-email { display: grid; gap: var(--dex2-space-16); }
 .contact-address { align-self: start; }
 .contact-address > div { min-inline-size: 0; }
@@ -121,7 +120,13 @@
   text-decoration: none;
 }
 
-.contact-link:hover { background: var(--dex2-hover); }
+.contact-link:active { background: var(--dex2-pressed); }
+@media (hover: hover) and (pointer: fine) {
+  .contact-link:hover:not(:active) { background: var(--dex2-hover); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contact-link { transition: background-color var(--dex2-motion-hover) var(--dex2-ease-standard); }
+}
 .dex2 .contact-link:focus-visible { outline-offset: calc(-1 * var(--dex2-focus-offset)); }
 .contact-link .panel-emblem { background: var(--dex2-surface-secondary); }
 .contact-link-label { display: grid; min-inline-size: 0; flex: 1; }
@@ -139,7 +144,9 @@
 
 @container dex-display (min-width: 34rem) {
   .skills-panel, .contact-panel { gap: var(--dex2-space-32); }
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .skill-group { display: flex; flex-direction: column; }
+  .skill-evidence { margin-block-start: auto; }
   .dex2 :is(.skill-group, .contact-email) { padding: var(--dex2-space-24); }
   .contact-download { margin-block: 0; }
 }

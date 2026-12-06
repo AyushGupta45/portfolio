@@ -42,7 +42,6 @@
   min-block-size: var(--dex2-layout-header);
 }
 
-.encounter-version { margin-inline-start: auto; }
 .encounter-leds { display: flex; gap: var(--dex2-space-4); }
 
 .encounter-lens {

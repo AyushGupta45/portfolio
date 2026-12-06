@@ -1,11 +1,11 @@
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
-import { ActionLink, Icon, SectionHeader, Surface } from "@/components/dex2/primitives";
+import { ActionLink, Icon, SectionHeader } from "@/components/dex2/primitives";
 import { PixelAvatar } from "@/components/pixel/pixel-avatar";
 import { profile } from "@/data/profile";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { withBasePath } from "@/lib/base-path";
-import { featuredProjects, projectEntries } from "@/lib/dex-navigation";
+import { featuredProjects } from "@/lib/dex-navigation";
 import { TrainerDialogue } from "./trainer-dialogue";
 import { ProjectCard } from "./project-card";
 import "./trainer-profile.css";
@@ -16,12 +16,6 @@ const academicField = discipline === "AI & Data Science" ? "Artificial Intellige
 const background = currentJob
   ? `Currently a ${currentJob.role} at ${currentJob.company}${academicField ? `, with an academic background in ${academicField}` : ""}.`
   : academicField && `My academic background is in ${academicField}.`;
-
-const highlights = [
-  { label: "Registered projects", value: projectEntries.length },
-  { label: "Current employer", value: currentJob?.company === "Tata Consultancy Services" ? "TCS" : currentJob?.company },
-  { label: "Academic field", value: discipline === "AI & Data Science" ? "AI & DS" : discipline },
-];
 
 export function TrainerProfilePanel() {
   return (
@@ -53,17 +47,6 @@ export function TrainerProfilePanel() {
           </div>
         </div>
       </section>
-
-      <Surface tone="secondary" className="trainer-highlights">
-        <dl aria-label="Profile highlights">
-          {highlights.filter(({ value }) => value !== undefined).map(({ label, value }) => (
-            <div key={label}>
-              <dt className="dex2-metadata" data-uppercase>{label}</dt>
-              <dd className="dex2-section-heading">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Surface>
 
       <section className="trainer-projects" aria-labelledby="selected-projects-title">
         <SectionHeader title="Selected projects" id="selected-projects-title"

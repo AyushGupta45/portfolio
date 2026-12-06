@@ -37,14 +37,37 @@ function PrimaryNav({ current, onNavigate }: { current: BagItemId; onNavigate?: 
 
 function ProjectNavigator({ activeSlug }: { activeSlug: string }) {
   const activeIndex = projectEntries.findIndex(({ slug }) => slug === activeSlug);
+  const list = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const scrollport = list.current;
+    if (!scrollport) return;
+    const selected = scrollport.querySelector("[aria-current='page']");
+    if (!selected) return;
+    const reveal = () => {
+      if (!scrollport.clientHeight) return;
+      const bounds = scrollport.getBoundingClientRect();
+      const item = selected.getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(scrollport).paddingBlockStart);
+      if (item.top < bounds.top + inset) scrollport.scrollTop += item.top - bounds.top - inset;
+      else if (item.bottom > bounds.bottom - inset) scrollport.scrollTop += item.bottom - bounds.bottom + inset;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(scrollport);
+    return () => observer.disconnect();
+  }, [activeSlug]);
+
   return (
     <nav className="dex-project-nav" aria-label="Project navigation" onKeyDown={moveSidebarFocus}>
       <ProjectReturnLink />
-      {projectEntries.map(({ slug, name }, index) => (
-        <NavItem key={slug} number={projectNumber(slug)} label={name}
-          href={projectPath(slug)} active={activeSlug === slug} scroll={false}
-          prefetch={Math.abs(index - activeIndex) === 1} replace />
-      ))}
+      <div className="dex-project-links" ref={list}>
+        {projectEntries.map(({ slug, name }, index) => (
+          <NavItem key={slug} number={projectNumber(slug)} label={name}
+            href={projectPath(slug)} active={activeSlug === slug} scroll={false}
+            prefetch={Math.abs(index - activeIndex) === 1} replace />
+        ))}
+      </div>
     </nav>
   );
 }
@@ -300,7 +323,6 @@ export function DeviceShell({ children }: { children: ReactNode }) {
             <span className="dex2-brand">Pokédex</span>
           </div>
           <div className="dex-hardware-actions">
-            <span className="dex2-metadata" data-compact>V.02</span>
             <SfxToggle />
           </div>
         </header>
@@ -322,7 +344,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
         <footer className="dex-hardware-footer">
           <Status state="ready">System ready</Status>
           <div className="dex-footer-hints">
-            <KeyHint keys="↑ ↓">Sidebar</KeyHint>
+            <KeyHint keys="↑ ↓">Sidebar focus</KeyHint>
             <KeyHint keys="Enter">Select</KeyHint>
             {project && <KeyHint keys="Esc">Return</KeyHint>}
           </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Icon } from "@/components/dex2/primitives";
 import { withBasePath } from "@/lib/base-path";
@@ -32,7 +32,7 @@ export function ProjectCard({ project, variant = "standard" }: {
             {project.categories.slice(0, variant === "compact" ? 2 : 3).map((category) =>
               <li key={category}>{category}</li>)}
           </ul>
-          <Icon><ArrowUpRight /></Icon>
+          <Icon><ArrowRight /></Icon>
         </div>
       </div>
     </Link>

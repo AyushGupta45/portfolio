@@ -4,7 +4,7 @@
 
 Build a contemporary electronic Pokédex with enough character to read as a Pokémon-inspired device. The balance is approximately 80% modern and 20% retro. Matte red hardware, warm ivory displays, a blue lens, two small LEDs and sparse physical details establish the identity. Let the portfolio content carry the screen. Use clear alignment, rectangular controls, readable content, quiet separators and enough space between distinct groups.
 
-The [foundation tokens](phase-01/01-DESIGN-TOKENS.md) are the implementation source for exact values. The Phase 02 shell and Phase 03 encounter, boot and Trainer Profile use this foundation. Other compositions keep their incumbent designs until their migration phases are approved.
+The [foundation tokens](phase-01/01-DESIGN-TOKENS.md) underpin the shell, encounter, boot and all six sections. The Phase 08 reports record the final refinements and production checks.
 
 ## Palette and hierarchy
 
@@ -28,7 +28,8 @@ Surface hierarchy proceeds from the matte outer shell through the inset hardware
 | About name | 40px / 600 / 1.15 | Geist |
 | Page heading | 32px / 600 / 1.2 | Geist |
 | Section heading | 22px / 600 / 1.3 | Geist |
-| Project title | 20px / 600 / 1.3 | Geist |
+| Project detail title | 42px / 600 / 1.15 | Geist |
+| Project card title | 18–20px / 600 / 1.25 | Geist |
 | Card heading | 16px / 600 / 1.4 | Geist |
 | Body | 15px / 400 / 1.65 | Geist |
 | Navigation | 14px / 500 / 1.4 | Geist |
@@ -37,7 +38,7 @@ Surface hierarchy proceeds from the matte outer shell through the inset hardware
 | Metadata | 11–12px / 400 / 1.5 | Geist Mono |
 | Signature | 12–16px / native 400 / 1.5 | Press Start 2P |
 
-Use -0.035em for the largest two roles, -0.025em for the page heading and -0.015em for section/project headings. Metadata may use 0.08em and uppercase where useful. Ordinary content and controls use normal tracking. Keep pixel lettering for the wordmark, boot and selected Easter eggs at native weight. On handheld use approximately 36px / 32px / 28px / 20px for the four largest heading roles, with 15px body. Use rem-sized type and preserve semantic heading order.
+Use -0.035em for intro and About names, -0.03em for project detail titles, -0.025em for the page heading and -0.015em for subsection headings. Metadata may use 0.08em and uppercase where useful. Ordinary content and controls use normal tracking. Keep pixel lettering for the wordmark, boot and selected Easter eggs at native weight. On handheld use approximately 36px for Intro, 32px for About, 30px for project detail titles, 28px for page headings and 20px for subsections, with 15px body. Use rem-sized type and preserve semantic heading order.
 
 Use the 4, 8, 12, 16, 24, 32, 40, 48 and 64px spacing scale. Apply 8px for icon and text or metadata and title, 12px for title and description, 16px for related elements, 16–24px between cards, 16px sidebar padding, 24–32px desktop display padding and 32px separating related sections. Major separation can use 40–48px. Keep text within a comfortable measure.
 
@@ -55,6 +56,8 @@ Use the 4, 8, 12, 16, 24, 32, 40, 48 and 64px spacing scale. Apply 8px for icon 
 
 The shell caps at 1440px and uses a 210px spacious or 190px compact sidebar. Header, footer and navigation rows start at 60px, 30px and 44px. Shell thickness is 14–16px desktop, 12px tablet and 8px handheld. Display padding starts at 16px on handheld. Desktop sidebar and internal display scroll activate from 1024px width and 560px height. The display establishes its own positioning context for assistive text and keeps a stable scrollbar gutter. Below either threshold, the Profile / Work / Menu dock accompanies native document scrolling with safe-area padding. On a breakpoint transition the visible scroll owner receives the saved content offset, and focus follows disappearing navigation controls to the visible equivalent. Available display width drives catalogue columns. [Measured layout](phase-02/01-SHELL-AND-LAYOUT.md) · [Phase 07 scroll refinement](phase-07/02-RESPONSIVE-AND-SCROLL-REFINEMENT.md)
 
+Each section and project detail uses the same padded display width. Keep readable measure on paragraphs and lists. Contact surfaces, project media and technology records align to the display insets. Native inner scrollports use a matte-red thumb and warm-ivory track, with an 8px rounded thumb in Chromium and width controlled by the engine in standards-only implementations. Forced colors uses system scrollbars. Handheld document scrolling is browser-native.
+
 Use Lucide functional icons at 16–20px and roughly 1.65px stroke. Name icon-only actions. The custom Poké Ball emblem has a matte red upper hemisphere, warm ivory lower hemisphere, dark divider and central button. Use it in Trainer File. The existing personal pixel portrait appears in Intro and About only and uses nearest-neighbor scaling. Phase 04 intentionally supersedes the earlier companion and Dream team requirements. Public screens omit Pokémon character imagery. Preserve the standalone dialogue as an accessible terminal-style interaction. Display project assets naturally, with actual screenshots and useful alternative text.
 
 ## Interaction and accessibility
@@ -68,13 +71,13 @@ Use 100ms press, 120ms hover/tooltip, 160ms selection, 180ms project return, 200
 | Screen | Approved direction |
 |---|---|
 | Intro | Centered compact red device with the existing portrait, Geist identity and Open Pokédex. The 800ms Trainer File transition preserves skip and reduced-motion entry. |
-| Hardware shell | Slim matte red enclosure, blue lens, small LEDs, branding, sound control, ivory display and compact footer. |
+| Hardware shell | Slim matte red enclosure, blue lens, small LEDs, branding, a sound control with one visual treatment in both states, ivory display and compact footer. |
 | Sidebar | Poké Ball emblem, Trainer File, ID / 001 and six numbered destinations with clear active and focused states. Use the emblem as the only portrait-sized mark. |
-| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. A three-item factual summary leads to three compact image-led ProjectCards from the featured registry and a secondary dialogue control. Dialogue cycles five lines with a character reveal and synthesized ticks, full text immediately under reduced motion, and a polite completion announcement. |
+| About | One personal portrait with name, professional identity, concise biography and native résumé and Contact actions. The portrait card and action row share a bottom edge in the two-column layout and reflow on narrow screens. A thin divider leads directly to three image-led project cards. The terminal dialogue follows, with a stable text area, five lines, character reveal and synthesized ticks, full text immediately under reduced motion, and a polite completion announcement. |
 | Experience | Chronological Professional Journey with a quiet date rail and one secondary surface per employment record. The current TCS role precedes Freelance Developer, Self-employed, 2023–2025. Freelance copy describes disciplines without project counts. |
 | Education | Primary degree and diploma milestones with original geometric category emblems, dates, schools, existing notes and distinct score types. A compact history groups HSC and SSC below. |
 | Projects | Searchable Projectdex grouped as Featured, Additional and Earlier. Stable entry numbers, proportionally contained screenshots and neutral technical labels. A shared card component also supplies About's compact variant. |
-| Project details | Context-aware return, title and summary precede real screenshot evidence. Available actions, overview, features, technical implementation and grouped stack follow the existing registry. Restricted entries remain text-led with their existing permissions boundary. |
+| Project details | Context-aware return, title and summary precede real screenshot evidence. Images use their original aspect ratios at the display width. Available actions, overview, features, technical implementation and grouped stack follow the existing registry. Restricted entries remain text-led with their existing permissions boundary. |
 | Skills | A one- or two-column display grid groups the 41 existing technology labels into Frontend, Backend & APIs, AI & Automation, Data & Storage, Languages and Developer Tools. Muted icon-and-label chips wrap naturally. Three public project examples use exact technology matches. |
 | Contact | Lead with a selectable email address and native Send and Copy actions in one secondary surface. Announce clipboard success or manual fallback inline. The online rows preserve GitHub, LinkedIn and separate résumé open and download actions. |
 | Mobile | Recognizable handheld device, compact hardware, native document scrolling and accessible bottom navigation. |
