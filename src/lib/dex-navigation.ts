@@ -1,19 +1,30 @@
 import { BAG_ITEMS, type BagItemId } from "@/lib/bag-items";
-import { projects } from "@/data/projects";
+import { projects, type Project, type ProjectCategory, type ProjectGroupId } from "@/data/projects";
 
-export const projectEntries = projects.filter((project) => project.showInDex !== false);
-const featured = new Set(["scrapeflow", "meetai", "tradesafe"]);
-const earlier = new Set(["spotify-clone", "wanderlust", "simonsays"]);
-export const featuredProjects = projectEntries.filter(({ slug }) => featured.has(slug));
+export const projectEntries = projects.filter((project) => project.draft !== true && project.showInDex !== false);
+const defaultFeatured = new Set(["scrapeflow", "meetai", "tradesafe"]);
+const defaultEarlier = new Set(["spotify-clone", "wanderlust", "simonsays"]);
+
+function resolveProjectGroup(project: Project): ProjectGroupId {
+  if (project.group) return project.group;
+  if (defaultFeatured.has(project.slug)) return "featured";
+  if (defaultEarlier.has(project.slug)) return "earlier";
+  return "additional";
+}
+
+export const featuredProjects = projectEntries.filter((project) => resolveProjectGroup(project) === "featured");
 export const projectGroups = [
   { id: "featured", title: "Featured projects", entries: featuredProjects },
-  { id: "additional", title: "Additional projects", entries: projectEntries.filter(({ slug }) => !featured.has(slug) && !earlier.has(slug)) },
-  { id: "earlier", title: "Earlier projects", entries: projectEntries.filter(({ slug }) => earlier.has(slug)) },
+  { id: "additional", title: "Additional projects", entries: projectEntries.filter((project) => resolveProjectGroup(project) === "additional") },
+  { id: "earlier", title: "Earlier projects", entries: projectEntries.filter((project) => resolveProjectGroup(project) === "earlier") },
 ] as const;
+export const projectCategories: ProjectCategory[] = Array.from(
+  new Set(projectEntries.flatMap((project) => project.categories))
+);
 const projectsAwaitingClearance = new Set(["edutract", "bank-fraud-chatbot"]);
 
 export function projectNumber(slug: string) {
-  return String(projects.findIndex((project) => project.slug === slug) + 1).padStart(3, "0");
+  return String(projectEntries.findIndex((project) => project.slug === slug) + 1).padStart(3, "0");
 }
 
 export function canIndexProject(slug: string) {

@@ -9,6 +9,20 @@ export type ProjectCategory =
   | "Infrastructure"
   | "Web Development";
 
+export type ProjectGroupId = "featured" | "additional" | "earlier";
+
+export const MAX_PROJECT_IMAGES = 5;
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+  /** Optional CSS object-position for 16:9 card thumbnails (e.g. "50% 15%"). */
+  focalPosition?: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -20,7 +34,8 @@ export interface Project {
   tech: string[];
   achievements: string[];
   implementation?: string;
-  image?: { src: string; width: number; height: number; alt: string };
+  /** Zero to five gallery images. The first image is used as the default card thumbnail. */
+  images?: ProjectImage[];
   /** Live demo URL (e.g., https://meetai-steel.vercel.app). Optional — if omitted,
    * only the GitHub repo button will be rendered. */
   demo?: string;
@@ -29,8 +44,17 @@ export interface Project {
   github?: string;
   period: string;
   status: "Active" | "Shipped" | "Published";
+  /** Optional Projectdex grouping; defaults to "additional" when omitted. */
+  group?: ProjectGroupId;
+  /** true = unpublished draft excluded from public cards, search, filters, counts,
+   * sibling navigation, sitemap, and public detail routes. */
+  draft?: boolean;
   /** false = hidden from the curated Projectdex. Defaults to true. */
   showInDex?: boolean;
+}
+
+export function getProjectImages(project: Pick<Project, "images">): ProjectImage[] {
+  return (project.images ?? []).slice(0, MAX_PROJECT_IMAGES);
 }
 
 /* Sourced from github.com/AyushGupta45 (public repos + READMEs), Aug 2026.
@@ -67,7 +91,15 @@ export const projects: Project[] = [
       "natural-language data extraction embedded as a pipeline node",
       "runs on demand or scheduled; exports straight to CSV",
     ],
-    image: { src: "/projects/scrapeflow.png", width: 1917, height: 907, alt: "ScrapeFlow workflow editor with connected scraping and data-processing nodes" },
+    images: [
+      {
+        src: "/projects/scrapeflow.png",
+        width: 1917,
+        height: 907,
+        alt: "ScrapeFlow workflow editor with connected scraping and data-processing nodes",
+        focalPosition: "0% 50%",
+      },
+    ],
     demo: "https://scrape-flow-steel.vercel.app",
     github: "https://github.com/AyushGupta45/ScrapeFlow",
     period: "Aug 2025 — Apr 2026",
@@ -104,7 +136,15 @@ export const projects: Project[] = [
       "subscription billing wired through Polar",
       "live at meetai-steel.vercel.app",
     ],
-    image: { src: "/projects/meetai.png", width: 1458, height: 836, alt: "MeetAI landing page for meetings with configurable AI agents" },
+    images: [
+      {
+        src: "/projects/meetai.png",
+        width: 1458,
+        height: 836,
+        alt: "MeetAI landing page for meetings with configurable AI agents",
+        focalPosition: "50% 25%",
+      },
+    ],
     demo: "https://meetai-steel.vercel.app",
     github: "https://github.com/AyushGupta45/Meetai",
     period: "Jun 2025 — Jun 2026",
@@ -141,7 +181,16 @@ export const projects: Project[] = [
       "cascading LLM fallback: Groq → OpenRouter → NVIDIA",
       "portfolio analytics: win rate, drawdown, profit factor",
     ],
-    image: { src: "/projects/tradesafe.png", width: 1917, height: 906, alt: "TradeSafe dashboard with simulated portfolio data and a trade history" },
+    images: [
+      {
+        src: "/projects/tradesafe.png",
+        width: 1917,
+        height: 906,
+        alt: "TradeSafe dashboard with simulated portfolio data and a trade history",
+        caption: "The dashboard shows simulated trading activity.",
+        focalPosition: "0% 25%",
+      },
+    ],
     demo: "https://tradesafe-beta.vercel.app",
     github: "https://github.com/AyushGupta45/tradesafe",
     period: "Nov 2025 — Mar 2026",
@@ -175,7 +224,14 @@ export const projects: Project[] = [
       "dashboards and notifications for both sides of the workflow",
     ],
     github: "https://github.com/AyushGupta45/AssignmentHub",
-    image: { src: "/projects/assignment-hub.png", width: 1896, height: 902, alt: "AssignmentHub homepage introducing student submissions and assignment management" },
+    images: [
+      {
+        src: "/projects/assignment-hub.png",
+        width: 1896,
+        height: 902,
+        alt: "AssignmentHub homepage introducing student submissions and assignment management",
+      },
+    ],
     period: "Feb 2024 — Mar 2026",
     status: "Active",
   },
@@ -195,7 +251,14 @@ export const projects: Project[] = [
       "custom DNS (e.g. AdGuard) blocks ads in streaming apps",
     ],
     github: "https://github.com/AyushGupta45/DNS_toggler",
-    image: { src: "/projects/dns-toggler.png", width: 1920, height: 1080, alt: "DNS Toggler screen listing custom DNS providers and protection status" },
+    images: [
+      {
+        src: "/projects/dns-toggler.png",
+        width: 1920,
+        height: 1080,
+        alt: "DNS Toggler screen listing custom DNS providers and protection status",
+      },
+    ],
     period: "2024",
     status: "Shipped",
   },
@@ -223,7 +286,15 @@ export const projects: Project[] = [
       "interactive Streamlit predictor with graph output",
     ],
     github: "https://github.com/AyushGupta45/Cricklytics",
-    image: { src: "/projects/cricklytics.png", width: 1153, height: 696, alt: "Cricklytics match predictor with match inputs and example win probabilities" },
+    images: [
+      {
+        src: "/projects/cricklytics.png",
+        width: 1153,
+        height: 696,
+        alt: "Cricklytics match predictor with match inputs and example win probabilities",
+        focalPosition: "50% 15%",
+      },
+    ],
     period: "2024",
     status: "Published",
   },
@@ -251,7 +322,14 @@ export const projects: Project[] = [
       "working search across user-added songs",
     ],
     demo: "https://spotify-clone-ten-blue-11.vercel.app",
-    image: { src: "/projects/spotify-clone.png", width: 1917, height: 906, alt: "Spotify-inspired player with albums, playlists and a song library" },
+    images: [
+      {
+        src: "/projects/spotify-clone.png",
+        width: 1917,
+        height: 906,
+        alt: "Spotify-inspired player with albums, playlists and a song library",
+      },
+    ],
     period: "2024",
     status: "Published",
   },
@@ -279,7 +357,14 @@ export const projects: Project[] = [
       "strict MVC separation — controllers, models, routes, middleware",
     ],
     github: "https://github.com/AyushGupta45/wanderlust",
-    image: { src: "/projects/wanderlust.png", width: 1892, height: 902, alt: "Wanderlust home page showing destinations and travel listing cards" },
+    images: [
+      {
+        src: "/projects/wanderlust.png",
+        width: 1892,
+        height: 902,
+        alt: "Wanderlust home page showing destinations and travel listing cards",
+      },
+    ],
     period: "Jan 2024",
     status: "Shipped",
   },
@@ -300,7 +385,14 @@ export const projects: Project[] = [
     ],
     demo: "https://simon-says-theta-smoky.vercel.app/",
     github: "https://github.com/AyushGupta45/Simon-says",
-    image: { src: "/projects/simon-says.png", width: 1917, height: 908, alt: "Simon Says game screen with a three-by-three grid of colored tiles" },
+    images: [
+      {
+        src: "/projects/simon-says.png",
+        width: 1917,
+        height: 908,
+        alt: "Simon Says game screen with a three-by-three grid of colored tiles",
+      },
+    ],
     period: "2023",
     status: "Published",
   },
@@ -339,4 +431,7 @@ export const projects: Project[] = [
     period: "TCS AI Fridays",
     status: "Shipped",
   },
+  /* Future featured entry template (see docs/pokedex-v2/phase-09/07-FUTURE-LAUNCHER-PUBLICATION.md):
+   * Add with `draft: true` while staging assets/copy, then remove `draft` (or set `draft: false`)
+   * and keep `group: "featured"` when ready to publish. */
 ];

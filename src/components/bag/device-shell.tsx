@@ -5,12 +5,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { Folder, Menu, User, X } from "lucide-react";
 import { Icon, IconButton, KeyHint, Led, Lens, NavItem, PokeBallEmblem, Status, Surface } from "@/components/dex2/primitives";
+import type { ProjectCategory } from "@/data/projects";
 import { BAG_ITEMS, type BagItemId } from "@/lib/bag-items";
 import { getDestination, isEditable, projectEntries, projectNumber, projectPath, sectionPath } from "@/lib/dex-navigation";
 import { sfx } from "@/lib/sfx";
 import { DisplayNavigationContext } from "./display-navigation";
 import { ProjectReturnLink } from "./project-navigation";
 import { SfxToggle } from "./sfx-toggle";
+import { ThemeToggle } from "./theme-toggle";
 
 function moveSidebarFocus(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -146,6 +148,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
   const returnPending = useRef(false);
   const lastResponsiveFocus = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | null>(null);
   const [projectReturnPath, setProjectReturnPath] = useState<ProjectOrigin["route"]>(CATALOGUE);
 
   const returnFromProject = useCallback(() => {
@@ -273,7 +276,8 @@ export function DeviceShell({ children }: { children: ReactNode }) {
     const escape = (event: globalThis.KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || event.repeat ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-          isEditable(event.target) || document.querySelector("dialog[open]")) return;
+          isEditable(event.target) || document.querySelector("dialog[open]") ||
+          document.documentElement.dataset.lightboxOpen === "true") return;
       event.preventDefault();
       returnFromProject();
     };
@@ -323,12 +327,13 @@ export function DeviceShell({ children }: { children: ReactNode }) {
             <span className="dex2-brand">Pokédex</span>
           </div>
           <div className="dex-hardware-actions">
+            <ThemeToggle />
             <SfxToggle />
           </div>
         </header>
 
         <Surface className="dex-screen">
-          <DisplayNavigationContext.Provider value={{ query, setQuery, projectReturnPath }}>
+          <DisplayNavigationContext.Provider value={{ query, setQuery, selectedCategory, setSelectedCategory, projectReturnPath }}>
             <aside className="dex-sidebar">
               <div className="dex2-identity dex-trainer-file">
                 <PokeBallEmblem />

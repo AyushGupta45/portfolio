@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projectEntries } from "@/lib/dex-navigation";
 import { GithubIcon } from "@/components/shared/brand-icons";
 import { profile } from "@/data/profile";
 
@@ -33,7 +33,7 @@ export function PcPanel() {
       </div>
 
       <ul className="flex flex-col gap-3">
-        {projects.map((project) => (
+        {projectEntries.map((project) => (
           <li key={project.slug}>
             {project.github ? (
               <a

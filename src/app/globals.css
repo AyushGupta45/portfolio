@@ -432,7 +432,25 @@ a.pixel-module:hover {
 }
 
 .theme-pixel .pixel-panel a.not-found-return,
-.theme-pixel .pixel-panel a.not-found-return:hover { color: var(--pixel-ink); }
+.theme-pixel .pixel-panel a.not-found-return:hover { color: oklch(24% 0.03 55); }
+
+html[data-theme="dark"] body:has(.theme-pixel),
+html[data-theme="dark"] .theme-pixel {
+  background: #171918;
+}
+
+html[data-theme="dark"] .pixel-panel {
+  --pixel-cream: #292d2b;
+  --pixel-cream-alt: #303532;
+  --pixel-ink: #f0eee7;
+  --pixel-ink-dim: #a9aea6;
+  --pixel-brown: #444b45;
+  box-shadow: 5px 5px 0 0 rgb(8 10 9 / 55%);
+}
+
+html[data-theme="dark"] .konami-toast.pixel-panel {
+  border-color: #7c847d;
+}
 
 .theme-pixel code,
 .theme-pixel .pixel-tag {

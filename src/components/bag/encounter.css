@@ -9,6 +9,10 @@
   background: var(--dex2-ivory-secondary);
 }
 
+html[data-theme="dark"] .dex-intro-encounter.dex2 {
+  background: #171918;
+}
+
 .encounter-device {
   --encounter-ink: var(--dex2-ivory-display);
   inline-size: min(100%, 60rem);
@@ -148,7 +152,7 @@
   inline-size: min(11rem, 100%);
   block-size: var(--dex2-space-4);
   border-radius: var(--dex2-radius-button);
-  background: var(--dex2-ivory-divider);
+  background: var(--dex2-border);
   overflow: hidden;
 }
 .encounter-boot-track > span {

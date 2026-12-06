@@ -52,7 +52,7 @@
   gap: var(--dex2-space-4) var(--dex2-space-12);
 }
 
-.journey-date .journey-current { color: var(--dex2-hardware-recess); }
+.journey-date .journey-current { color: var(--dex2-accent-text); }
 .dex2 :is(.journey-record, .academic-record) { padding: var(--dex2-space-16); }
 .journey-record { display: grid; gap: var(--dex2-space-16); }
 .journey-identity { display: flex; align-items: center; gap: var(--dex2-space-12); }
@@ -70,7 +70,7 @@
   font-family: var(--dex2-font-metadata);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--dex2-hardware-recess);
+  color: var(--dex2-accent-text);
   background: var(--dex2-display);
   border: 1px solid var(--dex2-border);
 }

@@ -6,7 +6,7 @@ import "@/components/dex2/tokens.css";
 import "@/components/dex2/primitives.css";
 import "@/components/bag/encounter.css";
 
-export const viewport: Viewport = { themeColor: "#EAE6DA", colorScheme: "light", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#EAE6DA", colorScheme: "light dark", viewportFit: "cover" };
 export const metadata: Metadata = portfolioMetadata(homeTitle, homeDescription, "/");
 
 const legacyHashes = JSON.stringify([...legacyDestinations.keys()]).replace(/</g, "\\u003c");

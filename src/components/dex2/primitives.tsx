@@ -1,6 +1,6 @@
 import { AlertTriangle, Check, ChevronRight, CircleAlert, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ReactNode } from "react";
 
 type Icons = { leadingIcon?: ReactNode; trailingIcon?: ReactNode };
 type ButtonVariant = "primary" | "secondary" | "quiet";
@@ -19,7 +19,7 @@ function ControlContent({ leadingIcon, trailingIcon, children }: Icons & { child
   );
 }
 
-type ButtonProps = ComponentPropsWithoutRef<"button"> & Icons & { variant?: ButtonVariant };
+type ButtonProps = ComponentPropsWithRef<"button"> & Icons & { variant?: ButtonVariant };
 
 export function Button({
   variant = "primary", type = "button", leadingIcon, trailingIcon, className, children, ...props
@@ -151,9 +151,9 @@ export function PokeBallEmblem() {
     <svg className="dex2-emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="10" fill="var(--dex2-ivory-display)" />
       <path d="M2 12a10 10 0 0 1 20 0Z" fill="var(--dex2-red-shell)" />
-      <circle cx="12" cy="12" r="10" stroke="var(--dex2-text)" strokeWidth="1.5" />
-      <path d="M2 12h20" stroke="var(--dex2-text)" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="3" fill="var(--dex2-ivory-display)" stroke="var(--dex2-text)" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="10" stroke="var(--dex2-ink)" strokeWidth="1.5" />
+      <path d="M2 12h20" stroke="var(--dex2-ink)" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="3" fill="var(--dex2-ivory-display)" stroke="var(--dex2-ink)" strokeWidth="1.5" />
     </svg>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { getProjectImages, type Project } from "@/data/projects";
 import { Icon } from "@/components/dex2/primitives";
 import { withBasePath } from "@/lib/base-path";
 import { projectNumber, projectPath } from "@/lib/dex-navigation";
@@ -13,14 +13,21 @@ export function ProjectCard({ project, variant = "standard" }: {
 }) {
   const href = projectPath(project.slug);
   const titleId = `project-card-${project.slug}`;
+  const thumbnail = getProjectImages(project)[0];
 
   return (
     <Link href={href} scroll={false} className="project-card" data-variant={variant}
       data-project-card={href} aria-labelledby={titleId}>
-      {project.image && (
+      {thumbnail && (
         <div className="project-card-media">
-          <Image src={withBasePath(project.image.src)} alt="" fill loading={variant === "compact" ? "lazy" : "eager"}
-            sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 360px" />
+          <Image
+            src={withBasePath(thumbnail.src)}
+            alt=""
+            fill
+            loading={variant === "compact" ? "lazy" : "eager"}
+            sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 360px"
+            style={thumbnail.focalPosition ? { objectPosition: thumbnail.focalPosition } : undefined}
+          />
         </div>
       )}
       <div className="project-card-content">

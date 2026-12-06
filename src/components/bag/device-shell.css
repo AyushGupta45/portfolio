@@ -4,6 +4,10 @@ html:has(.dex-stage) {
   color-scheme: light;
 }
 
+html[data-theme="dark"]:has(.dex-stage) {
+  color-scheme: dark;
+}
+
 .dex-stage {
   --dex-stage-bg: var(--dex2-ivory-secondary);
   --dex-dock-height: calc(var(--dex2-target-min) + var(--dex2-space-12));
@@ -12,6 +16,10 @@ html:has(.dex-stage) {
     calc(var(--dex-dock-height) + env(safe-area-inset-bottom) + var(--dex2-space-8))
     max(var(--dex2-space-8), env(safe-area-inset-left));
   background: var(--dex-stage-bg);
+}
+
+html[data-theme="dark"] .dex-stage {
+  --dex-stage-bg: #171918;
 }
 
 .dex-device {
@@ -78,18 +86,18 @@ html:has(.dex-stage) {
   border-color: var(--dex2-ivory-divider);
 }
 
-.dex2 .dex-hardware-actions .dex-sound {
+.dex2 .dex-hardware-actions :is(.dex-sound, .dex-theme-toggle) {
   border-color: var(--dex-hardware-ink);
   background: var(--dex2-hardware-recess);
   color: var(--dex2-ivory-display);
 }
 
-.dex2 .dex-hardware-actions .dex-sound:hover:not(:active) { background: var(--dex2-ink); }
-.dex2 .dex-hardware-actions .dex-sound:active:not(:disabled) {
+.dex2 .dex-hardware-actions :is(.dex-sound, .dex-theme-toggle):hover:not(:active) { background: var(--dex2-ink); }
+.dex2 .dex-hardware-actions :is(.dex-sound, .dex-theme-toggle):active:not(:disabled) {
   background: var(--dex2-ink);
   border-color: var(--dex2-ivory-display);
 }
-.dex-hardware-actions .dex-sound:focus-visible { outline-color: var(--dex-hardware-ink); }
+.dex-hardware-actions :is(.dex-sound, .dex-theme-toggle):focus-visible { outline-color: var(--dex-hardware-ink); }
 
 .dex2 .dex-screen {
   display: grid;
@@ -149,9 +157,9 @@ html:has(.dex-stage) {
   overflow-wrap: anywhere;
 }
 
+.dex-display:focus,
 .dex-display:focus-visible {
-  outline: 2px solid var(--dex2-focus);
-  outline-offset: -4px;
+  outline: none;
 }
 
 .dex-skip {
@@ -254,6 +262,7 @@ html:has(.dex-stage) {
 }
 
 .dex-menu::backdrop { background: rgb(40 43 39 / 52%); }
+html[data-theme="dark"] .dex-menu::backdrop { background: rgb(12 14 13 / 74%); }
 .dex-menu-content { padding: var(--dex2-space-16); }
 .dex-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--dex2-space-12); margin-block-end: var(--dex2-space-8); }
 
@@ -264,6 +273,10 @@ html:has(.dex-stage) {
     --dex-scroll-size: 8px;
     scrollbar-width: thin;
     scrollbar-color: var(--dex-scroll-thumb) var(--dex-scroll-track);
+  }
+
+  html[data-theme="dark"] .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
+    --dex-scroll-thumb: #d6454c;
   }
 
   @supports selector(::-webkit-scrollbar) {
@@ -333,6 +346,8 @@ html:has(.dex-stage) {
   }
 
   .dex2.dex-stage :focus-visible { outline-color: Highlight; }
+  .dex2.dex-stage .dex-display:focus,
+  .dex2.dex-stage .dex-display:focus-visible { outline: none; }
   .dex-stage :is(.dex2-nav-item, .dex-dock a, .dex-dock button):is([aria-current], [data-current]) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;

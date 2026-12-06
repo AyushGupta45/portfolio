@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { getProjectImages, type Project } from "@/data/projects";
 import { ActionLink, Icon, SectionHeader } from "@/components/dex2/primitives";
-import { withBasePath } from "@/lib/base-path";
 import { projectEntries, projectNumber, projectPath } from "@/lib/dex-navigation";
 import { groupProjectTechnology } from "@/lib/project-technology";
 import { ProjectReturnLink } from "../project-navigation";
+import { ProjectGallery } from "./project-gallery";
+import { ProjectSectionNav, type ProjectSectionLink } from "./project-section-nav";
 import "./projectdex.css";
 
 export function ProjectDetail({ project }: { project: Project }) {
@@ -14,7 +14,15 @@ export function ProjectDetail({ project }: { project: Project }) {
   const previous = projectEntries[index - 1];
   const next = projectEntries[index + 1];
   const stack = groupProjectTechnology(project.tech);
-  const image = project.image;
+  const images = getProjectImages(project);
+
+  const sections: ProjectSectionLink[] = [
+    ...(images.length > 0 ? [{ id: "project-gallery", label: "Project gallery" }] : []),
+    { id: "project-overview", label: "Overview" },
+    ...(project.achievements.length > 0 ? [{ id: "project-features", label: "Key features" }] : []),
+    ...(project.implementation ? [{ id: "project-implementation", label: "Implementation" }] : []),
+    ...(stack.length > 0 ? [{ id: "project-stack", label: "Technology stack" }] : []),
+  ];
 
   return (
     <article className="project-detail" aria-labelledby="project-title">
@@ -32,42 +40,47 @@ export function ProjectDetail({ project }: { project: Project }) {
         </ul>
         {(project.demo || project.github) && (
           <div className="project-actions">
-            {project.demo && <ActionLink href={project.demo} target="_blank" rel="noopener" variant="primary"
-              aria-label="Live demo (opens in a new tab)" trailingIcon={<ExternalLink />}>Live demo</ActionLink>}
-            {project.github && <ActionLink href={project.github} target="_blank" rel="noopener"
-              aria-label="Source code (opens in a new tab)" trailingIcon={<ExternalLink />}>Source code</ActionLink>}
+            {project.demo && (
+              <ActionLink href={project.demo} target="_blank" rel="noopener" variant="primary"
+                aria-label="Live demo (opens in a new tab)" trailingIcon={<ExternalLink />}>
+                Live demo
+              </ActionLink>
+            )}
+            {project.github && (
+              <ActionLink href={project.github} target="_blank" rel="noopener"
+                aria-label="Source code (opens in a new tab)" trailingIcon={<ExternalLink />}>
+                Source code
+              </ActionLink>
+            )}
           </div>
         )}
+        <ProjectSectionNav sections={sections} />
       </header>
-      {image && (
-        <figure className="project-detail-media">
-          <Image src={withBasePath(image.src)} alt={image.alt} width={image.width} height={image.height}
-            sizes="(min-width: 1440px) and (min-height: 560px) min(calc(100vw - 414px), 1122px), (min-width: 1024px) and (min-height: 560px) calc(100vw - 342px), min(92vw, 1340px)" />
-          {project.slug === "tradesafe" && <figcaption className="dex2-secondary">The dashboard shows simulated trading activity.</figcaption>}
-        </figure>
-      )}
+
+      <ProjectGallery key={project.slug} projectName={project.name} images={images} />
+
       <div className="project-detail-copy">
-        <section aria-labelledby="project-overview">
-          <SectionHeader title="Overview" id="project-overview" />
+        <section id="project-overview" tabIndex={-1} data-section-target="" aria-labelledby="project-overview-heading">
+          <SectionHeader title="Overview" id="project-overview-heading" />
           <p className="dex2-body">{project.description}</p>
         </section>
         {project.achievements.length > 0 && (
-          <section aria-labelledby="project-features">
-            <SectionHeader title="Key features" id="project-features" />
+          <section id="project-features" tabIndex={-1} data-section-target="" aria-labelledby="project-features-heading">
+            <SectionHeader title="Key features" id="project-features-heading" />
             <ul className="project-features">
               {project.achievements.map((feature) => <li key={feature} className="dex2-body">{feature}</li>)}
             </ul>
           </section>
         )}
         {project.implementation && (
-          <section aria-labelledby="project-implementation">
-            <SectionHeader title="Technical implementation" id="project-implementation" />
+          <section id="project-implementation" tabIndex={-1} data-section-target="" aria-labelledby="project-implementation-heading">
+            <SectionHeader title="Technical implementation" id="project-implementation-heading" />
             <p className="dex2-body">{project.implementation}</p>
           </section>
         )}
         {stack.length > 0 && (
-          <section aria-labelledby="project-stack">
-            <SectionHeader title="Technology stack" id="project-stack" />
+          <section id="project-stack" tabIndex={-1} data-section-target="" aria-labelledby="project-stack-heading">
+            <SectionHeader title="Technology stack" id="project-stack-heading" />
             <dl className="project-stack">
               {stack.map(({ name, values }) => (
                 <div key={name}>
@@ -79,14 +92,29 @@ export function ProjectDetail({ project }: { project: Project }) {
           </section>
         )}
       </div>
-      {(previous || next) && <nav className="project-siblings" aria-label="Adjacent projects">
-        {previous && <Link href={projectPath(previous.slug)} scroll={false} replace data-project-sibling="">
-          <Icon><ArrowLeft /></Icon><span><small className="dex2-metadata">Previous project</small>{previous.name}</span>
-        </Link>}
-        {next && <Link href={projectPath(next.slug)} scroll={false} replace data-project-sibling="" data-direction="next">
-          <span><small className="dex2-metadata">Next project</small>{next.name}</span><Icon><ArrowRight /></Icon>
-        </Link>}
-      </nav>}
+
+      {(previous || next) && (
+        <nav className="project-siblings" aria-label="Adjacent projects">
+          {previous && (
+            <Link href={projectPath(previous.slug)} scroll={false} replace data-project-sibling="">
+              <Icon><ArrowLeft /></Icon>
+              <span>
+                <small className="dex2-metadata">Previous · {projectNumber(previous.slug)}</small>
+                {previous.name}
+              </span>
+            </Link>
+          )}
+          {next && (
+            <Link href={projectPath(next.slug)} scroll={false} replace data-project-sibling="" data-direction="next">
+              <span>
+                <small className="dex2-metadata">Next · {projectNumber(next.slug)}</small>
+                {next.name}
+              </span>
+              <Icon><ArrowRight /></Icon>
+            </Link>
+          )}
+        </nav>
+      )}
     </article>
   );
 }

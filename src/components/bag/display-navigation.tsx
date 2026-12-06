@@ -1,10 +1,13 @@
 "use client";
 
 import { createContext, useContext, type Dispatch, type SetStateAction } from "react";
+import type { ProjectCategory } from "@/data/projects";
 
 export const DisplayNavigationContext = createContext<{
   query: string;
   setQuery: Dispatch<SetStateAction<string>>;
+  selectedCategory: ProjectCategory | null;
+  setSelectedCategory: Dispatch<SetStateAction<ProjectCategory | null>>;
   projectReturnPath: "/about" | "/projects" | "/skills";
 } | null>(null);
 
