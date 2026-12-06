@@ -1,0 +1,86 @@
+# Baseline verification
+
+## Repository and environment
+
+| Check | Evidence |
+|---|---|
+| Root / commit | C:/Users/gupta/Desktop/Development/Portfolio, main, 3497cffa6e73267ebcf060aa874c2de6dcbec691. Subject “refactor: update font styles and improve layout responsiveness across components”. |
+| Initial Git state | git status --short --branch showed only “## main...origin/main”. No staged, unstaged or untracked user changes. Existing ignored artifacts were .env.example, .next/, next-env.d.ts, node_modules/, out/ and tsconfig.tsbuildinfo. |
+| Runtime / packages | Windows, PowerShell, Node v24.14.0, npm 11.9.0. Installed Next 15.5.23, React/React DOM 19.2.8, TypeScript 5.9.3, Tailwind and PostCSS plugin 4.3.3, GSAP 3.15.0 / @gsap/react 2.1.2, lucide-react 1.31.0, Simple Icons 16.28.0, @base-ui/react 1.7.0, shadcn 4.16.2, clsx 2.1.1, tailwind-merge 3.6.0, tw-animate-css 1.4.0, ESLint 9.39.5; npm ls showed some extraneous already-installed tool packages. package-lock.json identifies npm. |
+| Instructions | Read AGENTS.md, CLAUDE.md, README.md and design.md plus Impeccable context/audit guidance. Installed Next 15.5.23 has neither node_modules/next/dist/docs nor the generate-agent-files.js referenced in AGENTS.md. No application code was written. README and CLAUDE describe older structure, some outdated panel names/behavior and an absent Pages workflow. |
+| Deployment and env | Normal build is Vercel/Node-compatible. STATIC_EXPORT=true switches output to export, trailing slash and unoptimized images. NEXT_PUBLIC_BASE_PATH controls prefixing. NEXT_PUBLIC_SITE_URL controls canonical, JSON-LD, sitemap and robots, falling back to template domain. No secret env is required by current source. Ignored .env.example has unrelated PIKABOT keys with no live source consumers. No values recorded or modified. No tracked vercel.json or GitHub Actions deployment workflow in HEAD. [Config](../../../next.config.ts#L1-L47), [metadata](../../../src/app/layout.tsx#L34-L93) |
+| Available scripts | npm run dev → next dev; npm run build → next build; npm run build:pages → cross-env STATIC_EXPORT=true next build; npm run start → next start; npm run lint → eslint. No test or standalone typecheck script. [Package manifest](../../../package.json) |
+| Final Git state | Only new docs/pokedex-v2/phase-00 files (nine reports and 44 screenshots) are untracked. Both git diff --exit-code and git diff --cached --exit-code are clean. No pre-existing user changes were observed. |
+
+## Commands and quality checks
+
+| Command | Result |
+|---|---|
+| git status --short --branch; git rev-parse HEAD; git rev-parse --show-toplevel; git ls-files; git status --ignored --short; git remote -v | Captured initial tracked baseline and ignored artifacts. |
+| node -v; npm -v; npm ls --depth=0 | Recorded installed versions without modifying dependencies. |
+| npm run dev -- --hostname 127.0.0.1 --port 3190 | **PASS.** Fresh local dev process, HTTP 200 and captured runtime. No flags to change project configuration. |
+| .\node_modules\.bin\tsc.cmd --noEmit --incremental false | **PASS**, exit 0. No typecheck cache write requested. |
+| npm run lint | **PASS**, exit 0, zero errors and three unused-variable warnings at intro-screen.tsx:9:33, 9:41 and 54:20 (Swords, Zap, setActiveId). No --fix. |
+| npm run build | **PASS**, exit 0, same three warnings. Ran from a temporary extracted git archive of HEAD joined to the existing node_modules, with generated files confined to the temporary copy. The root was prerendered; Next reported 98.9 kB route and 201 kB first load JS, including 102 kB shared. No special credentials or deploy used. |
+| npm test / existing tests | **NOT TESTED.** No test script, fixtures or test suite found in tracked file inventory. |
+| npm run build:pages | **NOT TESTED.** The requested normal production build ran. This optional variant sets STATIC_EXPORT and writes export output, and its actual deployment target is unconfirmed. |
+| & 'C:/Users/gupta/.agents/skills/impeccable/scripts/impeccable.cmd' detect --json src | Completed, exit 2 for five source heuristics. One real thick Skills card rail, four intentional intro reticle edges. [Design system notes](02-STYLING-AND-DESIGN-SYSTEM.md) |
+| curl.exe -sSI https://ayush-pokedex.vercel.app/ and gh api repos/AyushGupta45/portfolio/deployments/7303717716/statuses | Public alias served HTTP 200 via Vercel. GitHub deployment status success. Deployed metadata and local dev captured independently. |
+| node $phaseBrowserPath, node $p | Temporary Node scripts drove installed headless Chrome at a random loopback DevTools port, requested public link responses, and read local assets. Browser used CDP Page.navigate, Input.dispatchKeyEvent, Input.dispatchTouchEvent, Input.dispatchMouseEvent and Page.captureScreenshot. Three passes exercised the test matrix, supplemented by a CDP computed-style contrast sample. No new dependencies. |
+| git diff --exit-code; git diff --cached --exit-code; git status --porcelain=v1 --untracked-files=all | Compared the final list and tracked working/index state against the initial baseline. |
+
+Chrome 158.0.8127.108 on Windows. Use Chrome devtools device emulation with device pixel ratio 1 to reproduce the images. The 390/360 passes enabled touch; the 768 pass is a tablet-sized viewport using desktop input. Local browser console and instrumented network captures had no uncaught errors, console.error output or HTTP 4xx/5xx in the flows exercised. One dev render can show the Next indicator, which is local evidence only. Timing/audio measurements use the listed runtime or are source-derived where noted.
+
+## Local runtime checks
+
+| Check | Status | Reproduction / observation |
+|---|---|---|
+| 1. Encounter | PASS | Load /. Name, encounter, Open Pokédex control, trainer portrait, Pikachu and Lucario were visible and all three images loaded. |
+| 2. Entry | PASS | Mouse click (desktop), synthesized tap (mobile) and Enter (keyboard) entered #menu. Native skip-link collision recorded under #9. |
+| 3. Boot | PASS | Fresh load → Open; status overlay appeared and completed. Reopen during the same mount via Escape then Open; overlay did not replay. Fresh load with overlay active → Tab; overlay dismissed in ~50ms after dispatch. With reduced motion emulation, Open led to displayed content without the overlay/CRT wipe. |
+| 4. Six sections | PASS | Click nav items in order. #about, #experience, #education, #projects, #skills and #contact each rendered matching content. All six also captured via their direct URLs at 390px. |
+| 5. Project search | PASS | Open Projects and enter scrape. One card remained. Append zzzzzz; empty state appeared. Search ownership problem documented in #8. |
+| 6. Project details | PASS | Click first tile → #projects/scrapeflow and matching detail. Direct-open each registered slug; all 11 showed the correct title and all nine PNGs loaded. Two entries displayed generated fallbacks. Unknown slug rendered 11 catalogue items while leaving the invalid hash. |
+| 7. Switch/return | PARTIAL | Open ScrapeFlow → Back to Projects returned to #projects. Open another registered slug via direct hash; its detail rendered. No native sibling project navigator exists. Escape from detail goes directly to #menu in source. Focus/scroll are described below. |
+| 8. Directional navigation | PARTIAL | Open Contact and press ArrowUp, which renders Skills with #contact still in the URL. Enter commits #skills. In Projects focus search and press ArrowDown; Skills replaces Projects and the search element disappears while hash stays #projects. |
+| 9. Native Tab/Enter | FAIL | On Intro, Tab focuses Skip to content, then Enter opens the device instead of activating that link. Inside shell focus mute and press Enter; aria-pressed stayed true. Projects card is a DIV with tabIndex -1 and no native clickable ancestor. Returning from detail left body focused. |
+| 10. Browser Back/Forward | PASS | Catalogue → ScrapeFlow detail → history.back() → catalogue → history.forward() → same detail. Explicit Back to Projects is a new hash entry. Arrow-induced divergence is covered in #8. |
+| 11. Scroll positions | FAIL | At 1440×900 set Projects scrollport scrollTop to 450, activate last card. Detail and subsequent catalogue return each had offset 450 with body focus. At 390×844 wheel over catalogue moved the inner scrollport from 0 to 460 while window.scrollY stayed 0. Programmatic activation kept test setup from scrolling the target into view. |
+| 12. Sound/persistence | PARTIAL | Click mute, verify dex-sfx-muted=1, reload /, Open. UI showed muted after entry, but instrumented event stream contained blip, select and boot before restoration. Actual audio output and Safari unlock were outside this headless check. |
+| 13. Easter eggs | PASS | Enter ↑↑↓↓←→←→BA. Toast visible, body theme-shiny true and sessionStorage value 1. Reload preserved theme. Console greeting recorded. Clicking About's dialogue textbox changed the line; two trainer portraits were present on desktop About. Appearance verified, audible fanfare and touch equivalents untested. |
+| 14. Mobile navigation | PARTIAL | At emulated 390×844 tap Open, tap Projects, tap card, use native Back to Projects and inner back to reach #menu. Menu and panel swap rather than persist. Width fits tested catalogue, but scroll is nested and header buttons are 32×26px, inner back 78×30px. Physical device/browser bars not verified. |
+| 15. External links | PARTIAL | Contact rendered GitHub/LinkedIn new-tab links with noopener noreferrer, résumé open/download actions and working copy feedback. HTTP GET verified 8 project GitHub destinations, GitHub profile, 5 demos and résumé locally/remote (all 200). LinkedIn returned its crawler status 999, so login/profile reachability is unverified. No mail app handoff exists in current Contact. Linked demo workflows and real PDF download behaviors were not exercised. |
+
+## Responsive baseline and screenshots
+
+Screenshot filenames start with local- or deployed-. The four local priority captures are Intro, About, Projects and ScrapeFlow detail at each tested size. Table links are representative. At 1440×900 and 390×844 there are also Experience, Education, Skills and Contact screenshots. Boot has one desktop image. Captures represent top-of-screen viewport states, not full scroll exports.
+
+| Viewport | Observed catalogue width behavior | Baseline example |
+|---|---|---|
+| 1920×1080 | Fixed 240px sidebar, 3 × ~501px grid columns, scrollport 897px high | [Projects](screenshots/local-projects-1920x1080.png) |
+| 1440×900 | Fixed 240px sidebar, 3 × ~341px columns, scrollport 717px | [About](screenshots/local-about-1440x900.png) · [Boot](screenshots/local-boot-1440x900.png) |
+| 1366×768 | Fixed 240px sidebar, 3 × ~317px columns, scrollport 585px | [Intro](screenshots/local-intro-1366x768.png) |
+| 1280×720 | Fixed 240px sidebar, 3 × 288px columns, scrollport 537px | [Detail](screenshots/local-project-detail-scrapeflow-1280x720.png) |
+| 1024×768 | Fixed 240px sidebar, 3 × ~205px columns, scrollport 592px | [Projects](screenshots/local-projects-1024x768.png) |
+| 768×1024 | Sidebar switches out while content showing, 2 × ~317px columns, scrollport 827px | [Projects](screenshots/local-projects-768x1024.png) |
+| 390×844 | Mobile menu/content swap, 1 × 306px column, scrollport 655px | [About](screenshots/local-about-390x844.png) · [Contact](screenshots/local-contact-390x844.png) |
+| 360×800 | Mobile menu/content swap, 1 × 276px column, scrollport 611px | [Detail](screenshots/local-project-detail-scrapeflow-360x800.png) |
+
+In catalogue at all tested sizes, document scrollWidth equaled viewport width and document scrollHeight equaled viewport height. This validates the catalogue width sample and confirms the 100dvh lock seen in CSS. Internal scrolling is the baseline even on mobile. Checked-in width rules switch at max-width 860px; Tailwind responsive utilities in live components use sm 640, md 768, lg 1024, xl 1280 and 2xl 1536px. The catalogue specifically uses sm/lg, independent of the 860px shell rule. The intro also sets compact portrait at max-height 780px and global overlay CSS uses fixed positioning. No safe-area spacing in app source. Proposed ≥1440/1024–1439/768–1023/<768 divisions are feasible with the capped enclosure, content-width grid and a single document scroll owner on handheld. Test 768–860px boundary closely since it currently falls into menu mode. [Shell source](../../../src/app/globals.css#L680-L913), [Intro](../../../src/components/bag/intro-screen.tsx#L57-L66), [catalogue](../../../src/components/bag/panels/pokedex-panel.tsx#L285-L335)
+
+## Deployment and SEO
+
+Production URL came from the repository homepage. The GitHub production deployment record 7303717716 lists the exact inspected SHA and success. The public alias responded 200 via Vercel and rendered the same main screen structures. The public HTTP response did not expose a Git SHA, so attribution rests on the deployment record plus visual parity. CDN, clocks, portrait dialogue, framework indicators and other environment effects can differ. [Repository](https://github.com/AyushGupta45/portfolio) · [Public Vercel alias](https://ayush-pokedex.vercel.app/)
+
+- Separate deployed captures at [Intro desktop](screenshots/deployed-intro-1440x900.png), [About desktop](screenshots/deployed-about-1440x900.png) and [ScrapeFlow mobile](screenshots/deployed-project-detail-scrapeflow-390x844.png).
+- Live title was “Ayush Gupta — Full-Stack Developer.” Description has “Your Name” and a replacement instruction. Live canonical and OG image href use the placeholder yourusername.github.io. The alias itself serves OG/Twitter PNGs. Robots allows / but advertises the template domain sitemap, and sitemap lists only that template root. These are verified production results. [Robots](https://ayush-pokedex.vercel.app/robots.txt) · [Sitemap](https://ayush-pokedex.vercel.app/sitemap.xml) · [OG image](https://ayush-pokedex.vercel.app/opengraph-image)
+- Local isolated build HTML has Intro markup, title, canonical and structured data. Raw HTML has neither Projectdex nor the sections. Valid shareable fragments open matching screens after client hydration and without the boot step. They do not provide separate crawler-visible HTML, canonicals or project-specific previews. HTML has index/follow intent but practical indexing is unverified. [Layout](../../../src/app/layout.tsx#L34-L119), [hash reader](../../../src/components/bag/bag-provider.tsx#L50-L75)
+
+## Accessibility and performance scope
+
+- Verified semantic basics include a main landmark, skip link, labelled nav/search and named controls. Headings often start at h3 after Intro unmounts, visual PixelPanel title is aria-hidden, and the catalogue lacks native links at tile level. Images generally have alt text but project images are labeled “screenshot mockup” even when actual captures. Party hover and desktop overlay rely on pointing. Search uses border-color focus and a forced cursor rule removes normal cursor differences. [Layout](../../../src/app/layout.tsx#L108-L119), [PixelPanel](../../../src/components/pixel/pixel-panel.tsx#L14-L18), [project image](../../../src/components/pixel/project-thumbnail.tsx#L35-L47), [CSS](../../../src/app/globals.css#L578-L595)
+- Computed Chromium sample of the small Skills titlebar is ~1.52:1 (ivory text over gold, converted to sRGB through canvas), below the 4.5:1 target for normal text. The hardware header sample was ~6.63:1. Audit all states in the redesign, with keyboard/focus visibility and readable names. Reduced motion skips the boot and CRT wipe, but live GIFs continue running; no formal flash/screen-reader test performed.
+- Main bundle includes six statically imported panels, project data, Intro GSAP and a registered ScrollTrigger, Simple Icons and multiple interactive effects. Avatar and time values update after hydration. One source concern is unused base UI/CVA dependencies, and another is CSS/JS overhead of pointer trail, filtered CRT effects, always-on loops and priority portrait instances. These are inspection findings. No runtime tracing, Lighthouse, field metrics or dependency removal performed. Most project PNGs and all animated sprites bypass optimization; the largest screenshot is ~1.19 MB. [Registry](../../../src/components/bag/content-panel.tsx#L1-L22), [GSAP](../../../src/lib/gsap.ts#L1-L10), [asset findings](04-CONTENT-AND-ASSETS.md#assets)
+- Impeccable technical triage (0–4, limited evidence): accessibility 1, performance 2, theming 2, responsiveness 2, implementation integrity 3. **10/20** under the skill rubric. The current brace/lens and shell form a coherent device, while source detector hits, runtime focus/scroll and token drift identify work inside the approved direction. These are inspection ratings, separate from a formal conformance or performance score.
+
+Remaining follow-up includes real iOS Safari and Android Chrome, Firefox/WebKit, actual sound and autoplay permissions, screen readers, zoom/high contrast and all state combinations, deployed commit comparison beyond metadata, CDN and project endpoint behavior beyond HTTP reachability, subpath export, and owner verification of case-study content.

@@ -9,7 +9,7 @@
  * chrome (lens, LEDs, screws) is circular, because that's what the device is.
  * Every content surface stays square / pixel-notched.
  */
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 

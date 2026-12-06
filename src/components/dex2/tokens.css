@@ -1,0 +1,223 @@
+/* Pokédex 2.0. Opt in with .dex2 on a display boundary. */
+.dex2 {
+  /* Approved palette. */
+  --dex2-red-shell: #b92d35;
+  --dex2-red-hardware: #d03d43;
+  --dex2-red-recess: #92272d;
+  --dex2-ivory-display: #f5f2e9;
+  --dex2-ivory-sidebar: #e8e4d9;
+  --dex2-ivory-secondary: #eae6da;
+  --dex2-ivory-divider: #d4cec0;
+  --dex2-ink: #282b27;
+  --dex2-ink-secondary: #66665e;
+  --dex2-blue-lens: #429acd;
+  --dex2-amber-led: #f2cb61;
+  --dex2-green-led: #8cc995;
+  --dex2-type-fire: #e8c4b4;
+  --dex2-type-water: #c7d8e2;
+  --dex2-type-grass: #d5dfcd;
+  --dex2-type-electric: #e9dfb4;
+  --dex2-type-psychic: #ddd2e4;
+  --dex2-type-steel: #d3d9dc;
+  --dex2-type-ground: #dfceb8;
+  --dex2-type-normal: #dfd9d0;
+
+  /* Semantic surfaces and interaction colors. */
+  --dex2-hardware: var(--dex2-red-shell);
+  --dex2-hardware-inset: var(--dex2-red-hardware);
+  --dex2-hardware-recess: var(--dex2-red-recess);
+  --dex2-display: var(--dex2-ivory-display);
+  --dex2-sidebar: var(--dex2-ivory-sidebar);
+  --dex2-surface-secondary: var(--dex2-ivory-secondary);
+  --dex2-text: var(--dex2-ink);
+  --dex2-text-secondary: var(--dex2-ink-secondary);
+  --dex2-text-muted: var(--dex2-ink-secondary);
+  --dex2-action-primary: var(--dex2-red-shell);
+  --dex2-action-primary-text: var(--dex2-ivory-display);
+  --dex2-action-primary-hover: color-mix(in srgb, var(--dex2-red-shell) 50%, var(--dex2-red-recess));
+  --dex2-action-primary-pressed: var(--dex2-red-recess);
+  --dex2-action-secondary: var(--dex2-ivory-display);
+  --dex2-action-secondary-border: var(--dex2-border-strong);
+  --dex2-nav-active: var(--dex2-action-primary);
+  --dex2-nav-hover: var(--dex2-display);
+  --dex2-hover: var(--dex2-ivory-secondary);
+  --dex2-pressed: var(--dex2-ivory-sidebar);
+  --dex2-focus: #235978;
+  --dex2-focus-on-hardware: var(--dex2-display);
+  --dex2-disabled-background: var(--dex2-ivory-sidebar);
+  --dex2-disabled-foreground: var(--dex2-ink-secondary);
+  --dex2-border: var(--dex2-ivory-divider);
+  --dex2-border-strong: #827c70;
+  --dex2-success: var(--dex2-green-led);
+  --dex2-warning: var(--dex2-amber-led);
+  --dex2-error: var(--dex2-type-fire);
+  --dex2-status-text: var(--dex2-text);
+  --dex2-shadow-hardware: 0 8px 24px rgb(40 43 39 / 14%);
+  --dex2-shadow-recess: inset 0 2px 5px rgb(40 43 39 / 20%);
+
+  /* Scale is expressed in rem for text and spacing. */
+  --dex2-font-interface: var(--font-geist-sans, system-ui), system-ui, sans-serif;
+  --dex2-font-metadata: var(--font-geist-mono, ui-monospace), ui-monospace, monospace;
+  --dex2-font-retro: var(--font-press-start, ui-monospace), ui-monospace, monospace;
+  --dex2-font-size-metadata-compact: 0.6875rem;
+  --dex2-type-intro-name-size: 2.25rem;
+  --dex2-type-intro-name-weight: 600;
+  --dex2-type-intro-name-leading: 1.1;
+  --dex2-type-intro-name-tracking: -0.035em;
+  --dex2-type-about-name-size: 2rem;
+  --dex2-type-about-name-weight: 600;
+  --dex2-type-about-name-leading: 1.15;
+  --dex2-type-about-name-tracking: -0.035em;
+  --dex2-type-page-heading-size: 1.75rem;
+  --dex2-type-page-heading-weight: 600;
+  --dex2-type-page-heading-leading: 1.2;
+  --dex2-type-page-heading-tracking: -0.025em;
+  --dex2-type-section-heading-size: 1.25rem;
+  --dex2-type-section-heading-weight: 600;
+  --dex2-type-section-heading-leading: 1.3;
+  --dex2-type-section-heading-tracking: -0.015em;
+  --dex2-type-project-title-size: 1.25rem;
+  --dex2-type-project-title-weight: 600;
+  --dex2-type-project-title-leading: 1.3;
+  --dex2-type-project-title-tracking: -0.015em;
+  --dex2-type-card-heading-size: 1rem;
+  --dex2-type-card-heading-weight: 600;
+  --dex2-type-card-heading-leading: 1.4;
+  --dex2-type-card-heading-tracking: normal;
+  --dex2-type-body-size: 0.9375rem;
+  --dex2-type-body-weight: 400;
+  --dex2-type-body-leading: 1.65;
+  --dex2-type-body-tracking: normal;
+  --dex2-type-navigation-size: 0.875rem;
+  --dex2-type-navigation-weight: 500;
+  --dex2-type-navigation-leading: 1.4;
+  --dex2-type-navigation-tracking: normal;
+  --dex2-type-button-size: 0.8125rem;
+  --dex2-type-button-weight: 500;
+  --dex2-type-button-leading: 1.4;
+  --dex2-type-button-tracking: normal;
+  --dex2-type-secondary-size: 0.8125rem;
+  --dex2-type-secondary-weight: 400;
+  --dex2-type-secondary-leading: 1.5;
+  --dex2-type-secondary-tracking: normal;
+  --dex2-type-metadata-size: 0.75rem;
+  --dex2-type-metadata-weight: 400;
+  --dex2-type-metadata-leading: 1.5;
+  --dex2-type-metadata-tracking: 0.08em;
+  --dex2-type-brand-size: 0.75rem;
+  --dex2-type-brand-weight: 400;
+  --dex2-type-brand-leading: 1.5;
+  --dex2-type-brand-tracking: normal;
+
+  --dex2-space-4: 0.25rem;
+  --dex2-space-8: 0.5rem;
+  --dex2-space-12: 0.75rem;
+  --dex2-space-16: 1rem;
+  --dex2-space-24: 1.5rem;
+  --dex2-space-32: 2rem;
+  --dex2-space-40: 2.5rem;
+  --dex2-space-48: 3rem;
+  --dex2-space-64: 4rem;
+  --dex2-border-width: 1px;
+  --dex2-focus-width: 2px;
+  --dex2-focus-offset: 3px;
+  --dex2-radius-shell: 18px;
+  --dex2-radius-hardware: 12px;
+  --dex2-radius-display: 8px;
+  --dex2-radius-card: 6px;
+  --dex2-radius-button: 4px;
+  --dex2-radius-nav: var(--dex2-radius-button);
+  --dex2-radius-label: 3px;
+  --dex2-radius-round: 50%;
+
+  --dex2-layout-max-width: 90rem;
+  --dex2-layout-sidebar-standard: 13.125rem;
+  --dex2-layout-sidebar-compact: 11.875rem;
+  --dex2-layout-sidebar-padding: var(--dex2-space-16);
+  --dex2-layout-header: 3.75rem;
+  --dex2-layout-footer: 1.875rem;
+  --dex2-layout-nav-item: 2.75rem;
+  --dex2-layout-shell: 8px;
+  --dex2-layout-content-handheld: var(--dex2-space-16);
+  --dex2-layout-content-compact: var(--dex2-space-24);
+  --dex2-layout-content-spacious: var(--dex2-space-32);
+  --dex2-layout-content-padding: var(--dex2-layout-content-handheld);
+  --dex2-layout-outer-margin: var(--dex2-space-16);
+  --dex2-target-min: max(44px, 2.75rem);
+  --dex2-icon-size: 1rem;
+  --dex2-icon-size-large: 1.25rem;
+  --dex2-icon-stroke: 1.65;
+
+  --dex2-motion-press: 100ms;
+  --dex2-motion-hover: 120ms;
+  --dex2-motion-nav: 160ms;
+  --dex2-motion-return: 180ms;
+  --dex2-motion-section: 200ms;
+  --dex2-motion-open: 220ms;
+  --dex2-motion-tooltip: var(--dex2-motion-hover);
+  --dex2-motion-boot-min: 600ms;
+  --dex2-motion-boot: 800ms;
+  --dex2-motion-boot-max: 1000ms;
+  --dex2-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dex2-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --dex2-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  color-scheme: light;
+  background: var(--dex2-display);
+  color: var(--dex2-text);
+  font-family: var(--dex2-font-interface);
+  font-size: var(--dex2-type-body-size);
+  line-height: var(--dex2-type-body-leading);
+  accent-color: var(--dex2-action-primary);
+  caret-color: var(--dex2-text);
+  scrollbar-color: var(--dex2-border-strong) var(--dex2-display);
+}
+
+.dex2 ::selection {
+  background: var(--dex2-type-water);
+  color: var(--dex2-text);
+}
+
+@media (min-width: 768px) {
+  .dex2 {
+    --dex2-type-intro-name-size: 2.5rem;
+    --dex2-type-about-name-size: 2.25rem;
+    --dex2-type-section-heading-size: 1.375rem;
+    --dex2-layout-shell: 12px;
+    --dex2-layout-content-padding: var(--dex2-layout-content-compact);
+    --dex2-layout-outer-margin: var(--dex2-space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dex2 {
+    --dex2-type-intro-name-size: 3rem;
+    --dex2-type-about-name-size: 2.5rem;
+    --dex2-type-page-heading-size: 2rem;
+    --dex2-type-brand-size: 0.875rem;
+    --dex2-layout-sidebar: var(--dex2-layout-sidebar-compact);
+    --dex2-layout-shell: 14px;
+    --dex2-layout-outer-margin: var(--dex2-space-32);
+  }
+}
+
+@media (min-width: 1440px) {
+  .dex2 {
+    --dex2-layout-sidebar: var(--dex2-layout-sidebar-standard);
+    --dex2-layout-shell: 16px;
+    --dex2-layout-content-padding: var(--dex2-layout-content-spacious);
+    --dex2-layout-outer-margin: var(--dex2-space-48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dex2 {
+    --dex2-motion-press: 0ms;
+    --dex2-motion-hover: 0ms;
+    --dex2-motion-nav: 0ms;
+    --dex2-motion-return: 0ms;
+    --dex2-motion-section: 0ms;
+    --dex2-motion-open: 0ms;
+    --dex2-motion-boot: 0ms;
+  }
+}
