@@ -4,6 +4,12 @@ html:has(.dex-stage) {
   color-scheme: light;
 }
 
+html:has(.dex-stage),
+html:has(.dex-stage) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 html[data-theme="dark"]:has(.dex-stage) {
   color-scheme: dark;
 }
@@ -11,10 +17,12 @@ html[data-theme="dark"]:has(.dex-stage) {
 .dex-stage {
   --dex-stage-bg: var(--dex2-ivory-secondary);
   --dex-dock-height: calc(var(--dex2-target-min) + var(--dex2-space-12));
-  min-block-size: 100dvh;
-  padding: max(var(--dex2-space-8), env(safe-area-inset-top)) max(var(--dex2-space-8), env(safe-area-inset-right))
-    calc(var(--dex-dock-height) + env(safe-area-inset-bottom) + var(--dex2-space-8))
-    max(var(--dex2-space-8), env(safe-area-inset-left));
+  --dex-stage-inline: var(--dex2-space-8);
+  display: grid;
+  block-size: 100vh;
+  block-size: 100dvh;
+  padding: max(var(--dex2-space-8), env(safe-area-inset-top)) max(var(--dex-stage-inline), env(safe-area-inset-right))
+    max(var(--dex2-space-8), env(safe-area-inset-bottom)) max(var(--dex-stage-inline), env(safe-area-inset-left));
   background: var(--dex-stage-bg);
 }
 
@@ -27,6 +35,9 @@ html[data-theme="dark"] .dex-stage {
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  inline-size: 100%;
   max-inline-size: var(--dex2-layout-max-width);
   margin-inline: auto;
   padding: 0 var(--dex2-layout-shell);
@@ -102,6 +113,7 @@ html[data-theme="dark"] .dex-stage {
 .dex2 .dex-screen {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   min-block-size: 0;
   padding: 0;
   border: 1px solid var(--dex2-hardware-recess);
@@ -155,6 +167,9 @@ html[data-theme="dark"] .dex-stage {
   padding: var(--dex2-layout-content-padding);
   border-radius: var(--dex2-radius-display);
   overflow-wrap: anywhere;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
 }
 
 .dex-display:focus,
@@ -194,22 +209,35 @@ html[data-theme="dark"] .dex-stage {
 .theme-shiny .dex-hardware-footer .dex2-icon { color: inherit; }
 .dex-footer-hints { display: none; }
 
-.dex-dock {
-  position: fixed;
-  z-index: 20;
-  inset-inline: max(var(--dex2-space-8), env(safe-area-inset-left)) max(var(--dex2-space-8), env(safe-area-inset-right));
+.dex-mobile {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
   inset-block-end: 0;
+  pointer-events: none;
+}
+
+.dex-dock {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--dex2-space-4);
-  max-inline-size: 32rem;
-  margin-inline: auto;
-  padding: var(--dex2-space-4) var(--dex2-space-8) max(var(--dex2-space-8), env(safe-area-inset-bottom));
-  border: 1px solid var(--dex2-border-strong);
-  border-block-end: 0;
-  border-radius: var(--dex2-radius-hardware) var(--dex2-radius-hardware) 0 0;
+  min-block-size: var(--dex-dock-height);
+  padding: var(--dex2-space-4) var(--dex2-space-8);
+  border-block-start: 1px solid var(--dex2-border-strong);
+  border-end-start-radius: var(--dex2-radius-display);
+  border-end-end-radius: var(--dex2-radius-display);
   background: var(--dex2-sidebar);
-  box-shadow: var(--dex2-shadow-hardware);
+  pointer-events: auto;
+  transition: transform 210ms var(--dex2-ease-standard);
+}
+
+.dex-mobile[data-dock-hidden="true"] .dex-dock:not(:has(:focus-visible)) {
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dex-dock { transition: none; }
 }
 
 .dex-dock :is(a, button) {
@@ -248,10 +276,12 @@ html[data-theme="dark"] .dex-stage {
 .dex-menu {
   position: fixed;
   inset: auto max(var(--dex2-space-8), env(safe-area-inset-right))
-    max(var(--dex2-space-8), env(safe-area-inset-bottom)) max(var(--dex2-space-8), env(safe-area-inset-left));
+    calc(max(var(--dex2-space-8), env(safe-area-inset-bottom)) + var(--dex2-layout-footer) + var(--dex2-space-4))
+    max(var(--dex2-space-8), env(safe-area-inset-left));
   inline-size: auto;
   max-inline-size: 32rem;
-  max-block-size: calc(100dvh - var(--dex2-space-16) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-block-size: calc(100dvh - var(--dex2-layout-header) - var(--dex2-layout-footer) -
+    max(var(--dex2-space-8), env(safe-area-inset-top)) - max(var(--dex2-space-8), env(safe-area-inset-bottom)));
   margin: 0 auto;
   padding: 0;
   border: 1px solid var(--dex2-border-strong);
@@ -259,6 +289,8 @@ html[data-theme="dark"] .dex-stage {
   background: var(--dex2-sidebar);
   color: var(--dex2-text);
   box-shadow: var(--dex2-shadow-hardware);
+  overscroll-behavior: contain;
+  pointer-events: auto;
 }
 
 .dex-menu::backdrop { background: rgb(40 43 39 / 52%); }
@@ -269,6 +301,7 @@ html[data-theme="dark"] .dex-menu::backdrop { background: rgb(12 14 13 / 74%); }
 @media (forced-colors: none) {
   .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
     --dex-scroll-thumb: var(--dex2-red-shell);
+    --dex-scroll-hover: var(--dex2-red-recess);
     --dex-scroll-track: var(--dex2-sidebar);
     --dex-scroll-size: 8px;
     scrollbar-width: thin;
@@ -277,6 +310,16 @@ html[data-theme="dark"] .dex-menu::backdrop { background: rgb(12 14 13 / 74%); }
 
   html[data-theme="dark"] .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
     --dex-scroll-thumb: #d6454c;
+  }
+
+  html .theme-shiny .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
+    --dex-scroll-thumb: #a57528;
+    --dex-scroll-hover: #765317;
+  }
+
+  html[data-theme="dark"] .theme-shiny .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu) {
+    --dex-scroll-thumb: #cfa54e;
+    --dex-scroll-hover: #ddbb67;
   }
 
   @supports selector(::-webkit-scrollbar) {
@@ -293,12 +336,12 @@ html[data-theme="dark"] .dex-menu::backdrop { background: rgb(12 14 13 / 74%); }
       background: var(--dex-scroll-thumb);
       border-radius: calc(var(--dex-scroll-size) / 2);
     }
-    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-thumb:hover { background: var(--dex2-red-recess); }
+    .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-thumb:hover { background: var(--dex-scroll-hover); }
     .dex-stage :is(.dex-display, .dex-sidebar, .dex-project-links, .dex-menu)::-webkit-scrollbar-button { display: none; }
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .dex-stage { padding-inline: var(--dex2-layout-outer-margin); }
+  .dex-stage { --dex-stage-inline: var(--dex2-layout-outer-margin); }
 }
 
 @media (min-width: 1024px) and (min-height: 560px) {
@@ -326,9 +369,6 @@ html[data-theme="dark"] .dex-menu::backdrop { background: rgb(12 14 13 / 74%); }
     background: var(--dex2-sidebar);
   }
   .dex-display {
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-    overscroll-behavior-y: contain;
     border-radius: 0 var(--dex2-radius-display) var(--dex2-radius-display) 0;
   }
   .dex-footer-hints { display: flex; }
@@ -359,7 +399,12 @@ html[data-theme="dark"] .dex-menu::backdrop { background: rgb(12 14 13 / 74%); }
 }
 
 @media (width < 1024px), (height < 560px) {
-  html:has(.dex-stage) .konami-toast { inset-block-end: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .dex-screen { position: relative; overflow: clip; }
+  .dex-display {
+    padding-block-end: calc(var(--dex2-layout-content-padding) + var(--dex-dock-height));
+    scroll-padding-block-end: var(--dex-dock-height);
+  }
+  html:has(.dex-stage) .konami-toast { inset-block-end: calc(6.75rem + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 399px) {

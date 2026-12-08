@@ -14,26 +14,6 @@
 }
 
 .trainer-eyebrow { grid-area: eyebrow; }
-.trainer-portrait {
-  grid-area: portrait;
-  display: grid;
-  justify-items: center;
-  justify-self: center;
-  gap: var(--dex2-space-4);
-  inline-size: min(100%, 11.25rem);
-  align-self: center;
-  padding: var(--dex2-space-8);
-  border-radius: var(--dex2-radius-card);
-  background: var(--dex2-surface-secondary);
-}
-
-.trainer-portrait img {
-  inline-size: 100%;
-  block-size: auto;
-  image-rendering: pixelated;
-}
-
-.trainer-portrait figcaption { justify-self: start; }
 .trainer-identity {
   grid-area: identity;
   display: grid;
@@ -96,14 +76,6 @@
     row-gap: var(--dex2-space-8);
     align-items: start;
   }
-  .trainer-portrait {
-    inline-size: 100%;
-    align-self: stretch;
-    grid-template-rows: 1fr auto;
-    align-items: center;
-    padding: var(--dex2-space-12);
-  }
-  .trainer-portrait img { max-inline-size: 12.5rem; }
   .trainer-identity { display: flex; flex-direction: column; align-self: stretch; }
   .trainer-actions { margin-block-start: auto; padding-block-start: var(--dex2-space-8); }
 }

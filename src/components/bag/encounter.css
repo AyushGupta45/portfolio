@@ -13,6 +13,32 @@ html[data-theme="dark"] .dex-intro-encounter.dex2 {
   background: #171918;
 }
 
+@media (width < 1024px), (height < 560px) {
+  html:has(.dex-not-found),
+  html:has(.dex-not-found) body { overflow: hidden; overscroll-behavior: none; }
+
+  .dex-not-found.dex2 {
+    min-block-size: 0;
+    block-size: 100vh;
+    block-size: 100dvh;
+    padding-block: max(var(--dex2-space-8), env(safe-area-inset-top))
+      max(var(--dex2-space-8), env(safe-area-inset-bottom));
+  }
+
+  .dex-not-found .encounter-device {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .dex-not-found .encounter-display {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
+
 .encounter-device {
   --encounter-ink: var(--dex2-ivory-display);
   inline-size: min(100%, 60rem);
@@ -193,4 +219,34 @@ html[data-theme="dark"] .dex-intro-encounter.dex2 {
 
 @media (hover: none) and (pointer: coarse) {
   .encounter-footer .dex2-key-hint { display: none; }
+}
+
+.not-found-badge {
+  align-self: stretch;
+  align-content: space-between;
+  min-block-size: 12rem;
+}
+.not-found-badge > .dex2-metadata {
+  justify-self: start;
+  margin-inline-start: var(--dex2-space-4);
+}
+.not-found-emblem {
+  display: grid;
+  justify-items: center;
+  gap: var(--dex2-space-8);
+  padding-block: var(--dex2-space-12);
+}
+.not-found-emblem .dex2-emblem {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+.not-found-code {
+  margin: 0;
+  font-family: var(--dex2-font-interface);
+  font-size: clamp(3.25rem, 9vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dex2-text);
 }

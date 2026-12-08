@@ -1,12 +1,12 @@
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 import { ActionLink, Icon, SectionHeader } from "@/components/dex2/primitives";
-import { PixelAvatar } from "@/components/pixel/pixel-avatar";
 import { profile } from "@/data/profile";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { withBasePath } from "@/lib/base-path";
 import { featuredProjects } from "@/lib/dex-navigation";
 import { TrainerDialogue } from "./trainer-dialogue";
+import { TrainerCard } from "./trainer-card";
 import { ProjectCard } from "./project-card";
 import "./trainer-profile.css";
 
@@ -22,10 +22,7 @@ export function TrainerProfilePanel() {
     <article className="trainer-profile-content" aria-labelledby="trainer-name">
       <section className="trainer-hero" aria-labelledby="trainer-name">
         <p className="dex2-metadata trainer-eyebrow" data-uppercase>Trainer Profile</p>
-        <figure className="trainer-portrait">
-          <PixelAvatar priority />
-          <figcaption className="dex2-metadata" data-compact>ID / 001</figcaption>
-        </figure>
+        <TrainerCard />
         <div className="trainer-identity">
           <h1 id="trainer-name" className="dex2-about-name">{profile.name}</h1>
           <p className="trainer-role">{profile.role}</p>

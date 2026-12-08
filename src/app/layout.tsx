@@ -6,6 +6,9 @@ import { profile } from "@/data/profile";
 import { SITE_URL } from "@/lib/portfolio-metadata";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
+import "@/components/dex2/tokens.css";
+import "@/components/dex2/primitives.css";
+import "@/components/bag/encounter.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

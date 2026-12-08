@@ -29,7 +29,7 @@ export function ProjectGallery({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
   const originButtonRef = useRef<HTMLElement | null>(null);
-  const savedScrollRef = useRef<{ windowY: number; displayTop: number }>({ windowY: 0, displayTop: 0 });
+  const savedScrollRef = useRef(0);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const swipedRef = useRef(false);
 
@@ -50,13 +50,10 @@ export function ProjectGallery({
     window.requestAnimationFrame(() => {
       delete document.documentElement.dataset.lightboxOpen;
     });
-    const { windowY, displayTop } = savedScrollRef.current;
-    const display = document.querySelector<HTMLElement>(".dex-display");
+    const displayTop = savedScrollRef.current;
+    const display = dialogRef.current?.closest<HTMLElement>(".dex-display");
     if (display && Math.abs(display.scrollTop - displayTop) > 1) {
       display.scrollTop = displayTop;
-    }
-    if (Math.abs(window.scrollY - windowY) > 1) {
-      window.scrollTo({ top: windowY, behavior: "instant" });
     }
     const trigger = originButtonRef.current;
     originButtonRef.current = null;
@@ -69,11 +66,7 @@ export function ProjectGallery({
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     originButtonRef.current = opener;
-    const display = document.querySelector<HTMLElement>(".dex-display");
-    savedScrollRef.current = {
-      windowY: window.scrollY,
-      displayTop: display?.scrollTop ?? 0,
-    };
+    savedScrollRef.current = dialog.closest(".dex-display")?.scrollTop ?? 0;
     document.documentElement.dataset.lightboxOpen = "true";
     setViewerOpen(true);
     dialog.showModal();

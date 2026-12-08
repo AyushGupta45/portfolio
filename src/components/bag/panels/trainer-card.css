@@ -1,0 +1,188 @@
+.trainer-portrait {
+  --trainer-card-edge: var(--dex2-border);
+  grid-area: portrait;
+  position: relative;
+  display: grid;
+  justify-self: center;
+  align-self: center;
+  inline-size: min(100%, 11.25rem);
+  min-inline-size: 0;
+  perspective: 54rem;
+}
+
+.theme-shiny .trainer-portrait {
+  --trainer-card-edge: color-mix(in srgb, var(--dex2-hardware) 65%, var(--dex2-border-strong));
+}
+
+.trainer-card-rotor {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  transform-style: preserve-3d;
+  transition: transform 400ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.trainer-portrait[data-flipped="true"] .trainer-card-rotor { transform: rotateY(180deg); }
+
+.trainer-card-front,
+.trainer-card-back {
+  border-radius: var(--dex2-radius-card);
+  background: var(--dex2-surface-secondary);
+  backface-visibility: hidden;
+}
+
+.trainer-card-front {
+  display: grid;
+  justify-items: center;
+  gap: var(--dex2-space-4);
+  min-inline-size: 0;
+  padding: var(--dex2-space-8);
+}
+
+.trainer-card-front img { inline-size: 100%; block-size: auto; image-rendering: pixelated; }
+.trainer-card-front figcaption { justify-self: start; }
+.theme-shiny .trainer-card-front { box-shadow: inset 0 0 0 1px var(--trainer-card-edge); }
+
+.trainer-card-flip {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: var(--dex2-target-min);
+  block-size: var(--dex2-target-min);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dex2-radius-card);
+  background: transparent;
+  color: var(--dex2-text-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.trainer-card-flip-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--trainer-card-edge);
+  border-radius: var(--dex2-radius-button);
+}
+
+.trainer-card-flip-icon svg { inline-size: 0.875rem; block-size: 0.875rem; stroke-width: 1.7; }
+.trainer-card-flip:active .trainer-card-flip-icon { background: var(--dex2-pressed); }
+
+.trainer-card-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--dex2-space-4);
+  padding: var(--dex2-space-8);
+  border: 1px solid var(--trainer-card-edge);
+  transform: rotateY(180deg);
+}
+
+.trainer-card-heading {
+  padding-block: var(--dex2-space-8);
+  padding-inline: var(--dex2-space-4) 2.25rem;
+}
+
+.dex2 .trainer-card-heading { font-size: var(--dex2-font-size-metadata-compact); }
+
+.trainer-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: var(--dex2-space-8) 2px;
+  min-inline-size: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trainer-badges > li {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 0;
+  gap: var(--dex2-space-4);
+  font: 600 0.625rem / 1.2 var(--dex2-font-interface);
+  text-align: center;
+}
+
+.trainer-badges > li > span { white-space: nowrap; letter-spacing: -0.015em; }
+
+.trainer-badge-art {
+  display: block;
+  inline-size: 2.55rem;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 18%));
+}
+
+.trainer-card-inscription {
+  display: none;
+  justify-content: space-between;
+  gap: var(--dex2-space-4);
+  padding-block-start: var(--dex2-space-4);
+  padding-inline: var(--dex2-space-4);
+  border-block-start: 1px solid var(--trainer-card-edge);
+}
+
+.trainer-portrait .trainer-card-flip:focus-visible {
+  outline: var(--dex2-focus-width) solid var(--dex2-focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trainer-card-flip:hover .trainer-card-flip-icon { background: var(--dex2-hover); color: var(--dex2-text); }
+}
+
+.trainer-badges [data-badge="interface"] {
+  --badge-rim: #6e9ec1; --badge-shadow: #24475e; --badge-enamel: #2c5f87;
+  --badge-sheen: #dbf0fa; --badge-symbol: #e8f6ff;
+}
+.trainer-badges [data-badge="core"] {
+  --badge-rim: #83a77a; --badge-shadow: #34533c; --badge-enamel: #416a45;
+  --badge-sheen: #e2edd5; --badge-symbol: #edf9df;
+}
+.trainer-badges [data-badge="neural"] {
+  --badge-rim: #ae90c9; --badge-shadow: #503961; --badge-enamel: #6d4b91;
+  --badge-sheen: #f0dcfc; --badge-symbol: #f7eafd;
+}
+.trainer-badges [data-badge="data"] {
+  --badge-rim: #d0a55f; --badge-shadow: #704a21; --badge-enamel: #936124;
+  --badge-sheen: #fff0c7; --badge-symbol: #fff5dc;
+}
+.trainer-badges [data-badge="device"] {
+  --badge-rim: #67afab; --badge-shadow: #2a5856; --badge-enamel: #267673;
+  --badge-sheen: #dcf4ec; --badge-symbol: #e2fbf4;
+}
+.trainer-badges [data-badge="flow"] {
+  --badge-rim: #d78172; --badge-shadow: #793f39; --badge-enamel: #a85147;
+  --badge-sheen: #ffe0cf; --badge-symbol: #fff0e8;
+}
+
+@container dex-display (min-width: 34rem) {
+  .trainer-portrait { inline-size: 100%; align-self: stretch; }
+  .trainer-card-front { grid-template-rows: 1fr auto; align-items: center; padding: var(--dex2-space-12); }
+  .trainer-card-front img { max-inline-size: 12.5rem; }
+  .trainer-card-back { grid-template-rows: auto minmax(0, 1fr) auto; padding: var(--dex2-space-12); }
+  .trainer-card-inscription { display: flex; }
+  .trainer-badges { row-gap: var(--dex2-space-16); }
+  .trainer-badges > li { font-size: 0.6875rem; }
+  .trainer-badge-art { inline-size: 3.125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainer-card-rotor { transition: none; }
+  .trainer-card-back, .trainer-portrait[data-flipped="true"] .trainer-card-rotor { transform: none; }
+  .trainer-portrait[data-flipped="false"] .trainer-card-back,
+  .trainer-portrait[data-flipped="true"] .trainer-card-front { visibility: hidden; }
+}
+
+@media (forced-colors: active) {
+  .trainer-badge-art { forced-color-adjust: none; }
+  .trainer-portrait .trainer-card-flip:focus-visible { outline-color: Highlight; }
+}

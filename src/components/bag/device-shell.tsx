@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { Folder, Menu, User, X } from "lucide-react";
 import { Icon, IconButton, KeyHint, Led, Lens, NavItem, PokeBallEmblem, Status, Surface } from "@/components/dex2/primitives";
 import type { ProjectCategory } from "@/data/projects";
@@ -74,15 +74,88 @@ function ProjectNavigator({ activeSlug }: { activeSlug: string }) {
   );
 }
 
-function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; label: string; onMenuNavigate: () => void }) {
+function MobileDock({ current, label, route, display, onMenuNavigate }: {
+  current: BagItemId;
+  label: string;
+  route: string;
+  display: RefObject<HTMLElement | null>;
+  onMenuNavigate: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useLayoutEffect(() => {
+    const main = display.current;
+    if (!main) return;
+    let previous = main.scrollTop;
+    let travel = 0;
+    let keyboard = false;
+    let ready = false;
+
+    function reveal() {
+      travel = 0;
+      setHidden(false);
+    }
+
+    function readScroll() {
+      if (!main || !ready) return;
+      const end = Math.max(0, main.scrollHeight - main.clientHeight);
+      const top = Math.min(end, Math.max(0, main.scrollTop));
+      const delta = top - previous;
+      if (end <= 1 || top <= 1 || top >= end - 1 || keyboard || dialog.current?.open) {
+        previous = top;
+        reveal();
+        return;
+      }
+      if (Math.abs(delta) < 1) return;
+      previous = top;
+      travel = Math.sign(travel) === Math.sign(delta) ? travel + delta : delta;
+      if (Math.abs(travel) < 16) return;
+      setHidden(travel > 0);
+      travel = 0;
+    }
+
+    function resize() {
+      previous = main?.scrollTop ?? 0;
+      reveal();
+    }
+
+    function useKeyboard(event: globalThis.KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      keyboard = true;
+      reveal();
+    }
+
+    function usePointer() { keyboard = false; }
+
+    resize();
+    // The shell can restore a history entry's position later in this commit.
+    const frame = requestAnimationFrame(() => {
+      resize();
+      ready = true;
+    });
+    const observer = new ResizeObserver(resize);
+    observer.observe(main);
+    main.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("keydown", useKeyboard);
+    window.addEventListener("pointerdown", usePointer, { passive: true });
+    window.addEventListener("wheel", usePointer, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      main.removeEventListener("scroll", readScroll);
+      window.removeEventListener("keydown", useKeyboard);
+      window.removeEventListener("pointerdown", usePointer);
+      window.removeEventListener("wheel", usePointer);
+    };
+  }, [display, route]);
 
   function showMenu() {
     const element = dialog.current;
     if (!element) return;
     element.showModal();
+    setHidden(false);
     setOpen(true);
     element.querySelector<HTMLAnchorElement>("[aria-current]")?.focus({ preventScroll: true });
   }
@@ -90,8 +163,8 @@ function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; la
   const other = current !== "about" && current !== "projects";
 
   return (
-    <div className="dex-mobile">
-      <nav className="dex-dock" aria-label="Quick navigation">
+    <div className="dex-mobile" data-dock-hidden={hidden && !open}>
+      <nav className="dex-dock" aria-label="Quick navigation" onFocusCapture={() => setHidden(false)}>
         <Link href="/about" scroll={false} aria-current={current === "about" ? "page" : undefined}>
           <Icon><User /></Icon> Profile
         </Link>
@@ -115,7 +188,7 @@ function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; la
           </div>
           <PrimaryNav current={current} onNavigate={(id) => {
             dialog.current?.close();
-            if (sectionPath(id) !== pathname.replace(/\/$/, "")) onMenuNavigate();
+            if (sectionPath(id) !== route) onMenuNavigate();
           }} />
         </div>
       </dialog>
@@ -123,12 +196,34 @@ function MobileDock({ current, label, onMenuNavigate }: { current: BagItemId; la
   );
 }
 
-type Position = { display: number; document: number };
 const CATALOGUE = "/projects" as const;
 const ENCLOSED_LAYOUT = "(min-width: 1024px) and (min-height: 560px)";
 const RESPONSIVE_NAVIGATION = ".dex-sidebar, .dex-mobile, .project-detail-top";
+const RELOAD_SCROLL_KEY = "dex-display-reload";
 type ProjectOrigin = { route: "/about" | typeof CATALOGUE | "/skills"; entry: string };
 type HistoryOrigin = { shell: string; detail: string; origin: ProjectOrigin | null };
+
+function restoreInitialScroll(main: HTMLElement) {
+  const entry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (entry?.type === "reload") {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(RELOAD_SCROLL_KEY) ?? "null");
+      if (saved?.url === window.location.href && typeof saved.top === "number") {
+        main.scrollTop = saved.top;
+        return;
+      }
+    } catch {
+      // A direct fragment can still be positioned with storage disabled.
+    }
+  }
+
+  // Native fragment positioning may have already run while the display was hydrating.
+  const hash = window.location.hash.slice(1);
+  const section = hash && document.getElementById(hash);
+  if (section && section !== main && main.contains(section)) {
+    section.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+}
 
 export function DeviceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -137,7 +232,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
   const { item, project } = getDestination(route);
   const current = item?.id ?? "about";
   const display = useRef<HTMLElement>(null);
-  const positions = useRef(new Map<string, Position>());
+  const positions = useRef(new Map<string, number>());
   const previousRoute = useRef<string | null>(null);
   const browserPath = useRef("");
   const traversal = useRef(false);
@@ -159,19 +254,32 @@ export function DeviceShell({ children }: { children: ReactNode }) {
     else router.push(CATALOGUE, { scroll: false });
   }, [router]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const original = history.scrollRestoration;
     history.scrollRestoration = "manual";
     const markTraversal = () => {
       traversal.current = window.location.pathname !== browserPath.current;
       const from = previousRoute.current;
       if (traversal.current && from && display.current) {
-        positions.current.set(from, { display: display.current.scrollTop, document: window.scrollY });
+        positions.current.set(from, display.current.scrollTop);
+      }
+    };
+    const rememberReload = () => {
+      if (!display.current) return;
+      try {
+        sessionStorage.setItem(RELOAD_SCROLL_KEY, JSON.stringify({
+          url: window.location.href,
+          top: display.current.scrollTop,
+        }));
+      } catch {
+        // The next load falls back to its fragment or the start of the section.
       }
     };
     window.addEventListener("popstate", markTraversal, true);
+    window.addEventListener("pagehide", rememberReload);
     return () => {
       window.removeEventListener("popstate", markTraversal, true);
+      window.removeEventListener("pagehide", rememberReload);
       history.scrollRestoration = original;
     };
   }, []);
@@ -185,17 +293,9 @@ export function DeviceShell({ children }: { children: ReactNode }) {
     const returningOrigin = leavingProject && traversal.current && activeOrigin.current?.route === route
       ? activeOrigin.current : null;
     const catalogueFallback = leavingProject && !traversal.current && route === CATALOGUE;
-    const readPosition = () => ({ display: main.scrollTop, document: window.scrollY });
     const desktop = window.matchMedia(ENCLOSED_LAYOUT);
-    let enclosed = desktop.matches;
-    let position = readPosition();
-    let documentInset = main.getBoundingClientRect().top + position.document;
     const savePosition = () => {
-      // A scrollbar can reset as CSS swaps scroll owners before the media event.
-      if (desktop.matches !== enclosed) return;
-      position = readPosition();
-      if (!enclosed) documentInset = main.getBoundingClientRect().top + position.document;
-      positions.current.set(route, position);
+      positions.current.set(route, main.scrollTop);
     };
     const saved = traversal.current ? positions.current.get(route) : undefined;
     const entryFocus = document.documentElement.dataset.dexEntryFocus === "true";
@@ -223,8 +323,9 @@ export function DeviceShell({ children }: { children: ReactNode }) {
     browserPath.current = window.location.pathname;
 
     if (previous && previous !== route) {
-      main.scrollTop = saved?.display ?? 0;
-      window.scrollTo({ top: saved?.document ?? 0, behavior: "instant" });
+      main.scrollTop = saved ?? 0;
+    } else if (!previous) {
+      restoreInitialScroll(main);
     }
     if (moveFocus) {
       const originLink = returningOrigin && Array.from(main.querySelectorAll<HTMLAnchorElement>("[data-project-card], [data-project-entry]"))
@@ -232,21 +333,13 @@ export function DeviceShell({ children }: { children: ReactNode }) {
       (originLink || main).focus({ preventScroll: true });
     }
 
-    function changeScrollOwner() {
+    function syncResponsiveNavigation() {
       const device = main?.closest(".dex-device");
-      if (!main || !device || desktop.matches === enclosed) return;
-      enclosed = desktop.matches;
+      if (!device) return;
+      const enclosed = desktop.matches;
       const dialog = device.querySelector<HTMLDialogElement>(".dex-menu");
       const closedMenu = enclosed && dialog?.open;
       if (closedMenu) dialog.close();
-
-      if (enclosed) {
-        window.scrollTo({ top: 0, behavior: "instant" });
-        main.scrollTop = Math.max(0, position.document - documentInset);
-      } else {
-        const top = position.display > 0 ? window.scrollY + main.getBoundingClientRect().top + position.display : 0;
-        window.scrollTo({ top, behavior: "instant" });
-      }
 
       const last = lastResponsiveFocus.current;
       const lostFocus = last?.isConnected && !last.getClientRects().length &&
@@ -256,18 +349,16 @@ export function DeviceShell({ children }: { children: ReactNode }) {
         const returnLink = enclosed ? ".dex-sidebar [data-project-return]" : ".project-detail-top [data-project-return]";
         const selector = last?.hasAttribute("data-project-return") ? returnLink :
           `${nav} [aria-current="page"], ${nav} [data-current]`;
-        (device.querySelector<HTMLElement>(selector) ?? main).focus();
+        (device.querySelector<HTMLElement>(selector) ?? main)?.focus({ preventScroll: true });
       }
       savePosition();
     }
     main.addEventListener("scroll", savePosition, { passive: true });
-    window.addEventListener("scroll", savePosition, { passive: true });
-    desktop.addEventListener("change", changeScrollOwner);
+    desktop.addEventListener("change", syncResponsiveNavigation);
     savePosition();
     return () => {
       main.removeEventListener("scroll", savePosition);
-      window.removeEventListener("scroll", savePosition);
-      desktop.removeEventListener("change", changeScrollOwner);
+      desktop.removeEventListener("change", syncResponsiveNavigation);
     };
   }, [route, project]);
 
@@ -292,7 +383,7 @@ export function DeviceShell({ children }: { children: ReactNode }) {
     pendingOrigin.current = null;
     const entry = link.dataset.projectCard ?? link.dataset.projectEntry;
     if (entry && (route === CATALOGUE || route === "/about" || route === "/skills")) {
-      positions.current.set(route, { display: display.current?.scrollTop ?? 0, document: window.scrollY });
+      positions.current.set(route, display.current?.scrollTop ?? 0);
       pendingOrigin.current = { detail: entry, origin: { route, entry } };
       focusDisplay.current = event.detail === 0;
       sfx.select();
@@ -344,6 +435,9 @@ export function DeviceShell({ children }: { children: ReactNode }) {
             </aside>
             <main id="main-content" ref={display} tabIndex={-1} className="dex-display">{children}</main>
           </DisplayNavigationContext.Provider>
+          <MobileDock current={current} label={item?.label ?? "Pokédex"} route={route} display={display} onMenuNavigate={() => {
+            focusDisplay.current = true;
+          }} />
         </Surface>
 
         <footer className="dex-hardware-footer">
@@ -355,9 +449,6 @@ export function DeviceShell({ children }: { children: ReactNode }) {
           </div>
           <span className="dex2-metadata" data-compact>{item?.label ?? "Pokédex"}</span>
         </footer>
-        <MobileDock current={current} label={item?.label ?? "Pokédex"} onMenuNavigate={() => {
-          focusDisplay.current = true;
-        }} />
       </div>
     </div>
   );
